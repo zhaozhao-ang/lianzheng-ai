@@ -373,3 +373,26 @@ def test_graph_issue_order_from_other_python_process_does_not_reject_valid_bom(q
     result = ask(query, 'incomplete')
     assert result['coverage']['graph_complete'] is False
     assert not result['columns'][1]['evidence_links']['paths']
+
+
+def test_absent_component_is_reported_instead_of_another_component(query):
+    result = ask(query, question='lz-evaluation-does-not-exist-2099 的依赖路径在哪里？')
+    for column in result['columns']:
+        card = column['answer_card']
+        assert card['unresolved_entities'] == ['lz-evaluation-does-not-exist-2099']
+        assert '未收录' in card['conclusion']['text']
+        assert card['conclusion']['evidence_ids'] == []
+        assert card['reasons'] == []
+
+
+def test_present_component_is_never_reported_missing(query):
+    result = ask(query, question='minimist 的依赖路径和漏洞是什么？')
+    for column in result['columns']:
+        assert column['answer_card']['unresolved_entities'] == []
+
+
+def test_format_and_method_names_do_not_trigger_missing_entity(query):
+    for question in ('导入 package-lock.json 后依赖路径怎么读？', 'BM25 的依赖路径和 graph 有什么差别？'):
+        result = ask(query, question=question)
+        for column in result['columns']:
+            assert column['answer_card']['unresolved_entities'] == []

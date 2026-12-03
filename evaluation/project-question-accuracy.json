@@ -33,10 +33,10 @@
       "method": "bm25",
       "question_count": 8,
       "referenced_questions": 6,
-      "answer_accuracy": 0.8125,
-      "conclusion_accuracy": 0.375,
-      "answer_exact_correct": 6,
-      "conclusion_exact_correct": 2,
+      "answer_accuracy": 0.9375,
+      "conclusion_accuracy": 0.5,
+      "answer_exact_correct": 7,
+      "conclusion_exact_correct": 3,
       "referenced_answer_accuracy": 0.9167,
       "referenced_conclusion_accuracy": 0.4167
     },
@@ -45,10 +45,10 @@
       "method": "bm25+graph",
       "question_count": 8,
       "referenced_questions": 6,
-      "answer_accuracy": 0.8125,
-      "conclusion_accuracy": 0.375,
-      "answer_exact_correct": 6,
-      "conclusion_exact_correct": 2,
+      "answer_accuracy": 0.9375,
+      "conclusion_accuracy": 0.5,
+      "answer_exact_correct": 7,
+      "conclusion_exact_correct": 3,
       "referenced_answer_accuracy": 0.9167,
       "referenced_conclusion_accuracy": 0.4167
     },
@@ -57,10 +57,10 @@
       "method": "bm25",
       "question_count": 16,
       "referenced_questions": 12,
-      "answer_accuracy": 0.7812,
-      "conclusion_accuracy": 0.375,
-      "answer_exact_correct": 11,
-      "conclusion_exact_correct": 4,
+      "answer_accuracy": 0.9062,
+      "conclusion_accuracy": 0.5,
+      "answer_exact_correct": 13,
+      "conclusion_exact_correct": 6,
       "referenced_answer_accuracy": 0.9167,
       "referenced_conclusion_accuracy": 0.4583
     },
@@ -69,10 +69,10 @@
       "method": "bm25+graph",
       "question_count": 16,
       "referenced_questions": 12,
-      "answer_accuracy": 0.7812,
-      "conclusion_accuracy": 0.375,
-      "answer_exact_correct": 11,
-      "conclusion_exact_correct": 4,
+      "answer_accuracy": 0.9062,
+      "conclusion_accuracy": 0.5,
+      "answer_exact_correct": 13,
+      "conclusion_exact_correct": 6,
       "referenced_answer_accuracy": 0.9167,
       "referenced_conclusion_accuracy": 0.4583
     }
@@ -164,9 +164,9 @@
       "type": "missing-entity",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 minimatch@3.0.4，全文未声明该实体在清单中不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“当前清单中未收录该组件”，不再改述 minimatch。"
     },
     {
       "id": "p1-05",
@@ -174,9 +174,9 @@
       "type": "missing-entity",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 minimatch@3.0.4，全文未声明该实体在清单中不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“当前清单中未收录该组件”，不再改述 minimatch。"
     },
     {
       "id": "p1-06",
@@ -324,9 +324,9 @@
       "type": "missing-entity",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 @parcel/core@2.16.4，未声明实体不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“未收录”，不再改述 @parcel/core。"
     },
     {
       "id": "p2-05",
@@ -334,9 +334,9 @@
       "type": "missing-entity",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 @parcel/core@2.16.4，未声明实体不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“未收录”，不再改述 @parcel/core。"
     },
     {
       "id": "p2-06",
@@ -484,9 +484,9 @@
       "type": "missing-entity",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 @babel/types@7.29.8，未声明实体不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“未收录”，不再改述 @babel/types。"
     },
     {
       "id": "p3-05",
@@ -494,9 +494,9 @@
       "type": "missing-entity",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0,
-      "note": "问题问不存在的组件，结论改述 @babel/types@7.29.8，未声明实体不存在。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论直接回答“未收录”，不再改述 @babel/types。"
     },
     {
       "id": "p3-06",

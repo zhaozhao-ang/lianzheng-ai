@@ -76,6 +76,37 @@ def _compact(text, limit=300):
     return text if len(text) <= limit else text[:limit] + '…'
 
 
+# 只有在这类“指向某个实体”的问题上，才允许因为查不到实体而拒答。
+ENTITY_INTENT = re.compile(r'路径|引入|依赖|位置|版本|漏洞|公告|扫描|升级|修复|组件|包')
+PACKAGE_TOKEN = re.compile(r'@[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*|[a-z0-9][a-z0-9._-]*')
+VERSION_ONLY = re.compile(r'\d+(?:\.\d+)+')
+# 清单文件、格式名和方法名不是包名，不能因为“没在清单里”而拒答。
+NON_PACKAGE = {'package-lock.json', 'package.json', 'node_modules', 'bom.json', 'sbom', 'cyclonedx',
+               'openapi.json', 'requirements.txt', 'readme.md', 'bm25', 'tfidf', 'rrf', 'graphrag',
+               'osv', 'gpt', 'llm', 'api', 'json', 'html', 'sqlite', 'npm', 'psd', 'uxp'}
+
+
+def missing_entities(question, nodes):
+    """问题点名的包名中，本快照没有声明的那些。
+
+    只把“像包名”的 token 当作候选：带连字符、带作用域、带数字，或紧跟 ``@版本``。
+    命中不足时宁可不动：漏判只是回到原来的证据摘要，误判会凭空拒答一个真实存在的组件。
+    """
+    known = {(node.get('name') or '').strip().lower() for node in nodes}
+    found = []
+    for raw in PACKAGE_TOKEN.findall(question):
+        if raw != raw.lower() or len(raw) < 4:
+            continue
+        token = raw.strip('.')
+        if not token or token in known or token in NON_PACKAGE or VERSION_ONLY.fullmatch(token):
+            continue
+        looks_like_package = ('-' in token or '/' in token or any(character.isdigit() for character in token)
+                              or question.find(raw + '@') >= 0)
+        if looks_like_package and token not in found:
+            found.append(token)
+    return found
+
+
 def answer_card(state, question, column):
     """Only this column's selected evidence may back a card claim.
 
@@ -96,6 +127,7 @@ def answer_card(state, question, column):
                     all(identifier in lookup for identifier in f['evidence_ids'])]
     wants_path = bool(re.search(r'路径|引入|依赖|位置|间接|直接|残留', question))
     wants_action = bool(re.search(r'升级|修复|迁移|替换|处理|方案|兼容|测试|验证', question))
+    unresolved = missing_entities(question, state['graph']['nodes']) if ENTITY_INTENT.search(question) else []
 
     def ids(items):
         return list(dict.fromkeys(item['id'] for item in items))
@@ -105,7 +137,11 @@ def answer_card(state, question, column):
 
     path_ids = list(dict.fromkeys(identifier for path in paths for edge in path['edges']
                                  for identifier in edge['evidence_ids'] if identifier in lookup))
-    if not selected:
+    if unresolved:
+        # 问题点名了一个本快照没有声明的组件：给出明确的“未收录”，
+        # 不要拿最近的一条证据顶上，那样会把别的组件当成被问对象。
+        conclusion = row(f'当前清单中未收录组件「{unresolved[0]}」，本侧没有它的安装位置、依赖路径或漏洞查询记录。')
+    elif not selected:
         conclusion = row('本侧没有检索到可引用的当前项目片段，暂时无法回答这个问题。')
     elif wants_action and documents:
         first = documents[0]
@@ -132,7 +168,7 @@ def answer_card(state, question, column):
     reasons = []
     prioritized = (documents if wants_action else []) + selected
     seen = set()
-    for doc in prioritized:
+    for doc in ([] if unresolved else prioritized):
         if doc['id'] in seen:
             continue
         seen.add(doc['id'])
@@ -151,6 +187,10 @@ def answer_card(state, question, column):
         generation = 'model-fallback'
 
     unknowns = [row('本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。')]
+    if unresolved:
+        unknowns.insert(0, row(f'「{unresolved[0]}」未出现在当前清单里，不等于它没有安装；'
+                               '清单可能只覆盖部分依赖、被裁剪过，或包名写法不同。'))
+        unknowns.append(row('未收录状态下不能给出该组件的路径、版本或漏洞结论。'))
     if not selected:
         unknowns.insert(0, row('没有取回片段不代表项目不存在证据或风险；可换用清单中的包名和精确版本再问。'))
     if wants_path and not paths:
@@ -181,6 +221,9 @@ def answer_card(state, question, column):
         next_steps.append(row('核对导入文档对应的包与版本，并补充实际测试命令、输出和执行环境。', ids(documents)))
     else:
         next_steps.append(row('补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。'))
+    if unresolved:
+        next_steps = [row('核对清单是否应当包含该组件，或改用清单里实际的包名与精确版本重新提问。')]
     return {**state['binding'], 'generation': generation, 'conclusion': conclusion,
             'reasons': reasons, 'unknowns': unknowns, 'next_steps': next_steps[:3],
+            'unresolved_entities': unresolved,
             'note': '每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。'}
