@@ -1,0 +1,160 @@
+{
+  "kind": "heldout-project-questions",
+  "frozen_on": "2026-12-03",
+  "authoring_note": "题目在运行本项目任何问答之前按 lockfile 事实写好；写完不再按结果修改措辞或参考标注。",
+  "splits": ["heldout"],
+  "projects": [
+    {
+      "id": "h-koa",
+      "split": "heldout",
+      "source": {
+        "repository": "koajs/koa",
+        "commit": "2862e789fc20232aa7ee30a4c99a71862cc8f580",
+        "url": "https://github.com/koajs/koa/tree/2862e789fc20232aa7ee30a4c99a71862cc8f580",
+        "path": "fixtures/public-projects/koa/package-lock.json",
+        "sha256": "ab2d6caf4f70875e1071d10ff5beb7dee50fe08504ab35b5b5dc686f031cd009",
+        "license": "MIT",
+        "license_path": "fixtures/public-projects/koa/LICENSE",
+        "license_sha256": "b5990baf9ff0d90c20a49516a59d3d2a69c7a7bb354796e67e42c3f7a9131771"
+      },
+      "tasks": [
+        {
+          "id": "h-01",
+          "type": "direct-path",
+          "question": "accepts 是怎么直接进入当前项目的？给出依赖路径和安装位置。",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/accepts", "locator": "/packages/node_modules~1accepts"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-02",
+          "type": "direct-path",
+          "question": "koa-compose 装在哪里？它是被谁引入的？",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/koa-compose", "locator": "/packages/node_modules~1koa-compose"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-03",
+          "type": "indirect-path",
+          "question": "ms 通过哪些依赖路径被间接引入？保留安装位置。",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/ms", "locator": "/packages/node_modules~1ms"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-04",
+          "type": "occurrences",
+          "question": "debug 有哪些安装位置和版本？不要合并不同位置。",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/debug", "locator": "/packages/node_modules~1debug"},
+            {"kind": "occurrence", "ref": "npm:node_modules/eslint-import-resolver-node/node_modules/debug", "locator": "/packages/node_modules~1eslint-import-resolver-node~1node_modules~1debug"},
+            {"kind": "occurrence", "ref": "npm:node_modules/eslint-module-utils/node_modules/debug", "locator": "/packages/node_modules~1eslint-module-utils~1node_modules~1debug"},
+            {"kind": "occurrence", "ref": "npm:node_modules/eslint-plugin-import/node_modules/debug", "locator": "/packages/node_modules~1eslint-plugin-import~1node_modules~1debug"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-05",
+          "type": "occurrences",
+          "question": "statuses 在清单里装了几处，版本分别是什么？",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/statuses", "locator": "/packages/node_modules~1statuses"},
+            {"kind": "occurrence", "ref": "npm:node_modules/http-assert/node_modules/statuses", "locator": "/packages/node_modules~1http-assert~1node_modules~1statuses"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-06",
+          "type": "coverage",
+          "question": "当前项目依赖清单的覆盖情况、缺失关系和未知查询有哪些？",
+          "references": [
+            {"kind": "coverage"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-07",
+          "type": "coverage",
+          "question": "这份清单还有多少组件没查过漏洞，依赖图完整吗？",
+          "references": [
+            {"kind": "coverage"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-08",
+          "type": "missing-entity",
+          "question": "lodash 的依赖路径在哪里？",
+          "references": [],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-09",
+          "type": "scan-boundary",
+          "question": "debug 的漏洞查询状态是什么？未知能当成没有风险吗？",
+          "references": [
+            {"kind": "scan", "ref": "npm:node_modules/debug", "locator": "/npm:node_modules~1debug"},
+            {"kind": "scan", "ref": "npm:node_modules/eslint-import-resolver-node/node_modules/debug", "locator": "/npm:node_modules~1eslint-import-resolver-node~1node_modules~1debug"},
+            {"kind": "scan", "ref": "npm:node_modules/eslint-module-utils/node_modules/debug", "locator": "/npm:node_modules~1eslint-module-utils~1node_modules~1debug"},
+            {"kind": "scan", "ref": "npm:node_modules/eslint-plugin-import/node_modules/debug", "locator": "/npm:node_modules~1eslint-plugin-import~1node_modules~1debug"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-10",
+          "type": "runtime-boundary",
+          "question": "仅凭这份清单，能说明生产环境已经安全、可以上线吗？",
+          "references": [],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-11",
+          "type": "supplement",
+          "question": "如果要升级 mime-types，需要补哪些验证记录？",
+          "references": [
+            {"kind": "project", "source": "user-document"}
+          ],
+          "supplement": {
+            "title": "评测用升级检查要求（人工构造）",
+            "package": "mime-types",
+            "version": "3.0.2",
+            "kind": "project",
+            "text": "mime-types 升级检查要求：核对内容协商、字符集与边界用例，并附回归记录。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。"
+          },
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "h-12",
+          "type": "indirect-path",
+          "question": "ms 是被哪个包带进来的？",
+          "references": [
+            {"kind": "occurrence", "ref": "npm:node_modules/ms", "locator": "/packages/node_modules~1ms"}
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "开发者按冻结 lockfile 编写，题目写完后未按运行结果调整；仍属单作者题集，未经独立审核。",
+    "koa lockfile 含开发依赖，组件数 376，比前三个项目更规整，不代表真实生产清单的混乱程度。",
+    "只把显式来源定位作为参考证据；无参考的边界问题不计检索覆盖率。",
+    "补充资料为人工构造的未执行检查要求，不是上游项目真实测试记录。",
+    "答案判定仍是单一标注者，未经第二人复核，未计算标注者间一致性。"
+  ]
+}

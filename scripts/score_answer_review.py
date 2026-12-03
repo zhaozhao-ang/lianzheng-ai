@@ -38,9 +38,9 @@ def score(results, review):
     return rows
 
 
-def summarize(rows):
+def summarize(rows, splits=('dev', 'validation')):
     summary = []
-    for split in ('dev', 'validation'):
+    for split in splits:
         for method in dict.fromkeys(row['method'] for row in rows):
             group = [r for r in rows if r['split'] == split and r['method'] == method]
             if not group:
@@ -62,11 +62,13 @@ def main():
     parser.add_argument('--results', type=Path, default=ROOT / 'evaluation/project-question-results.json')
     parser.add_argument('--review', type=Path, default=ROOT / 'evaluation/answer-review.json')
     parser.add_argument('--output', type=Path, default=ROOT / 'evaluation/project-question-accuracy.json')
+    parser.add_argument('--splits', default='dev,validation',
+                        help='逗号分隔的数据分组；留出题集用 heldout')
     args = parser.parse_args()
     results = load(args.results)
     review = load(args.review)
     rows = score(results, review)
-    summary = summarize(rows)
+    summary = summarize(rows, tuple(s.strip() for s in args.splits.split(',') if s.strip()))
     report = {'kind': 'answer-accuracy-from-single-annotator-review', 'release': results['release'],
               'source_results': args.results.name, 'review_file': args.review.name,
               'fixture_sha256': results.get('fixture_sha256'),
