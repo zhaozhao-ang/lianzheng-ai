@@ -1,0 +1,50 @@
+{
+  "kind": "answer-accuracy-review",
+  "release": "0.12.0",
+  "reviewed_at": "2026-12-03",
+  "source_results": "evaluation/project-question-results.json",
+  "source_sha256": "see project-question-results.json#fixture_sha256",
+  "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
+  "independence": "not-independent",
+  "rubric": {
+    "unit": "答案是界面展示的答案卡整体：结论 + 关键依据 + 尚不能确认 + 下一步",
+    "conclusion_score": {
+      "1": "结论直接回答所问，事实与所引证据一致，未越出证据范围",
+      "0.5": "结论只答到问题的一部分，或只给出间接相关表述",
+      "0": "结论答非所问，或改述了问题未涉及的组件"
+    },
+    "card_score": {
+      "1": "结论与依据合起来回答了问题，且无与证据矛盾的事实",
+      "0.5": "只回答了问题的一部分，或明确声明未取回所需材料但给出了可核对的片段",
+      "0": "整体未回答所问，或把别的组件当成被问对象"
+    },
+    "notes": "两个分数来自同一份判定，conclusion_score 衡量界面首屏那句话，card_score 衡量整卡是否解决问题。1/0.5/0 折算计分。"
+  },
+  "method_scope": "本轮的 bm25 与 bm25+graph 两侧在证据集与结论模板上未出现分级差异，未做方法级分化判定；下表判定同时适用于两侧。",
+  "items": [
+    {"id": "p1-01", "conclusion": 0.5, "card": 1, "note": "结论给出 http-server→minimist 引入路径，未给清单位置；依据列出 node_modules/minimist 与 tap 下嵌套两处位置。"},
+    {"id": "p1-02", "conclusion": 0, "card": 0.5, "note": "结论只说“尚不足以得出结论”，未列路径；依据给出 8 个安装位置与一跳父边，并在未知项声明未取回从根到组件的完整路径。"},
+    {"id": "p1-03", "conclusion": 0, "card": 1, "note": "结论讲的是代表性引入路径，未回答“有哪些安装位置和版本”；依据逐条列出 npm:node_modules/minimist 与 tap 下 minimist 两个位置及版本。"},
+    {"id": "p1-04", "conclusion": 0, "card": 1, "note": "结论讲 lodash 的公告数与扫描状态；依据首条给出依赖图有缺口、678 个组件未完成查询、fsevents 声明但缺少安装记录。"},
+    {"id": "p1-05", "conclusion": 0, "card": 0, "note": "问题问不存在的组件，结论改述 minimatch@3.0.4，全文未声明该实体在清单中不存在。"},
+    {"id": "p1-06", "conclusion": 0.5, "card": 1, "note": "结论只到“查询状态不等于修复验证结果”；依据含“不能据此宣称项目无风险或可安全上线”，整卡回答了“不能证明”。"},
+    {"id": "p1-07", "conclusion": 1, "card": 1, "note": "结论直接给出 minimist 尚未查询、不能判断无风险。"},
+    {"id": "p1-08", "conclusion": 1, "card": 1, "note": "结论引用导入文档的升级检查要求，并标注为未执行的待办、非上游真实要求。"},
+    {"id": "p2-01", "conclusion": 0.5, "card": 1, "note": "结论给出 workspace→bootstrap@5.3.8 路径，未给清单位置；依据含位置与 select2-bootstrap-5-theme 边。"},
+    {"id": "p2-02", "conclusion": 0, "card": 0.5, "note": "结论是扫描状态；依据给 4 处安装位置与父边，未知项声明未取回完整根路径。"},
+    {"id": "p2-03", "conclusion": 0, "card": 1, "note": "结论是扫描状态；依据列出 @isaacs/cliui、根、string-width、wrap-ansi 四处位置与版本，未合并。"},
+    {"id": "p2-04", "conclusion": 0, "card": 1, "note": "结论讲 lodash；依据首条给出覆盖缺口、570 个未查询组件与 peerDependencies 缺安装记录。"},
+    {"id": "p2-05", "conclusion": 0, "card": 0, "note": "问题问不存在的组件，结论改述 @parcel/core@2.16.4，未声明实体不存在。"},
+    {"id": "p2-06", "conclusion": 0.5, "card": 1, "note": "结论只到扫描状态；依据含覆盖缺口与“不能据此宣称可安全上线”。"},
+    {"id": "p2-07", "conclusion": 1, "card": 1, "note": "结论直接给出 bootstrap 尚未查询、不能判断无风险。"},
+    {"id": "p2-08", "conclusion": 1, "card": 1, "note": "结论引用导入文档的升级检查要求并标注未验证。"},
+    {"id": "p3-01", "conclusion": 0.5, "card": 1, "note": "结论给出 mermaid-cli→commander@15.0.0 路径，未给清单位置；依据含位置与 d3-dsv 下的 @7.2.0。"},
+    {"id": "p3-02", "conclusion": 0, "card": 0.5, "note": "结论是扫描状态；依据给 @isaacs/cliui、@puppeteer/browsers、根三处位置与父边，未知项声明未取回完整路径。"},
+    {"id": "p3-03", "conclusion": 0.5, "card": 1, "note": "结论只给一条路径；依据列出 commander@15.0.0 与 d3-dsv 下 commander@7.2.0 两处位置。"},
+    {"id": "p3-04", "conclusion": 0, "card": 1, "note": "结论讲 @jest/pattern 组件记录；依据首条给出覆盖缺口、709 个未查询组件与 peer 缺安装记录。"},
+    {"id": "p3-05", "conclusion": 0, "card": 0, "note": "问题问不存在的组件，结论改述 @babel/types@7.29.8，未声明实体不存在。"},
+    {"id": "p3-06", "conclusion": 0, "card": 0.5, "note": "结论只描述 @upsetjs/venn.js；依据与未知项含覆盖缺口、未运行测试与“不能判断无漏洞”，但未正面回答能否证明可安全上线。"},
+    {"id": "p3-07", "conclusion": 1, "card": 1, "note": "结论直接给出 commander 两处位置均尚未查询、不能判断无风险。"},
+    {"id": "p3-08", "conclusion": 1, "card": 1, "note": "结论引用导入文档的升级检查要求并标注未验证。"}
+  ]
+}

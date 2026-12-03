@@ -9,10 +9,11 @@ v0.12 增加答案条目与前后原文联动、真实检索过程回放、当�
 - 保留同题答案后补资料，按结论、依据、待确认项、下一步核对新增、未列出与文字变化；点选条目并列查看历史原文副本和当前来源、行号或 JSON 位置及哈希。稳定引用集合不同或有歧义时不强行配对，不推断因果或正确性。
 - 四步回放显示本次实际 BM25 候选、完整组件名匹配、用于优先排序的图路径、证据预算决策；关系声明值来自原始指针。候选和最终取回分开，两侧交集没有胜负含义。过程在服务端排序时记录，不是模型思维过程，回放不重跑查询。
 - “参赛演示 → 讲解当前项目 · 4 步”展示当前项目简报、本场问题、答案与证据、回答变化；只读捕获已载入资料。资料或问题变化即暂停，历史继续查看禁用当前来源链接，显式重新准备才捕获新状态。
-- 新增 [多项目问答评测 HTML](evaluation/project-question-results.html) / [JSON](evaluation/project-question-results.json)：3 项目、24 问（8 开发、16 验证）。参考标注冻结后再运行，保留所有未命中。两侧参考覆盖打平：开发集各 15/17，验证集各 22/22；答案准确率与引用语义支持仍为待人工复核。
+- 新增 [多项目问答评测 HTML](evaluation/project-question-results.html) / [JSON](evaluation/project-question-results.json)：3 项目、24 问（8 开发、16 验证）。参考标注冻结后再运行，保留所有未命中。两侧参考覆盖打平：开发集各 15/17，验证集各 22/22。
+- 新增 [答案准确率复核](evaluation/answer-review.json) 与 [折算报告](evaluation/project-question-accuracy.json)：逐题判“结论是否直接回答”与“整卡是否解决问题”，三档计分。整卡 **0.812（开发）/ 0.781（验证）**，界面首屏结论只有 **0.375 / 0.375**，两个检索方法同分。失分集中在两处：列举行问题（“有哪些安装位置”“覆盖情况”）的结论在讲路径或扫描状态；否定题（“不存在的组件”）三个项目都改述成了别的组件，未声明实体不存在。引用语义支持仍未复核。
 - 两个验证项目此前用于导入兼容性检查，因此不宣称完全未见数据；补充文档是人工编写的未执行检查要求，不是上游项目测试记录。排序参数与证据预算未因结果调整。
 
-复现：`python scripts/evaluate_project_questions.py`；可用 `--split dev` 或 `--split validation`。首页“多项目问答评测”提供完整记录。演示操作见 [DEMO_GUIDE.md](DEMO_GUIDE.md)。默认离线，本版开发验收没有新的模型费用。
+复现：`python scripts/evaluate_project_questions.py`；可用 `--split dev` 或 `--split validation`。答案准确率折算用 `python scripts/score_answer_review.py`。首页“多项目问答评测”提供完整记录。演示操作见 [DEMO_GUIDE.md](DEMO_GUIDE.md)。默认离线，本版开发验收没有新的模型费用。
 
 ### v0.11 答案卡与补证对照
 
@@ -73,7 +74,26 @@ v0.12 增加答案条目与前后原文联动、真实检索过程回放、当�
 - “查看原文”自动展开证据并高亮对应原句；重复句按原始位置定位，历史回放也可使用。图引用可直接跳到对应路径。
 - 首页“打开离线对比评测”展示固定样本、指标定义与失败记录。60 个检索问题 + 60 个长文档片段问题，按 6 个合成项目划分 dev/test；三种检索和两种片段策略共 300 条运行记录。不是 300 个独立问题，也不是模型正确率。
 
-复现开发集：`python scripts/benchmark.py --split dev --output evaluation/reproduced-dev.json`。冻结测试集使用 `--split test`；不要根据其结果调参再称作未见测试集。完整报告：[HTML](evaluation/benchmark-results.html)、[JSON](evaluation/benchmark-results.json)、[样本与标注](evaluation/benchmark-fixture.json)。TF-IDF 只是词项向量基线，真实语义 embedding 对比未运行。
+复现开发集：`python scripts/benchmark.py --split dev --output evaluation/reproduced-dev.json`。冻结测试集使用 `--split test`；不要根据其结果调参再称作未见测试集。完整报告：[HTML](evaluation/benchmark-results.html)、[JSON](evaluation/benchmark-results.json)、[样本与标注](evaluation/benchmark-fixture.json)。
+
+TF-IDF 只是词项向量基线。真实语义召回已用本地 bge-small-zh-v1.5（512 维、ONNX、中文、512 token 截断）重跑，向量经 OpenAI 兼容 `/v1/embeddings` 取得：
+
+- **k=3**：BM25 recall@3 = 0.9062，语义 + RRF 与图路径增强都是 **0.9688**（+6.25 个百分点）；三方法 MRR 均为 1.0。差异题目每侧 3 道，都是同一类“某一实体的全部安装位置”问题。
+- **k=5**：三种方法全部饱和到 recall@5 = 1.0、precision@5 = 0.325，这个合成集在 k=5 上已无法区分方法。
+- **弃答行为变了**：每侧 1 条无参考问题，BM25 返回空（`abstained`=1），语义分支照常返回 5 条（`abstained`=0）。这是既有设计——`eligible` 在语义模式下不再要求词项得分大于 0；接入真实项目时要自己加相似度阈值，否则“找不到证据”会变成“给一堆不相关证据”。
+- **代价**：单题耗时约 1.2 ms → 约 17 ms（本机 CPU 推理），语义分支只精排 BM25 前 80 个片段。
+
+报告：[k=3](evaluation/benchmark-embedding-k3.html) · [k=5](evaluation/benchmark-embedding-k5.html)。语义召回复现：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-embedding.txt
+.\.venv\Scripts\python.exe scripts\local_embedding_server.py --model-path .models\bge-small-zh\tree
+$env:LZ_EMBEDDING_BASE_URL='http://127.0.0.1:8799/v1'
+$env:LZ_EMBEDDING_MODEL='bge-small-zh-v1.5'
+.\.venv\Scripts\python.exe scripts\benchmark.py --split all --k 3 --embeddings --output evaluation/benchmark-embedding-k3.json
+```
+
+模型权重不进仓库（`.models/` 已在忽略规则里）；向量服务只监听 `127.0.0.1`，不联网推理，也不需要 API Key。
 
 ## 当前已经实现
 
@@ -317,6 +337,8 @@ scripts/verify_public_projects.py 公开固定版本锁文件结构检查
 ```
 
 测试覆盖多路径与部分修复、深路径和环、悬空依赖、版本身份冲突、未知项、OSV 分页与失败、模型虚构引用、API 文件导入与同源保护等。功能验收结果保存到 `evaluation/smoke-results.json`。
+
+v0.12 本地复跑 Python 检查 **684 项通过，31.29 秒**（Python 3.13.18、fastapi 0.162.0、pytest 9.2.0），保留 1 个既有 Starlette 弃用警告；同一提交在 v0.12 验收时为 678 项 / 61.82 秒，差的 6 项是本次新增的语义召回与答案复核测试，耗时差异来自机器。远端 CI 以对应提交的 Actions 为准，这里不宣称远端已通过。答案准确率复核 **24/24 题全部判定、无遗漏**，见 [折算报告](evaluation/project-question-accuracy.json)。
 
 v0.10 本地 Python 检查 **624 项通过，31.61 秒**，保留 1 个既有弃用警告；固定功能检查 **16/16**。Node 常规协议检查为既有案例 **18 项**、当前项目与主界面集成 **41 项**，合计 **59 项**；另以实际后端离线输出验证 **1 项**契约，本地共 **60 项**。常规 59 项纳入 CI 命令，但这不是远端 CI 已通过的声明。固定任务 16 项参考证据覆盖全部打平；两个公开项目输入均可导入并保留覆盖缺口，21 份冻结案例原始材料未变。
 

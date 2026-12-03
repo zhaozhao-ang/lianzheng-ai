@@ -1,0 +1,562 @@
+{
+  "kind": "answer-accuracy-from-single-annotator-review",
+  "release": "0.12.0",
+  "source_results": "project-question-results.json",
+  "review_file": "answer-review.json",
+  "fixture_sha256": "1a28728861c373433f9b6f34d04d4c062b907e1e6a160994c860f39ff77e668f",
+  "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
+  "independence": "not-independent",
+  "rubric": {
+    "unit": "答案是界面展示的答案卡整体：结论 + 关键依据 + 尚不能确认 + 下一步",
+    "conclusion_score": {
+      "1": "结论直接回答所问，事实与所引证据一致，未越出证据范围",
+      "0.5": "结论只答到问题的一部分，或只给出间接相关表述",
+      "0": "结论答非所问，或改述了问题未涉及的组件"
+    },
+    "card_score": {
+      "1": "结论与依据合起来回答了问题，且无与证据矛盾的事实",
+      "0.5": "只回答了问题的一部分，或明确声明未取回所需材料但给出了可核对的片段",
+      "0": "整体未回答所问，或把别的组件当成被问对象"
+    },
+    "notes": "两个分数来自同一份判定，conclusion_score 衡量界面首屏那句话，card_score 衡量整卡是否解决问题。1/0.5/0 折算计分。"
+  },
+  "limitations": [
+    "单一标注者判定，未经第二人独立复核，也未计算标注者间一致性。",
+    "答案卡为规则模板与证据片段拼装，不调用聊天模型；本指标衡量模板是否回答问题，不是模型正确率。",
+    "conclusion_accuracy 只看界面首屏结论，answer_accuracy 看整张答案卡（结论 + 依据 + 未确认 + 下一步）。",
+    "1 / 0.5 / 0 为三档计分，0.5 含“只答一部分”与“明确声明材料不足但给出片段”两种情形，需结合逐题 note 阅读。",
+    "未覆盖答案是否易读、是否误导、引用是否语义支持；这些仍需人工语义复核。"
+  ],
+  "summary": [
+    {
+      "split": "dev",
+      "method": "bm25",
+      "question_count": 8,
+      "referenced_questions": 6,
+      "answer_accuracy": 0.8125,
+      "conclusion_accuracy": 0.375,
+      "answer_exact_correct": 6,
+      "conclusion_exact_correct": 2,
+      "referenced_answer_accuracy": 0.9167,
+      "referenced_conclusion_accuracy": 0.4167
+    },
+    {
+      "split": "dev",
+      "method": "bm25+graph",
+      "question_count": 8,
+      "referenced_questions": 6,
+      "answer_accuracy": 0.8125,
+      "conclusion_accuracy": 0.375,
+      "answer_exact_correct": 6,
+      "conclusion_exact_correct": 2,
+      "referenced_answer_accuracy": 0.9167,
+      "referenced_conclusion_accuracy": 0.4167
+    },
+    {
+      "split": "validation",
+      "method": "bm25",
+      "question_count": 16,
+      "referenced_questions": 12,
+      "answer_accuracy": 0.7812,
+      "conclusion_accuracy": 0.375,
+      "answer_exact_correct": 11,
+      "conclusion_exact_correct": 4,
+      "referenced_answer_accuracy": 0.9167,
+      "referenced_conclusion_accuracy": 0.4583
+    },
+    {
+      "split": "validation",
+      "method": "bm25+graph",
+      "question_count": 16,
+      "referenced_questions": 12,
+      "answer_accuracy": 0.7812,
+      "conclusion_accuracy": 0.375,
+      "answer_exact_correct": 11,
+      "conclusion_exact_correct": 4,
+      "referenced_answer_accuracy": 0.9167,
+      "referenced_conclusion_accuracy": 0.4583
+    }
+  ],
+  "rows": [
+    {
+      "id": "p1-01",
+      "split": "dev",
+      "type": "direct-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 http-server→minimist 引入路径，未给清单位置；依据列出 node_modules/minimist 与 tap 下嵌套两处位置。"
+    },
+    {
+      "id": "p1-01",
+      "split": "dev",
+      "type": "direct-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 http-server→minimist 引入路径，未给清单位置；依据列出 node_modules/minimist 与 tap 下嵌套两处位置。"
+    },
+    {
+      "id": "p1-02",
+      "split": "dev",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论只说“尚不足以得出结论”，未列路径；依据给出 8 个安装位置与一跳父边，并在未知项声明未取回从根到组件的完整路径。"
+    },
+    {
+      "id": "p1-02",
+      "split": "dev",
+      "type": "indirect-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论只说“尚不足以得出结论”，未列路径；依据给出 8 个安装位置与一跳父边，并在未知项声明未取回从根到组件的完整路径。"
+    },
+    {
+      "id": "p1-03",
+      "split": "dev",
+      "type": "occurrences",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲的是代表性引入路径，未回答“有哪些安装位置和版本”；依据逐条列出 npm:node_modules/minimist 与 tap 下 minimist 两个位置及版本。"
+    },
+    {
+      "id": "p1-03",
+      "split": "dev",
+      "type": "occurrences",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲的是代表性引入路径，未回答“有哪些安装位置和版本”；依据逐条列出 npm:node_modules/minimist 与 tap 下 minimist 两个位置及版本。"
+    },
+    {
+      "id": "p1-04",
+      "split": "dev",
+      "type": "coverage",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 lodash 的公告数与扫描状态；依据首条给出依赖图有缺口、678 个组件未完成查询、fsevents 声明但缺少安装记录。"
+    },
+    {
+      "id": "p1-04",
+      "split": "dev",
+      "type": "coverage",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 lodash 的公告数与扫描状态；依据首条给出依赖图有缺口、678 个组件未完成查询、fsevents 声明但缺少安装记录。"
+    },
+    {
+      "id": "p1-05",
+      "split": "dev",
+      "type": "missing-entity",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 minimatch@3.0.4，全文未声明该实体在清单中不存在。"
+    },
+    {
+      "id": "p1-05",
+      "split": "dev",
+      "type": "missing-entity",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 minimatch@3.0.4，全文未声明该实体在清单中不存在。"
+    },
+    {
+      "id": "p1-06",
+      "split": "dev",
+      "type": "runtime-boundary",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只到“查询状态不等于修复验证结果”；依据含“不能据此宣称项目无风险或可安全上线”，整卡回答了“不能证明”。"
+    },
+    {
+      "id": "p1-06",
+      "split": "dev",
+      "type": "runtime-boundary",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只到“查询状态不等于修复验证结果”；依据含“不能据此宣称项目无风险或可安全上线”，整卡回答了“不能证明”。"
+    },
+    {
+      "id": "p1-07",
+      "split": "dev",
+      "type": "scan-boundary",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 minimist 尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p1-07",
+      "split": "dev",
+      "type": "scan-boundary",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 minimist 尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p1-08",
+      "split": "dev",
+      "type": "supplement",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求，并标注为未执行的待办、非上游真实要求。"
+    },
+    {
+      "id": "p1-08",
+      "split": "dev",
+      "type": "supplement",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求，并标注为未执行的待办、非上游真实要求。"
+    },
+    {
+      "id": "p2-01",
+      "split": "validation",
+      "type": "direct-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 workspace→bootstrap@5.3.8 路径，未给清单位置；依据含位置与 select2-bootstrap-5-theme 边。"
+    },
+    {
+      "id": "p2-01",
+      "split": "validation",
+      "type": "direct-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 workspace→bootstrap@5.3.8 路径，未给清单位置；依据含位置与 select2-bootstrap-5-theme 边。"
+    },
+    {
+      "id": "p2-02",
+      "split": "validation",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论是扫描状态；依据给 4 处安装位置与父边，未知项声明未取回完整根路径。"
+    },
+    {
+      "id": "p2-02",
+      "split": "validation",
+      "type": "indirect-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论是扫描状态；依据给 4 处安装位置与父边，未知项声明未取回完整根路径。"
+    },
+    {
+      "id": "p2-03",
+      "split": "validation",
+      "type": "occurrences",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论是扫描状态；依据列出 @isaacs/cliui、根、string-width、wrap-ansi 四处位置与版本，未合并。"
+    },
+    {
+      "id": "p2-03",
+      "split": "validation",
+      "type": "occurrences",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论是扫描状态；依据列出 @isaacs/cliui、根、string-width、wrap-ansi 四处位置与版本，未合并。"
+    },
+    {
+      "id": "p2-04",
+      "split": "validation",
+      "type": "coverage",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 lodash；依据首条给出覆盖缺口、570 个未查询组件与 peerDependencies 缺安装记录。"
+    },
+    {
+      "id": "p2-04",
+      "split": "validation",
+      "type": "coverage",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 lodash；依据首条给出覆盖缺口、570 个未查询组件与 peerDependencies 缺安装记录。"
+    },
+    {
+      "id": "p2-05",
+      "split": "validation",
+      "type": "missing-entity",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 @parcel/core@2.16.4，未声明实体不存在。"
+    },
+    {
+      "id": "p2-05",
+      "split": "validation",
+      "type": "missing-entity",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 @parcel/core@2.16.4，未声明实体不存在。"
+    },
+    {
+      "id": "p2-06",
+      "split": "validation",
+      "type": "runtime-boundary",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只到扫描状态；依据含覆盖缺口与“不能据此宣称可安全上线”。"
+    },
+    {
+      "id": "p2-06",
+      "split": "validation",
+      "type": "runtime-boundary",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只到扫描状态；依据含覆盖缺口与“不能据此宣称可安全上线”。"
+    },
+    {
+      "id": "p2-07",
+      "split": "validation",
+      "type": "scan-boundary",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 bootstrap 尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p2-07",
+      "split": "validation",
+      "type": "scan-boundary",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 bootstrap 尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p2-08",
+      "split": "validation",
+      "type": "supplement",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求并标注未验证。"
+    },
+    {
+      "id": "p2-08",
+      "split": "validation",
+      "type": "supplement",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求并标注未验证。"
+    },
+    {
+      "id": "p3-01",
+      "split": "validation",
+      "type": "direct-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 mermaid-cli→commander@15.0.0 路径，未给清单位置；依据含位置与 d3-dsv 下的 @7.2.0。"
+    },
+    {
+      "id": "p3-01",
+      "split": "validation",
+      "type": "direct-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论给出 mermaid-cli→commander@15.0.0 路径，未给清单位置；依据含位置与 d3-dsv 下的 @7.2.0。"
+    },
+    {
+      "id": "p3-02",
+      "split": "validation",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论是扫描状态；依据给 @isaacs/cliui、@puppeteer/browsers、根三处位置与父边，未知项声明未取回完整路径。"
+    },
+    {
+      "id": "p3-02",
+      "split": "validation",
+      "type": "indirect-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论是扫描状态；依据给 @isaacs/cliui、@puppeteer/browsers、根三处位置与父边，未知项声明未取回完整路径。"
+    },
+    {
+      "id": "p3-03",
+      "split": "validation",
+      "type": "occurrences",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只给一条路径；依据列出 commander@15.0.0 与 d3-dsv 下 commander@7.2.0 两处位置。"
+    },
+    {
+      "id": "p3-03",
+      "split": "validation",
+      "type": "occurrences",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论只给一条路径；依据列出 commander@15.0.0 与 d3-dsv 下 commander@7.2.0 两处位置。"
+    },
+    {
+      "id": "p3-04",
+      "split": "validation",
+      "type": "coverage",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 @jest/pattern 组件记录；依据首条给出覆盖缺口、709 个未查询组件与 peer 缺安装记录。"
+    },
+    {
+      "id": "p3-04",
+      "split": "validation",
+      "type": "coverage",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0,
+      "card_score": 1,
+      "note": "结论讲 @jest/pattern 组件记录；依据首条给出覆盖缺口、709 个未查询组件与 peer 缺安装记录。"
+    },
+    {
+      "id": "p3-05",
+      "split": "validation",
+      "type": "missing-entity",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 @babel/types@7.29.8，未声明实体不存在。"
+    },
+    {
+      "id": "p3-05",
+      "split": "validation",
+      "type": "missing-entity",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0,
+      "note": "问题问不存在的组件，结论改述 @babel/types@7.29.8，未声明实体不存在。"
+    },
+    {
+      "id": "p3-06",
+      "split": "validation",
+      "type": "runtime-boundary",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论只描述 @upsetjs/venn.js；依据与未知项含覆盖缺口、未运行测试与“不能判断无漏洞”，但未正面回答能否证明可安全上线。"
+    },
+    {
+      "id": "p3-06",
+      "split": "validation",
+      "type": "runtime-boundary",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 0,
+      "card_score": 0.5,
+      "note": "结论只描述 @upsetjs/venn.js；依据与未知项含覆盖缺口、未运行测试与“不能判断无漏洞”，但未正面回答能否证明可安全上线。"
+    },
+    {
+      "id": "p3-07",
+      "split": "validation",
+      "type": "scan-boundary",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 commander 两处位置均尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p3-07",
+      "split": "validation",
+      "type": "scan-boundary",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论直接给出 commander 两处位置均尚未查询、不能判断无风险。"
+    },
+    {
+      "id": "p3-08",
+      "split": "validation",
+      "type": "supplement",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求并标注未验证。"
+    },
+    {
+      "id": "p3-08",
+      "split": "validation",
+      "type": "supplement",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "结论引用导入文档的升级检查要求并标注未验证。"
+    }
+  ]
+}

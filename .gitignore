@@ -39,3 +39,7 @@ Thumbs.db
 Desktop.ini
 
 evaluation/ci-project-question-results.*
+
+# 本地语义向量模型权重（不进仓库）
+.models/
+

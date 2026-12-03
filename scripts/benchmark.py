@@ -35,10 +35,10 @@ def tfidf_rank(question,documents):
     return [i for i,_ in sorted(scores,key=lambda row:-row[1])]
 
 
-def rank(question,scenario,method,k):
+def rank(question,scenario,method,k,retriever=None):
     documents=scenario['documents']
     if method=='tfidf-cosine':return tfidf_rank(question,documents)[:k]
-    found,_,_=Retriever().retrieve(question,documents,limit=len(documents))
+    found,_,_=(retriever or Retriever()).retrieve(question,documents,limit=len(documents))
     lexical=[d['id'] for d in found]
     if method=='bm25':return lexical[:k]
     graph=scenario['graph'];root=next(n for n in graph['nodes'] if n['id']==graph['root'])
@@ -71,43 +71,69 @@ def aggregate(rows):
     return result
 
 
-def run(fixture,split,k):
+def run(fixture,split,k,use_embeddings=False):
     data=json.loads(fixture.read_text(encoding='utf-8'));results=[]
-    # Explicitly disable optional remote embeddings even if the caller configured them.
-    with patch.dict(os.environ,{'LZ_EMBEDDING_BASE_URL':'','LZ_EMBEDDING_MODEL':''}):
-        for scenario in data['scenarios']:
-            if split!='all' and scenario['split']!=split:continue
-            input_only={key:scenario[key] for key in ('graph','documents')}
-            for case in scenario['questions']:
-                for method in ('bm25','tfidf-cosine','bm25+graph-paths'):
-                    start=time.perf_counter();found=rank(case['question'],input_only,method,k)
-                    results.append({'task':'retrieval','split':scenario['split'],'method':method,**case,
-                                    'retrieved_ids':found,**metrics(found,case['relevant_ids'],k),
-                                    'elapsed_ms':round((time.perf_counter()-start)*1000,4)})
-            for case in scenario['excerpt_questions']:
-                source=scenario['long_document']
-                for method in ('prefix-first4','question-ranked4'):
-                    start=time.perf_counter()
-                    if method=='prefix-first4':quotes=[s['quote'] for s in literal_spans(source[:4000])[:4]]
-                    else:
-                        text,ranges=select_excerpt(source,case['question'],4000)
-                        quotes=[q['quote'] for q in quote_catalog([{'id':'doc','text':text,'excerpt_ranges':ranges}],case['question'])]
-                    results.append({'task':'excerpt','split':scenario['split'],'method':method,**case,
-                                    'selected_quotes':quotes,'expected_quote_found':case['expected_quote'] in quotes,
-                                    'elapsed_ms':round((time.perf_counter()-start)*1000,4)})
+    base,model=os.getenv('LZ_EMBEDDING_BASE_URL',''),os.getenv('LZ_EMBEDDING_MODEL','')
+    semantic=bool(use_embeddings and base and model)
+    methods=['bm25','tfidf-cosine','bm25+graph-paths']+(['bm25+embedding-rrf'] if semantic else [])
+    retriever=Retriever()
+    # 只有显式开启时才允许语义召回；其余方法保持纯词项，避免对照组被向量污染。
+    offline={'LZ_EMBEDDING_BASE_URL':'','LZ_EMBEDDING_MODEL':''}
+    stats={'requests':0}
+    def counted(self,texts):
+        before=len(self.embedding_cache);vectors=type(self).embed(self,texts)
+        if len(self.embedding_cache)>before:stats['requests']+=1
+        return vectors
+    if semantic:
+        import types
+        retriever.embed=types.MethodType(counted,retriever)
+    for scenario in data['scenarios']:
+        if split!='all' and scenario['split']!=split:continue
+        input_only={key:scenario[key] for key in ('graph','documents')}
+        for case in scenario['questions']:
+            for method in methods:
+                start=time.perf_counter()
+                if method=='bm25+embedding-rrf':
+                    found=rank(case['question'],input_only,method,k,retriever)
+                else:
+                    with patch.dict(os.environ,offline):
+                        found=rank(case['question'],input_only,method,k,retriever)
+                results.append({'task':'retrieval','split':scenario['split'],'method':method,**case,
+                                'retrieved_ids':found,**metrics(found,case['relevant_ids'],k),
+                                'elapsed_ms':round((time.perf_counter()-start)*1000,4)})
+        for case in scenario['excerpt_questions']:
+            source=scenario['long_document']
+            for method in ('prefix-first4','question-ranked4'):
+                start=time.perf_counter()
+                if method=='prefix-first4':quotes=[s['quote'] for s in literal_spans(source[:4000])[:4]]
+                else:
+                    text,ranges=select_excerpt(source,case['question'],4000)
+                    quotes=[q['quote'] for q in quote_catalog([{'id':'doc','text':text,'excerpt_ranges':ranges}],case['question'])]
+                results.append({'task':'excerpt','split':scenario['split'],'method':method,**case,
+                                'selected_quotes':quotes,'expected_quote_found':case['expected_quote'] in quotes,
+                                'elapsed_ms':round((time.perf_counter()-start)*1000,4)})
     summaries=[]
     for split_ in sorted({r['split'] for r in results}):
         for method in dict.fromkeys(r['method'] for r in results):
             rows=[r for r in results if r['split']==split_ and r['method']==method]
             if rows:summaries.append({'split':split_,'method':method,**aggregate(rows)})
+    limitations=['合成数据按项目分组；模板相似，不能代表真实业务分布或独立专家评测。',
+                 '各检索方法使用相同清单边与文本。图增强复用项目路径遍历，但此实验不等于完整问答服务效果。',
+                 '只评证据检索和片段命中，不测答案正确率、语义支持率或幻觉率。',
+                 'precision@k 分母固定为 k；空标注问题单独统计 abstained，不计入 recall/MRR。',
+                 '延迟为本机单次测量，不代表线上 SLA；原文片段命中仅按预标注的完整句子判定。']
+    if semantic:
+        limitations.insert(2,'语义召回使用本地 bge-small-zh-v1.5（512 维、ONNX、离线），向量通过 OpenAI 兼容 /v1/embeddings 取得；'
+                             '本机 CPU 推理，延迟不可与线上向量库比较。')
+        limitations.insert(3,'bm25+embedding-rrf 的语义分支只对 BM25 前 80 个片段精排，其余片段仍按词项参与排序；'
+                             '融合为 RRF（k=60），未调参。')
+    else:
+        limitations.insert(2,'TF-IDF 是词项向量基线，不是语义 embedding；本次未开启真实语义向量评测。')
     return {'kind':'offline-retrieval-and-excerpt-comparison','fixture_sha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),
-            'k':k,'model_calls':0,'embedding_api_calls':0,'human_reviewed':data['human_reviewed'],
-            'limitations':['合成数据按项目分组；模板相似，不能代表真实业务分布或独立专家评测。',
-                            '三种检索使用相同清单边与文本。图增强复用项目路径遍历，但此实验不等于完整问答服务效果。',
-                            'TF-IDF 是词项向量基线，不是语义 embedding；真实语义向量评测尚未运行。',
-                            '只评证据检索和片段命中，不测答案正确率、语义支持率或幻觉率。',
-                            'precision@k 分母固定为 k；空标注问题单独统计 abstained，不计入 recall/MRR。',
-                            '延迟为本机单次测量，不代表线上 SLA；原文片段命中仅按预标注的完整句子判定。'],
+            'k':k,'model_calls':0,'embedding_api_calls':stats['requests'] if semantic else 0,
+            'embedding':{'model':model,'base_url':base,'dim':512,'unique_texts':len(retriever.embedding_cache)} if semantic else None,
+            'human_reviewed':data['human_reviewed'],
+            'limitations':limitations,
             'summaries':summaries,'results':results}
 
 
@@ -134,9 +160,13 @@ if __name__=='__main__':
     parser.add_argument('--split',choices=['dev','test','all'],default='dev')
     parser.add_argument('--k',type=int,default=5)
     parser.add_argument('--output',type=Path,default=ROOT/'evaluation/benchmark-results.json')
+    parser.add_argument('--embeddings',action='store_true',
+                        help='启用真实语义召回对照；需要 LZ_EMBEDDING_BASE_URL 与 LZ_EMBEDDING_MODEL')
     args=parser.parse_args()
     if not 1<=args.k<=20:parser.error('--k must be 1..20')
-    report=run(args.fixture,args.split,args.k)
+    if args.embeddings and not (os.getenv('LZ_EMBEDDING_BASE_URL') and os.getenv('LZ_EMBEDDING_MODEL')):
+        parser.error('--embeddings 需要先设置 LZ_EMBEDDING_BASE_URL 与 LZ_EMBEDDING_MODEL')
+    report=run(args.fixture,args.split,args.k,use_embeddings=args.embeddings)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     write_html(report,args.output.with_suffix('.html'))
