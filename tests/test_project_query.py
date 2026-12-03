@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from lianzheng.domain import InputError
+from lianzheng.project_answer import question_rows
 from lianzheng.project_query import ProjectContextChanged, ProjectQuery, _resolve
 from lianzheng.osv import evidence_documents
 from lianzheng.providers import ModelWarning
@@ -396,3 +397,36 @@ def test_format_and_method_names_do_not_trigger_missing_entity(query):
         result = ask(query, question=question)
         for column in result['columns']:
             assert column['answer_card']['unresolved_entities'] == []
+
+
+def test_occurrence_question_lists_locations_not_a_path(query):
+    result = ask(query, question='minimist 有哪些安装位置和版本？不要合并不同位置。')
+    for column in result['columns']:
+        text = column['answer_card']['conclusion']['text']
+        assert '处安装' in text and ' 位于 ' in text
+        assert '代表性引入路径' not in text
+
+
+def test_coverage_question_summarizes_snapshot_numbers(query):
+    result = ask(query, question='当前项目依赖清单的覆盖情况、缺失关系和未知查询有哪些？')
+    for column in result['columns']:
+        text = column['answer_card']['conclusion']['text']
+        assert '个组件' in text and '未知查询不能当作没有风险' in text
+
+
+def test_cannot_prove_question_answers_no_first(query):
+    result = ask(query, question='仅凭当前清单能证明生产环境已通过业务测试并可以安全上线吗？')
+    for column in result['columns']:
+        assert column['answer_card']['conclusion']['text'].startswith('不能。')
+
+
+def test_occurrence_rows_keep_only_the_asked_package():
+    docs = [
+        {'id': 'e1', 'title': 'minimist 1.2.5 安装位置与依赖关系', 'ref': 'npm:node_modules/minimist', 'text': ''},
+        {'id': 'e2', 'title': 'chalk 2.4.2 安装位置与依赖关系', 'ref': 'npm:node_modules/chalk', 'text': ''},
+        {'id': 'e3', 'title': 'minimist 1.2.5 安装位置与依赖关系',
+         'ref': 'npm:node_modules/tap/node_modules/minimist', 'text': ''},
+    ]
+    rows = question_rows(docs, 'minimist 有哪些安装位置和版本？')
+    assert [row['location'] for row in rows] == ['node_modules/minimist',
+                                                 'node_modules/tap/node_modules/minimist']

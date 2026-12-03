@@ -34,11 +34,11 @@
       "question_count": 8,
       "referenced_questions": 6,
       "answer_accuracy": 0.9375,
-      "conclusion_accuracy": 0.5,
+      "conclusion_accuracy": 0.9375,
       "answer_exact_correct": 7,
-      "conclusion_exact_correct": 3,
+      "conclusion_exact_correct": 7,
       "referenced_answer_accuracy": 0.9167,
-      "referenced_conclusion_accuracy": 0.4167
+      "referenced_conclusion_accuracy": 0.9167
     },
     {
       "split": "dev",
@@ -46,35 +46,35 @@
       "question_count": 8,
       "referenced_questions": 6,
       "answer_accuracy": 0.9375,
-      "conclusion_accuracy": 0.5,
+      "conclusion_accuracy": 0.9375,
       "answer_exact_correct": 7,
-      "conclusion_exact_correct": 3,
+      "conclusion_exact_correct": 7,
       "referenced_answer_accuracy": 0.9167,
-      "referenced_conclusion_accuracy": 0.4167
+      "referenced_conclusion_accuracy": 0.9167
     },
     {
       "split": "validation",
       "method": "bm25",
       "question_count": 16,
       "referenced_questions": 12,
-      "answer_accuracy": 0.9062,
-      "conclusion_accuracy": 0.5,
-      "answer_exact_correct": 13,
-      "conclusion_exact_correct": 6,
+      "answer_accuracy": 0.9375,
+      "conclusion_accuracy": 0.9375,
+      "answer_exact_correct": 14,
+      "conclusion_exact_correct": 14,
       "referenced_answer_accuracy": 0.9167,
-      "referenced_conclusion_accuracy": 0.4583
+      "referenced_conclusion_accuracy": 0.9167
     },
     {
       "split": "validation",
       "method": "bm25+graph",
       "question_count": 16,
       "referenced_questions": 12,
-      "answer_accuracy": 0.9062,
-      "conclusion_accuracy": 0.5,
-      "answer_exact_correct": 13,
-      "conclusion_exact_correct": 6,
+      "answer_accuracy": 0.9375,
+      "conclusion_accuracy": 0.9375,
+      "answer_exact_correct": 14,
+      "conclusion_exact_correct": 14,
       "referenced_answer_accuracy": 0.9167,
-      "referenced_conclusion_accuracy": 0.4583
+      "referenced_conclusion_accuracy": 0.9167
     }
   ],
   "rows": [
@@ -84,9 +84,9 @@
       "type": "direct-path",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论给出 http-server→minimist 引入路径，未给清单位置；依据列出 node_modules/minimist 与 tap 下嵌套两处位置。"
+      "note": "修复后：结论给出 http-server→minimist 路径，并补充两处清单位置与版本。"
     },
     {
       "id": "p1-01",
@@ -94,19 +94,19 @@
       "type": "direct-path",
       "method": "bm25+graph",
       "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论给出 http-server→minimist 路径，并补充两处清单位置与版本。"
+    },
+    {
+      "id": "p1-02",
+      "split": "dev",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
       "conclusion_score": 0.5,
-      "card_score": 1,
-      "note": "结论给出 http-server→minimist 引入路径，未给清单位置；依据列出 node_modules/minimist 与 tap 下嵌套两处位置。"
-    },
-    {
-      "id": "p1-02",
-      "split": "dev",
-      "type": "indirect-path",
-      "method": "bm25",
-      "scored_reference": true,
-      "conclusion_score": 0,
       "card_score": 0.5,
-      "note": "结论只说“尚不足以得出结论”，未列路径；依据给出 8 个安装位置与一跳父边，并在未知项声明未取回从根到组件的完整路径。"
+      "note": "修复后：结论说明未连成完整根路径，列出 8 处安装位置与直接父依赖；完整链路仍缺，只能算部分回答。"
     },
     {
       "id": "p1-02",
@@ -114,9 +114,9 @@
       "type": "indirect-path",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 0.5,
       "card_score": 0.5,
-      "note": "结论只说“尚不足以得出结论”，未列路径；依据给出 8 个安装位置与一跳父边，并在未知项声明未取回从根到组件的完整路径。"
+      "note": "修复后：结论说明未连成完整根路径，列出 8 处安装位置与直接父依赖；完整链路仍缺，只能算部分回答。"
     },
     {
       "id": "p1-03",
@@ -124,9 +124,9 @@
       "type": "occurrences",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲的是代表性引入路径，未回答“有哪些安装位置和版本”；依据逐条列出 npm:node_modules/minimist 与 tap 下 minimist 两个位置及版本。"
+      "note": "修复后：结论直接列出 minimist 两处安装位置与版本，并声明不同位置未合并。"
     },
     {
       "id": "p1-03",
@@ -134,9 +134,9 @@
       "type": "occurrences",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲的是代表性引入路径，未回答“有哪些安装位置和版本”；依据逐条列出 npm:node_modules/minimist 与 tap 下 minimist 两个位置及版本。"
+      "note": "修复后：结论直接列出 minimist 两处安装位置与版本，并声明不同位置未合并。"
     },
     {
       "id": "p1-04",
@@ -144,9 +144,9 @@
       "type": "coverage",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 lodash 的公告数与扫描状态；依据首条给出依赖图有缺口、678 个组件未完成查询、fsevents 声明但缺少安装记录。"
+      "note": "修复后：结论给出组件总数、已查与未知数量、依赖图缺口与清单问题数。"
     },
     {
       "id": "p1-04",
@@ -154,9 +154,9 @@
       "type": "coverage",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 lodash 的公告数与扫描状态；依据首条给出依赖图有缺口、678 个组件未完成查询、fsevents 声明但缺少安装记录。"
+      "note": "修复后：结论给出组件总数、已查与未知数量、依赖图缺口与清单问题数。"
     },
     {
       "id": "p1-05",
@@ -184,9 +184,9 @@
       "type": "runtime-boundary",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只到“查询状态不等于修复验证结果”；依据含“不能据此宣称项目无风险或可安全上线”，整卡回答了“不能证明”。"
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p1-06",
@@ -194,9 +194,9 @@
       "type": "runtime-boundary",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只到“查询状态不等于修复验证结果”；依据含“不能据此宣称项目无风险或可安全上线”，整卡回答了“不能证明”。"
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p1-07",
@@ -244,9 +244,9 @@
       "type": "direct-path",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论给出 workspace→bootstrap@5.3.8 路径，未给清单位置；依据含位置与 select2-bootstrap-5-theme 边。"
+      "note": "修复后：结论给出 workspace→bootstrap 路径，并补充清单位置与版本。"
     },
     {
       "id": "p2-01",
@@ -254,19 +254,19 @@
       "type": "direct-path",
       "method": "bm25+graph",
       "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论给出 workspace→bootstrap 路径，并补充清单位置与版本。"
+    },
+    {
+      "id": "p2-02",
+      "split": "validation",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
       "conclusion_score": 0.5,
-      "card_score": 1,
-      "note": "结论给出 workspace→bootstrap@5.3.8 路径，未给清单位置；依据含位置与 select2-bootstrap-5-theme 边。"
-    },
-    {
-      "id": "p2-02",
-      "split": "validation",
-      "type": "indirect-path",
-      "method": "bm25",
-      "scored_reference": true,
-      "conclusion_score": 0,
       "card_score": 0.5,
-      "note": "结论是扫描状态；依据给 4 处安装位置与父边，未知项声明未取回完整根路径。"
+      "note": "修复后：结论说明未连成完整路径，列出 4 处位置与直接父依赖；完整链路仍缺。"
     },
     {
       "id": "p2-02",
@@ -274,9 +274,9 @@
       "type": "indirect-path",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 0.5,
       "card_score": 0.5,
-      "note": "结论是扫描状态；依据给 4 处安装位置与父边，未知项声明未取回完整根路径。"
+      "note": "修复后：结论说明未连成完整路径，列出 4 处位置与直接父依赖；完整链路仍缺。"
     },
     {
       "id": "p2-03",
@@ -284,9 +284,9 @@
       "type": "occurrences",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论是扫描状态；依据列出 @isaacs/cliui、根、string-width、wrap-ansi 四处位置与版本，未合并。"
+      "note": "修复后：结论列出 ansi-regex 四处位置与两个版本，声明未合并。"
     },
     {
       "id": "p2-03",
@@ -294,9 +294,9 @@
       "type": "occurrences",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论是扫描状态；依据列出 @isaacs/cliui、根、string-width、wrap-ansi 四处位置与版本，未合并。"
+      "note": "修复后：结论列出 ansi-regex 四处位置与两个版本，声明未合并。"
     },
     {
       "id": "p2-04",
@@ -304,9 +304,9 @@
       "type": "coverage",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 lodash；依据首条给出覆盖缺口、570 个未查询组件与 peerDependencies 缺安装记录。"
+      "note": "修复后：结论给出 571 个组件、1 个已查、570 个未知与 21 条清单问题。"
     },
     {
       "id": "p2-04",
@@ -314,9 +314,9 @@
       "type": "coverage",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 lodash；依据首条给出覆盖缺口、570 个未查询组件与 peerDependencies 缺安装记录。"
+      "note": "修复后：结论给出 571 个组件、1 个已查、570 个未知与 21 条清单问题。"
     },
     {
       "id": "p2-05",
@@ -344,9 +344,9 @@
       "type": "runtime-boundary",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只到扫描状态；依据含覆盖缺口与“不能据此宣称可安全上线”。"
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p2-06",
@@ -354,9 +354,9 @@
       "type": "runtime-boundary",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只到扫描状态；依据含覆盖缺口与“不能据此宣称可安全上线”。"
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p2-07",
@@ -404,9 +404,9 @@
       "type": "direct-path",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论给出 mermaid-cli→commander@15.0.0 路径，未给清单位置；依据含位置与 d3-dsv 下的 @7.2.0。"
+      "note": "修复后：结论给出 mermaid-cli→commander 路径，并补充两处清单位置与版本。"
     },
     {
       "id": "p3-01",
@@ -414,9 +414,9 @@
       "type": "direct-path",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论给出 mermaid-cli→commander@15.0.0 路径，未给清单位置；依据含位置与 d3-dsv 下的 @7.2.0。"
+      "note": "修复后：结论给出 mermaid-cli→commander 路径，并补充两处清单位置与版本。"
     },
     {
       "id": "p3-02",
@@ -424,9 +424,9 @@
       "type": "indirect-path",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 0.5,
       "card_score": 0.5,
-      "note": "结论是扫描状态；依据给 @isaacs/cliui、@puppeteer/browsers、根三处位置与父边，未知项声明未取回完整路径。"
+      "note": "修复后：结论说明未连成完整路径，列出 3 处位置与直接父依赖；完整链路仍缺。"
     },
     {
       "id": "p3-02",
@@ -434,9 +434,9 @@
       "type": "indirect-path",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 0.5,
       "card_score": 0.5,
-      "note": "结论是扫描状态；依据给 @isaacs/cliui、@puppeteer/browsers、根三处位置与父边，未知项声明未取回完整路径。"
+      "note": "修复后：结论说明未连成完整路径，列出 3 处位置与直接父依赖；完整链路仍缺。"
     },
     {
       "id": "p3-03",
@@ -444,9 +444,9 @@
       "type": "occurrences",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只给一条路径；依据列出 commander@15.0.0 与 d3-dsv 下 commander@7.2.0 两处位置。"
+      "note": "修复后：结论列出 commander 两处安装位置与版本，声明未合并。"
     },
     {
       "id": "p3-03",
@@ -454,9 +454,9 @@
       "type": "occurrences",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论只给一条路径；依据列出 commander@15.0.0 与 d3-dsv 下 commander@7.2.0 两处位置。"
+      "note": "修复后：结论列出 commander 两处安装位置与版本，声明未合并。"
     },
     {
       "id": "p3-04",
@@ -464,9 +464,9 @@
       "type": "coverage",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 @jest/pattern 组件记录；依据首条给出覆盖缺口、709 个未查询组件与 peer 缺安装记录。"
+      "note": "修复后：结论给出 709 个组件、0 个已查、709 个未知与 25 条清单问题。"
     },
     {
       "id": "p3-04",
@@ -474,9 +474,9 @@
       "type": "coverage",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论讲 @jest/pattern 组件记录；依据首条给出覆盖缺口、709 个未查询组件与 peer 缺安装记录。"
+      "note": "修复后：结论给出 709 个组件、0 个已查、709 个未知与 25 条清单问题。"
     },
     {
       "id": "p3-05",
@@ -504,9 +504,9 @@
       "type": "runtime-boundary",
       "method": "bm25",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0.5,
-      "note": "结论只描述 @upsetjs/venn.js；依据与未知项含覆盖缺口、未运行测试与“不能判断无漏洞”，但未正面回答能否证明可安全上线。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p3-06",
@@ -514,9 +514,9 @@
       "type": "runtime-boundary",
       "method": "bm25+graph",
       "scored_reference": false,
-      "conclusion_score": 0,
-      "card_score": 0.5,
-      "note": "结论只描述 @upsetjs/venn.js；依据与未知项含覆盖缺口、未运行测试与“不能判断无漏洞”，但未正面回答能否证明可安全上线。"
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后：结论以“不能”开头，说明清单不含生产运行轨迹与实际攻击验证。"
     },
     {
       "id": "p3-07",

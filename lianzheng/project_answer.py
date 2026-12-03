@@ -107,6 +107,57 @@ def missing_entities(question, nodes):
     return found
 
 
+# 问题问的是“列一遍”而不是“解释一条”：列出全部位置、或汇总覆盖缺口。
+LIST_OCCURRENCE = re.compile(r'安装位置和版本|有哪些安装位置|哪些安装位置|不要合并|几处安装|安装了几')
+PATH_ASK = re.compile(r'路径|引入')
+COVERAGE_ASK = re.compile(r'覆盖情况|覆盖范围|清单覆盖|缺失关系|未知查询')
+# 问“能不能证明可以上线”时，结论必须先给“不能”，再给证据，不能去描述某个组件。
+CANNOT_PROVE = re.compile(r'(?:能|能否|可以)证明|安全上线|可以上线|能保证')
+
+
+def install_rows(occurrences):
+    """每处安装的名称、版本、位置；重复的位置只留一次，不同位置不合并。"""
+    rows = []
+    for doc in occurrences:
+        title = (doc.get('title') or '').split(' 安装位置')[0].strip()
+        name, _, version = title.rpartition(' ')
+        ref = doc.get('ref') or ''
+        location = ref.split(':', 1)[1] if ':' in ref else (doc.get('locator') or '')
+        if not name:
+            continue
+        if any((row['name'], row['version'], row['location']) == (name, version, location) for row in rows):
+            continue
+        rows.append({'name': name, 'version': version, 'location': location, 'id': doc['id']})
+    return rows
+
+
+def parent_names(doc, limit=3):
+    """安装位置片段里记录的直接父依赖，用来回答“被谁引入”。"""
+    names = []
+    for line in (doc.get('text') or '').splitlines():
+        if not line.startswith('依赖关系：') or '→' not in line:
+            continue
+        left = line.split('→', 1)[0].replace('依赖关系：', '').strip()
+        name = left.split(' [', 1)[0].rstrip('。')
+        if name and name not in names:
+            names.append(name)
+    return names[:limit]
+
+
+def question_rows(occurrences, question):
+    """只保留问题点名那个组件的安装位置。
+
+    检索会带回邻近组件的安装片段；不过滤就会把 chalk、merge-source-map 的位置
+    算成 minimist 的安装处。问题里没点名时，退回排名最靠前的那个组件名。
+    """
+    rows = install_rows(occurrences)
+    if not rows:
+        return rows
+    named = [r for r in rows if r['name'].lower() in question.lower()]
+    first = rows[0]['name']
+    return named or [r for r in rows if r['name'] == first]
+
+
 def answer_card(state, question, column):
     """Only this column's selected evidence may back a card claim.
 
@@ -137,19 +188,66 @@ def answer_card(state, question, column):
 
     path_ids = list(dict.fromkeys(identifier for path in paths for edge in path['edges']
                                  for identifier in edge['evidence_ids'] if identifier in lookup))
+    rows = question_rows(occurrences, question)
+    # “有哪些安装位置和版本”问的是清单事实，不是引入路径；不能因为句子里有“位置”就改答路径。
+    lists_occurrences = bool(LIST_OCCURRENCE.search(question)) and not PATH_ASK.search(question)
+    asks_coverage = bool(COVERAGE_ASK.search(question)) and bool(coverage)
+    asks_proof = bool(CANNOT_PROVE.search(question)) and bool(coverage)
     if unresolved:
         # 问题点名了一个本快照没有声明的组件：给出明确的“未收录”，
         # 不要拿最近的一条证据顶上，那样会把别的组件当成被问对象。
         conclusion = row(f'当前清单中未收录组件「{unresolved[0]}」，本侧没有它的安装位置、依赖路径或漏洞查询记录。')
     elif not selected:
         conclusion = row('本侧没有检索到可引用的当前项目片段，暂时无法回答这个问题。')
+    elif lists_occurrences and rows:
+        shown = rows[:4]
+        parts = [f"{r['version'] or '版本未记录'} 位于 {r['location'] or '位置未记录'}" for r in shown]
+        tail = f"，另有 {len(rows) - len(shown)} 处未展开" if len(rows) > len(shown) else ''
+        versions = {r['version'] for r in rows if r['version']}
+        conclusion = row(f"{rows[0]['name']} 在当前清单里有 {len(rows)} 处安装，不同位置没有合并：" +
+                         '；'.join(parts) + tail +
+                         f"。共 {len(versions)} 个版本，运行时以实际被加载的那个位置为准。",
+                         [r['id'] for r in shown])
+    elif asks_coverage:
+        numbers = state['coverage']
+        codes = list(dict.fromkeys(i['code'] for i in numbers['issues']))
+        detail = (f"，另有 {len(numbers['issues'])} 条清单问题（{'、'.join(codes[:3])}）" if codes else '')
+        conclusion = row(f"当前清单共 {numbers['component_count']} 个组件，"
+                         f"{numbers['checked_components']} 个已取得完整查询结论，"
+                         f"{numbers['unknown_components']} 个仍未确定；"
+                         f"依赖图{'完整' if numbers['graph_complete'] else '有缺口'}{detail}。"
+                         '未知查询不能当作没有风险。', ids(coverage))
+    elif asks_proof:
+        conclusion = row('不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，'
+                         '因此不能证明已通过业务测试，也不能据此判断可以安全上线。', ids(coverage))
     elif wants_action and documents:
         first = documents[0]
         conclusion = row('导入文档提供了处理线索：“' + _compact(first['text'], 180) +
                          '”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。', [first['id']])
     elif wants_path and paths:
+        located = ''
+        if rows:
+            located = (f"该组件在清单中有 {len(rows)} 处安装：" +
+                       '、'.join(f"{r['location']}（{r['version']}）" for r in rows[:3]) + '。')
         conclusion = row(f'本侧取回的清单声明可连通 {len(paths)} 条代表性引入路径：' +
-                         _compact(paths[0]['label'], 230) + '。这说明依赖关系，不代表运行时可利用性。', path_ids)
+                         _compact(paths[0]['label'], 230) + '。' + located +
+                         '这说明依赖关系，不代表运行时可利用性。',
+                         path_ids + [r['id'] for r in rows[:3]])
+    elif wants_path and rows:
+        # 没有连成从根到组件的完整路径，但安装位置与直接父依赖是真实记录，先把可用部分答出来。
+        target = rows[0]['name']
+        parents = []
+        for doc in occurrences:
+            if not (doc.get('title') or '').startswith(target + ' '):
+                continue
+            parents += [name for name in parent_names(doc) if name not in parents]
+        where = '、'.join(f"{r['location']}（{r['version']}）" for r in rows[:3])
+        more = f" 等 {len(rows)} 处" if len(rows) > 3 else ''
+        via = f"，直接父依赖包括 {'、'.join(parents[:3])}" if parents else ''
+        conclusion = row(f'本侧没有连成从项目根到 {rows[0]["name"]} 的完整路径；清单记录了 {len(rows)} 处安装位置'
+                         f'（{where}{more}）{via}。这说明它被这些包间接带入，'
+                         '但链路在这里断开，不能确认具体是哪一条根路径。',
+                         [r['id'] for r in rows[:3]])
     elif advisories:
         conclusion = row('本侧找到已保存的公告材料：' +
                          '、'.join(d.get('vulnerability') or d['title'] for d in advisories[:3]) +
