@@ -1,0 +1,3702 @@
+{
+  "release": "0.12.0",
+  "generated_at": "2026-12-03T06:10:00.587630+00:00",
+  "kind": "heldout2-project-offline-retrieval-evaluation",
+  "question_count": 8,
+  "project_count": 1,
+  "split": "heldout2",
+  "model_calls": 0,
+  "network_calls": 0,
+  "dependency_scripts_executed": false,
+  "passed": 122,
+  "total": 122,
+  "limitations": [
+    "开发者按冻结 lockfile 编写，题目写完后未按运行结果调整；仍属单作者题集，未经独立审核。",
+    "commander.js 是零运行时依赖库，214 个组件全部来自开发依赖树，不代表生产清单形态。",
+    "只把显式来源定位作为参考证据；无参考的边界问题不计检索覆盖率。",
+    "补充资料为人工构造的未执行检查要求，不是上游项目真实测试记录。",
+    "答案判定仍是单一标注者，未经第二人复核，未计算标注者间一致性。",
+    "自动通过数仅表示协议与隔离检查，不是答案准确率。",
+    "在临时数据库运行；导出已移除临时来源链接，复核请使用 projects.source 内的冻结文件路径和固定提交链接。",
+    "两侧共享候选语料和路径后处理，只比较 BM25 与 BM25 加图优先排序。",
+    "引用覆盖不等于语义支持；路径合法不等于覆盖全部依赖，真实模型问答未运行。"
+  ],
+  "projects": [
+    {
+      "id": "h2-commander",
+      "split": "heldout2",
+      "source": {
+        "repository": "tj/commander.js",
+        "commit": "a5a7dc084d4d2b7932e85ca049c5204e50a2c721",
+        "url": "https://github.com/tj/commander.js/tree/a5a7dc084d4d2b7932e85ca049c5204e50a2c721",
+        "path": "fixtures/public-projects/commander.js/package-lock.json",
+        "sha256": "18f9a6df54c4a2fa1f677e861da05f2b702db0f2a51195bb26ad681b9664549f",
+        "license": "MIT",
+        "license_path": "fixtures/public-projects/commander.js/LICENSE",
+        "license_sha256": "c05970b27504c80db0e1e8fd7e8ece9da7736a522119d0f48c6303ee33125443"
+      },
+      "coverage": {
+        "graph_complete": false,
+        "component_count": 214,
+        "checked_components": 0,
+        "unknown_components": 214,
+        "issues": [
+          {
+            "code": "composition",
+            "message": "清单声明其组成信息并不完整。"
+          },
+          {
+            "code": "import_warning",
+            "message": "node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。"
+          }
+        ],
+        "can_confirm_absence": false,
+        "knowledge_documents": 0
+      },
+      "supplement_origin": "synthetic evaluation requirement, not upstream testimony"
+    }
+  ],
+  "summary": [
+    {
+      "split": "heldout2",
+      "method": "bm25",
+      "question_count": 8,
+      "scored_questions": 6,
+      "reference_found": 9,
+      "reference_total": 9,
+      "micro_reference_coverage": 1.0,
+      "answer_accuracy": null,
+      "semantic_support": null
+    },
+    {
+      "split": "heldout2",
+      "method": "bm25+graph",
+      "question_count": 8,
+      "scored_questions": 6,
+      "reference_found": 9,
+      "reference_total": 9,
+      "micro_reference_coverage": 1.0,
+      "answer_accuracy": null,
+      "semantic_support": null
+    }
+  ],
+  "workflow_checks": [
+    {
+      "project_id": "h2-commander",
+      "check": "old-context-rejected-after-supplement",
+      "passed": true
+    },
+    {
+      "project_id": "h2-commander",
+      "check": "supplement-context-changed",
+      "passed": true,
+      "added_selected_items": 1,
+      "no_longer_selected_items": 0,
+      "meaning": "selection-set difference; not causal or semantic answer improvement"
+    }
+  ],
+  "results": [
+    {
+      "id": "b-01",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "direct-path",
+      "question": "prettier 的引入路径是什么？",
+      "references": [
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/prettier",
+          "locator": "/packages/node_modules~1prettier"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 3188,
+          "retrieval_ms": 12.98,
+          "selected": [
+            {
+              "id": "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1",
+              "stable_key": "item-91d3d806a1a67dcf4fa734f557996637",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/prettier",
+              "source": "snapshot-normalized-fact",
+              "title": "prettier 3.9.9 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1prettier",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "bab2cdfbdf5b5240d981923d8ffe5bea41ad1254b0260e554c2f5e4e8c904416",
+              "source_excerpt": "{\"bin\": {\"prettier\": \"bin/prettier.cjs\"}, \"dev\": true, \"engines\": {\"node\": \">=14\"}, \"funding\": {\"url\": \"https://github.com/prettier/prettier?sponsor=1\"}, \"integrity\": \"sha512-Z/CJHIkdujO/OtN7nXUii0Rf3VT5SRuhjBA82Xvu2XhBUgX3nhP67T0LHceBdQLex7OOFGTox+Q5Yg8Jk2Qivg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/prettier/-/prettier-3.9.9.tgz\", \"version\": \"3.9.9\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-4e4a43ed2d9eed428eea608007ca6642",
+              "stable_key": "item-247d1bc3e62a6543b16a7e34f09b1548",
+              "kind": "scan",
+              "ref": "npm:node_modules/prettier",
+              "source": "snapshot-normalized-fact",
+              "title": "prettier 漏洞查询状态",
+              "locator": "/npm:node_modules~1prettier",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "4f3b5d52bf53bc698fb777183a811014a7805b2b13f491fb82e19b6d85a362b9",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "本侧取回的清单声明可连通 1 条代表性引入路径：commander@15.1.0 → prettier@3.9.9。该组件在清单中有 1 处安装：node_modules/prettier（3.9.9）。这说明依赖关系，不代表运行时可利用性。",
+              "evidence_ids": [
+                "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-91d3d806a1a67dcf4fa734f557996637",
+                "text": "组件 prettier@3.9.9，清单位置 npm:node_modules/prettier。 依赖关系：commander@15.1.0 [npm:root] → prettier@3.9.9 [npm:node_modules/prettier]。",
+                "evidence_ids": [
+                  "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                ]
+              },
+              {
+                "id": "reason-item-247d1bc3e62a6543b16a7e34f09b1548",
+                "text": "组件 prettier@3.9.9，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-4e4a43ed2d9eed428eea608007ca6642"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
+                "evidence_ids": [
+                  "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                ]
+              },
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-4e4a43ed2d9eed428eea608007ca6642"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [
+            {
+              "scope": "snapshot",
+              "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+              "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+              "id": "path-8e229c7249da6ff301d8b03e",
+              "label": "commander@15.1.0 → prettier@3.9.9",
+              "nodes": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:root",
+                  "name": "commander",
+                  "version": "15.1.0",
+                  "locator": "/packages/"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/prettier",
+                  "name": "prettier",
+                  "version": "3.9.9",
+                  "locator": "/packages/node_modules~1prettier"
+                }
+              ],
+              "edges": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:root",
+                  "target": "npm:node_modules/prettier",
+                  "evidence_ids": [
+                    "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                  ],
+                  "locator": "/packages//devDependencies/prettier",
+                  "source_locator": "/packages/",
+                  "target_locator": "/packages/node_modules~1prettier"
+                }
+              ]
+            }
+          ],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 3188,
+          "retrieval_ms": 6.283,
+          "selected": [
+            {
+              "id": "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1",
+              "stable_key": "item-91d3d806a1a67dcf4fa734f557996637",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/prettier",
+              "source": "snapshot-normalized-fact",
+              "title": "prettier 3.9.9 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1prettier",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "bab2cdfbdf5b5240d981923d8ffe5bea41ad1254b0260e554c2f5e4e8c904416",
+              "source_excerpt": "{\"bin\": {\"prettier\": \"bin/prettier.cjs\"}, \"dev\": true, \"engines\": {\"node\": \">=14\"}, \"funding\": {\"url\": \"https://github.com/prettier/prettier?sponsor=1\"}, \"integrity\": \"sha512-Z/CJHIkdujO/OtN7nXUii0Rf3VT5SRuhjBA82Xvu2XhBUgX3nhP67T0LHceBdQLex7OOFGTox+Q5Yg8Jk2Qivg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/prettier/-/prettier-3.9.9.tgz\", \"version\": \"3.9.9\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-4e4a43ed2d9eed428eea608007ca6642",
+              "stable_key": "item-247d1bc3e62a6543b16a7e34f09b1548",
+              "kind": "scan",
+              "ref": "npm:node_modules/prettier",
+              "source": "snapshot-normalized-fact",
+              "title": "prettier 漏洞查询状态",
+              "locator": "/npm:node_modules~1prettier",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "4f3b5d52bf53bc698fb777183a811014a7805b2b13f491fb82e19b6d85a362b9",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "本侧取回的清单声明可连通 1 条代表性引入路径：commander@15.1.0 → prettier@3.9.9。该组件在清单中有 1 处安装：node_modules/prettier（3.9.9）。这说明依赖关系，不代表运行时可利用性。",
+              "evidence_ids": [
+                "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-91d3d806a1a67dcf4fa734f557996637",
+                "text": "组件 prettier@3.9.9，清单位置 npm:node_modules/prettier。 依赖关系：commander@15.1.0 [npm:root] → prettier@3.9.9 [npm:node_modules/prettier]。",
+                "evidence_ids": [
+                  "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                ]
+              },
+              {
+                "id": "reason-item-247d1bc3e62a6543b16a7e34f09b1548",
+                "text": "组件 prettier@3.9.9，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-4e4a43ed2d9eed428eea608007ca6642"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
+                "evidence_ids": [
+                  "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                ]
+              },
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-4e4a43ed2d9eed428eea608007ca6642"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [
+            {
+              "scope": "snapshot",
+              "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+              "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+              "id": "path-8e229c7249da6ff301d8b03e",
+              "label": "commander@15.1.0 → prettier@3.9.9",
+              "nodes": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:root",
+                  "name": "commander",
+                  "version": "15.1.0",
+                  "locator": "/packages/"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/prettier",
+                  "name": "prettier",
+                  "version": "3.9.9",
+                  "locator": "/packages/node_modules~1prettier"
+                }
+              ],
+              "edges": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:root",
+                  "target": "npm:node_modules/prettier",
+                  "evidence_ids": [
+                    "ev-f0e9792f83e171d8f24d2b0a8f2fe5b1"
+                  ],
+                  "locator": "/packages//devDependencies/prettier",
+                  "source_locator": "/packages/",
+                  "target_locator": "/packages/node_modules~1prettier"
+                }
+              ]
+            }
+          ],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-02",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "indirect-path",
+      "question": "ms 是被哪个包引入的？",
+      "references": [
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/ms",
+          "locator": "/packages/node_modules~1ms"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 2992,
+          "retrieval_ms": 4.506,
+          "selected": [
+            {
+              "id": "ev-cda3ca8af0ccb46396950099246b7895",
+              "stable_key": "item-c220a8c9486e0a845776f83950dff970",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/ms",
+              "source": "snapshot-normalized-fact",
+              "title": "ms 2.1.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1ms",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "7d1f56168e73ae46532cc33a3119c37eea7a0769ca859824bf088c21f32b4ee4",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/ms/-/ms-2.1.3.tgz\", \"version\": \"2.1.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec",
+              "stable_key": "item-45cc703738898b8b0c6794c41a289a51",
+              "kind": "scan",
+              "ref": "npm:node_modules/ms",
+              "source": "snapshot-normalized-fact",
+              "title": "ms 漏洞查询状态",
+              "locator": "/npm:node_modules~1ms",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "5ee431ce1609053f9474f1cdffd8ea4ae7cd3e9d6b8449337968e1afcee5aef5",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "本侧没有连成从项目根到 ms 的完整路径；清单记录了 1 处安装位置（node_modules/ms（2.1.3）），直接父依赖包括 debug@4.4.3。这说明它被这些包间接带入，但链路在这里断开，不能确认具体是哪一条根路径。",
+              "evidence_ids": [
+                "ev-cda3ca8af0ccb46396950099246b7895"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-c220a8c9486e0a845776f83950dff970",
+                "text": "组件 ms@2.1.3，清单位置 npm:node_modules/ms。 依赖关系：debug@4.4.3 [npm:node_modules/debug] → ms@2.1.3 [npm:node_modules/ms]。",
+                "evidence_ids": [
+                  "ev-cda3ca8af0ccb46396950099246b7895"
+                ]
+              },
+              {
+                "id": "reason-item-45cc703738898b8b0c6794c41a289a51",
+                "text": "组件 ms@2.1.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
+                "evidence_ids": [
+                  "ev-cda3ca8af0ccb46396950099246b7895"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 16613,
+          "retrieval_ms": 4.98,
+          "selected": [
+            {
+              "id": "ev-cda3ca8af0ccb46396950099246b7895",
+              "stable_key": "item-c220a8c9486e0a845776f83950dff970",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/ms",
+              "source": "snapshot-normalized-fact",
+              "title": "ms 2.1.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1ms",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "7d1f56168e73ae46532cc33a3119c37eea7a0769ca859824bf088c21f32b4ee4",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/ms/-/ms-2.1.3.tgz\", \"version\": \"2.1.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-76524eca91018caa39d46eaf168b11ef",
+              "stable_key": "item-3b71abcec2ec4c6e632488cf9a318fc9",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/debug",
+              "source": "snapshot-normalized-fact",
+              "title": "debug 4.4.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1debug",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "9b6780f074fdbbd9fecacb4f3003dbaef75f317ce1b64fac865f861536e8b235",
+              "source_excerpt": "{\"dependencies\": {\"ms\": \"^2.1.3\"}, \"dev\": true, \"engines\": {\"node\": \">=6.0\"}, \"integrity\": \"sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==\", \"license\": \"MIT\", \"peerDependenciesMeta\": {\"supports-color\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/debug/-/debug-4.4.3.tgz\", \"version\": \"4.4.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-6b513bff1048b0baf642628214368536",
+              "stable_key": "item-9a93e27ab2e6a9b1ed916607324a620a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 10.12.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1eslint",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6814b351fb10b9eb5f2af26ce452f1b612a3ad1ef0f1657438f616fc4794dc8f",
+              "source_excerpt": "{\"bin\": {\"eslint\": \"bin/eslint.js\"}, \"dependencies\": {\"@eslint-community/eslint-utils\": \"^4.8.0\", \"@eslint-community/regexpp\": \"^4.12.2\", \"@eslint/config-array\": \"^0.23.5\", \"@eslint/config-helpers\": \"^0.7.0\", \"@eslint/core\": \"^1.2.1\", \"@eslint/plugin-kit\": \"^0.7.3\", \"@humanfs/node\": \"^0.16.6\", \"@humanwhocodes/module-importer\": \"^1.0.1\", \"@humanwhocodes/retry\": \"^0.4.2\", \"@types/estree\": \"^1.0.6\", \"ajv\": \"^6.14.0\", \"cross-spawn\": \"^7.0.6\", \"debug\": \"^4.3.2\", \"escape-string-regexp\": \"^4.0.0\", \"eslint-scope\": \"^9.1.2\", \"eslint-visitor-keys\": \"^5.0.1\", \"espree\": \"^11.2.0\", \"esquery\": \"^1.7.0\", \"esutils\": \"^2.0.2\", \"fast-deep-equal\": \"^3.1.3\", \"file-entry-cache\": \"11.1.5 || >11.1.6 <12\", \"find-up\": \"^5.0.0\", \"glob-parent\": \"^6.0.2\", \"ignore\": \"^5.2.0\", \"imurmurhash\": \"^0.1.4\", \"is-glob\": \"^4.0.0\", \"json-stable-stringify-without-jsonify\": \"^1.0.1\", \"minimatch\": \"^10.2.5\", \"natural-compare\": \"^1.4.0\", \"optionator\": \"^0.9.3\"}, \"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-npHjrHb2o4ehH3mE+YuxABR+0gyb0aVWCIolgJDArwCiHEIsonBm3ZKjel5b0U5+a+MbEvIyRCGCzD3eKKK2NA==\", \"license\": \"MIT\", \"peerDependencies\": {\"jiti\": \"*\"}, \"peerDependenciesMeta\": {\"jiti\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz\", \"version\": \"10.12.0\", \"workspaces\": [\"packages/*\"]}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec",
+              "stable_key": "item-45cc703738898b8b0c6794c41a289a51",
+              "kind": "scan",
+              "ref": "npm:node_modules/ms",
+              "source": "snapshot-normalized-fact",
+              "title": "ms 漏洞查询状态",
+              "locator": "/npm:node_modules~1ms",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "5ee431ce1609053f9474f1cdffd8ea4ae7cd3e9d6b8449337968e1afcee5aef5",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "本侧取回的清单声明可连通 1 条代表性引入路径：commander@15.1.0 → eslint@10.12.0 → debug@4.4.3 → ms@2.1.3。该组件在清单中有 1 处安装：node_modules/ms（2.1.3）。这说明依赖关系，不代表运行时可利用性。",
+              "evidence_ids": [
+                "ev-6b513bff1048b0baf642628214368536",
+                "ev-76524eca91018caa39d46eaf168b11ef",
+                "ev-cda3ca8af0ccb46396950099246b7895"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-c220a8c9486e0a845776f83950dff970",
+                "text": "组件 ms@2.1.3，清单位置 npm:node_modules/ms。 依赖关系：debug@4.4.3 [npm:node_modules/debug] → ms@2.1.3 [npm:node_modules/ms]。",
+                "evidence_ids": [
+                  "ev-cda3ca8af0ccb46396950099246b7895"
+                ]
+              },
+              {
+                "id": "reason-item-3b71abcec2ec4c6e632488cf9a318fc9",
+                "text": "组件 debug@4.4.3，清单位置 npm:node_modules/debug。 依赖关系：@eslint/config-array@0.23.5 [npm:node_modules/@eslint/config-array] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：@typescript-eslint/parser@8.71.0 [npm:node_modules/@typescript-eslint/parser] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：@typescript-esl…",
+                "evidence_ids": [
+                  "ev-76524eca91018caa39d46eaf168b11ef"
+                ]
+              },
+              {
+                "id": "reason-item-9a93e27ab2e6a9b1ed916607324a620a",
+                "text": "组件 eslint@10.12.0，清单位置 npm:node_modules/eslint。 依赖关系：@eslint-community/eslint-utils@4.10.1 [npm:node_modules/@eslint-community/eslint-utils] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@eslint/js@10.0.1 [npm:node_modules/@eslint/js] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@typescript-e…",
+                "evidence_ids": [
+                  "ev-6b513bff1048b0baf642628214368536"
+                ]
+              },
+              {
+                "id": "reason-item-45cc703738898b8b0c6794c41a289a51",
+                "text": "组件 ms@2.1.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
+                "evidence_ids": [
+                  "ev-6b513bff1048b0baf642628214368536",
+                  "ev-76524eca91018caa39d46eaf168b11ef",
+                  "ev-cda3ca8af0ccb46396950099246b7895"
+                ]
+              },
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-6f4e3a4bfcdbf1b3d933d0663db9b7ec"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [
+            {
+              "scope": "snapshot",
+              "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+              "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+              "id": "path-039e6b670e68b0f00f76c910",
+              "label": "commander@15.1.0 → eslint@10.12.0 → debug@4.4.3 → ms@2.1.3",
+              "nodes": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:root",
+                  "name": "commander",
+                  "version": "15.1.0",
+                  "locator": "/packages/"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/eslint",
+                  "name": "eslint",
+                  "version": "10.12.0",
+                  "locator": "/packages/node_modules~1eslint"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/debug",
+                  "name": "debug",
+                  "version": "4.4.3",
+                  "locator": "/packages/node_modules~1debug"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/ms",
+                  "name": "ms",
+                  "version": "2.1.3",
+                  "locator": "/packages/node_modules~1ms"
+                }
+              ],
+              "edges": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:root",
+                  "target": "npm:node_modules/eslint",
+                  "evidence_ids": [
+                    "ev-6b513bff1048b0baf642628214368536"
+                  ],
+                  "locator": "/packages//devDependencies/eslint",
+                  "source_locator": "/packages/",
+                  "target_locator": "/packages/node_modules~1eslint"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:node_modules/eslint",
+                  "target": "npm:node_modules/debug",
+                  "evidence_ids": [
+                    "ev-76524eca91018caa39d46eaf168b11ef"
+                  ],
+                  "locator": "/packages/node_modules~1eslint/dependencies/debug",
+                  "source_locator": "/packages/node_modules~1eslint",
+                  "target_locator": "/packages/node_modules~1debug"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:node_modules/debug",
+                  "target": "npm:node_modules/ms",
+                  "evidence_ids": [
+                    "ev-cda3ca8af0ccb46396950099246b7895"
+                  ],
+                  "locator": "/packages/node_modules~1debug/dependencies/ms",
+                  "source_locator": "/packages/node_modules~1debug",
+                  "target_locator": "/packages/node_modules~1ms"
+                }
+              ]
+            }
+          ],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-03",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "occurrences",
+      "question": "type-fest 在清单里出现了几次，分别是哪些版本？",
+      "references": [
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/type-fest",
+          "locator": "/packages/node_modules~1type-fest"
+        },
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/meow/node_modules/type-fest",
+          "locator": "/packages/node_modules~1meow~1node_modules~1type-fest"
+        },
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/read-pkg-up/node_modules/type-fest",
+          "locator": "/packages/node_modules~1read-pkg-up~1node_modules~1type-fest"
+        },
+        {
+          "kind": "occurrence",
+          "ref": "npm:node_modules/read-pkg/node_modules/type-fest",
+          "locator": "/packages/node_modules~1read-pkg~1node_modules~1type-fest"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 4,
+            "total": 4,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 13375,
+          "retrieval_ms": 5.201,
+          "selected": [
+            {
+              "id": "ev-6f2e1467a5d14bb8ad29ee34be7f796f",
+              "stable_key": "item-1ff54fb336b45b87c6d0bfad90052621",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/read-pkg/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.6.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1read-pkg~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "997b06912729295927355f4504a800d4d434a0a4b5eb1b0a197ccf766a167c98",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=8\"}, \"integrity\": \"sha512-q+MB8nYR1KDLrgr4G5yemftpMC7/QLqVndBmEEdqzmNj5dcFOO4Oo8qlwZE3ULT3+Zim1F8Kq4cBnikNhlCMlg==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.6.0.tgz\", \"version\": \"0.6.0\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-03d66e3e2dc66f5713dcaa2f666d23ed",
+              "stable_key": "item-81ff76b0208792d8c433dfde72838553",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.21.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "1f1ece87de49590bc581b8156fbe671ebdf22511f38b94f24e710f0c3313ff66",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=10\"}, \"funding\": {\"url\": \"https://github.com/sponsors/sindresorhus\"}, \"integrity\": \"sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.21.3.tgz\", \"version\": \"0.21.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-0f3818853c8bb82aa92c1ea812a0d06d",
+              "stable_key": "item-a7ea0667b4d38ea58c81299dd66a8239",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/read-pkg-up/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.8.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1read-pkg-up~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "4c85f4f0b69c4214b51417a440fd80c0f3af4bbf71a331902fe6e9abbcb0a7ec",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=8\"}, \"integrity\": \"sha512-4dbzIzqvjtgiM5rw1k5rEHtBANKmdudhGyBEajN01fEyhaAIhsoKNy6y7+IN93IfpFtwY9iqi7kD+xwKhQsNJA==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.8.1.tgz\", \"version\": \"0.8.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-32840a90a6a0c1da679960c57ce8518e",
+              "stable_key": "item-225eeac23a25bb5ac3a49dd3eedada63",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/meow/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.18.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1meow~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "3baf825d5ce68a392c667662652eeb1b03d08825f07eb1bdc503912eaa612906",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=10\"}, \"funding\": {\"url\": \"https://github.com/sponsors/sindresorhus\"}, \"integrity\": \"sha512-OIAYXk8+ISY+qTOwkHtKqzAuxchoMiD9Udx+FSGQDuiRR+PJKJHc2NJAXlbhkGwTt/4/nKZxELY1w3ReWOL8mw==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.18.1.tgz\", \"version\": \"0.18.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7",
+              "stable_key": "item-20972be3fe3c1b39771d8d74c40c7703",
+              "kind": "scan",
+              "ref": "npm:node_modules/read-pkg/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1read-pkg~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "3ad4f267523919d6b07b76c3c9f67c00daab57a5c935e088f96e4f1ba31ce50e",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ffa676d2a462d05b80d95ae632fcf736",
+              "stable_key": "item-905cf3c91e4b27ecacb6cae9452ac871",
+              "kind": "scan",
+              "ref": "npm:node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "85e3f98026a0376e1fb4848404d008225bab7f2bd4d52138d940dc10afb8d75f",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3",
+              "stable_key": "item-98da0f5a6bde549bdf7f1bbd9df2bb87",
+              "kind": "scan",
+              "ref": "npm:node_modules/read-pkg-up/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1read-pkg-up~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "410e581062c03d715f7c349a31c18743fa68e379abf044240d311daa80996c8e",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-179c63384b5cddcb64770053cf6b0c85",
+              "stable_key": "item-295dc1616ce78e1eabe8bdf1e90c84f5",
+              "kind": "scan",
+              "ref": "npm:node_modules/meow/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1meow~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "6c57fde6ca23eb7b0839743c29b1153a0af8af65dc14429567f0cdcf23c41d44",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "组件 type-fest@0.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。 查询状态不等于修复验证结果。",
+              "evidence_ids": [
+                "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-1ff54fb336b45b87c6d0bfad90052621",
+                "text": "组件 type-fest@0.6.0，清单位置 npm:node_modules/read-pkg/node_modules/type-fest。 依赖关系：read-pkg@5.2.0 [npm:node_modules/read-pkg] → type-fest@0.6.0 [npm:node_modules/read-pkg/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-6f2e1467a5d14bb8ad29ee34be7f796f"
+                ]
+              },
+              {
+                "id": "reason-item-81ff76b0208792d8c433dfde72838553",
+                "text": "组件 type-fest@0.21.3，清单位置 npm:node_modules/type-fest。 依赖关系：ansi-escapes@4.3.2 [npm:node_modules/ansi-escapes] → type-fest@0.21.3 [npm:node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-03d66e3e2dc66f5713dcaa2f666d23ed"
+                ]
+              },
+              {
+                "id": "reason-item-a7ea0667b4d38ea58c81299dd66a8239",
+                "text": "组件 type-fest@0.8.1，清单位置 npm:node_modules/read-pkg-up/node_modules/type-fest。 依赖关系：read-pkg-up@7.0.1 [npm:node_modules/read-pkg-up] → type-fest@0.8.1 [npm:node_modules/read-pkg-up/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-0f3818853c8bb82aa92c1ea812a0d06d"
+                ]
+              },
+              {
+                "id": "reason-item-225eeac23a25bb5ac3a49dd3eedada63",
+                "text": "组件 type-fest@0.18.1，清单位置 npm:node_modules/meow/node_modules/type-fest。 依赖关系：meow@9.0.0 [npm:node_modules/meow] → type-fest@0.18.1 [npm:node_modules/meow/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-32840a90a6a0c1da679960c57ce8518e"
+                ]
+              },
+              {
+                "id": "reason-item-20972be3fe3c1b39771d8d74c40c7703",
+                "text": "组件 type-fest@0.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7"
+                ]
+              },
+              {
+                "id": "reason-item-905cf3c91e4b27ecacb6cae9452ac871",
+                "text": "组件 type-fest@0.21.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ffa676d2a462d05b80d95ae632fcf736"
+                ]
+              },
+              {
+                "id": "reason-item-98da0f5a6bde549bdf7f1bbd9df2bb87",
+                "text": "组件 type-fest@0.8.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3"
+                ]
+              },
+              {
+                "id": "reason-item-295dc1616ce78e1eabe8bdf1e90c84f5",
+                "text": "组件 type-fest@0.18.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-179c63384b5cddcb64770053cf6b0c85"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7",
+                  "ev-ffa676d2a462d05b80d95ae632fcf736",
+                  "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3",
+                  "ev-179c63384b5cddcb64770053cf6b0c85"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 4,
+            "total": 4,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 13375,
+          "retrieval_ms": 5.406,
+          "selected": [
+            {
+              "id": "ev-6f2e1467a5d14bb8ad29ee34be7f796f",
+              "stable_key": "item-1ff54fb336b45b87c6d0bfad90052621",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/read-pkg/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.6.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1read-pkg~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "997b06912729295927355f4504a800d4d434a0a4b5eb1b0a197ccf766a167c98",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=8\"}, \"integrity\": \"sha512-q+MB8nYR1KDLrgr4G5yemftpMC7/QLqVndBmEEdqzmNj5dcFOO4Oo8qlwZE3ULT3+Zim1F8Kq4cBnikNhlCMlg==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.6.0.tgz\", \"version\": \"0.6.0\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-03d66e3e2dc66f5713dcaa2f666d23ed",
+              "stable_key": "item-81ff76b0208792d8c433dfde72838553",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.21.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "1f1ece87de49590bc581b8156fbe671ebdf22511f38b94f24e710f0c3313ff66",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=10\"}, \"funding\": {\"url\": \"https://github.com/sponsors/sindresorhus\"}, \"integrity\": \"sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.21.3.tgz\", \"version\": \"0.21.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-0f3818853c8bb82aa92c1ea812a0d06d",
+              "stable_key": "item-a7ea0667b4d38ea58c81299dd66a8239",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/read-pkg-up/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.8.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1read-pkg-up~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "4c85f4f0b69c4214b51417a440fd80c0f3af4bbf71a331902fe6e9abbcb0a7ec",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=8\"}, \"integrity\": \"sha512-4dbzIzqvjtgiM5rw1k5rEHtBANKmdudhGyBEajN01fEyhaAIhsoKNy6y7+IN93IfpFtwY9iqi7kD+xwKhQsNJA==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.8.1.tgz\", \"version\": \"0.8.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-32840a90a6a0c1da679960c57ce8518e",
+              "stable_key": "item-225eeac23a25bb5ac3a49dd3eedada63",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/meow/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 0.18.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1meow~1node_modules~1type-fest",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "3baf825d5ce68a392c667662652eeb1b03d08825f07eb1bdc503912eaa612906",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \">=10\"}, \"funding\": {\"url\": \"https://github.com/sponsors/sindresorhus\"}, \"integrity\": \"sha512-OIAYXk8+ISY+qTOwkHtKqzAuxchoMiD9Udx+FSGQDuiRR+PJKJHc2NJAXlbhkGwTt/4/nKZxELY1w3ReWOL8mw==\", \"license\": \"(MIT OR CC0-1.0)\", \"resolved\": \"https://registry.npmjs.org/type-fest/-/type-fest-0.18.1.tgz\", \"version\": \"0.18.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7",
+              "stable_key": "item-20972be3fe3c1b39771d8d74c40c7703",
+              "kind": "scan",
+              "ref": "npm:node_modules/read-pkg/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1read-pkg~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "3ad4f267523919d6b07b76c3c9f67c00daab57a5c935e088f96e4f1ba31ce50e",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ffa676d2a462d05b80d95ae632fcf736",
+              "stable_key": "item-905cf3c91e4b27ecacb6cae9452ac871",
+              "kind": "scan",
+              "ref": "npm:node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "85e3f98026a0376e1fb4848404d008225bab7f2bd4d52138d940dc10afb8d75f",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3",
+              "stable_key": "item-98da0f5a6bde549bdf7f1bbd9df2bb87",
+              "kind": "scan",
+              "ref": "npm:node_modules/read-pkg-up/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1read-pkg-up~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "410e581062c03d715f7c349a31c18743fa68e379abf044240d311daa80996c8e",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-179c63384b5cddcb64770053cf6b0c85",
+              "stable_key": "item-295dc1616ce78e1eabe8bdf1e90c84f5",
+              "kind": "scan",
+              "ref": "npm:node_modules/meow/node_modules/type-fest",
+              "source": "snapshot-normalized-fact",
+              "title": "type-fest 漏洞查询状态",
+              "locator": "/npm:node_modules~1meow~1node_modules~1type-fest",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "6c57fde6ca23eb7b0839743c29b1153a0af8af65dc14429567f0cdcf23c41d44",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "组件 type-fest@0.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。 查询状态不等于修复验证结果。",
+              "evidence_ids": [
+                "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-1ff54fb336b45b87c6d0bfad90052621",
+                "text": "组件 type-fest@0.6.0，清单位置 npm:node_modules/read-pkg/node_modules/type-fest。 依赖关系：read-pkg@5.2.0 [npm:node_modules/read-pkg] → type-fest@0.6.0 [npm:node_modules/read-pkg/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-6f2e1467a5d14bb8ad29ee34be7f796f"
+                ]
+              },
+              {
+                "id": "reason-item-81ff76b0208792d8c433dfde72838553",
+                "text": "组件 type-fest@0.21.3，清单位置 npm:node_modules/type-fest。 依赖关系：ansi-escapes@4.3.2 [npm:node_modules/ansi-escapes] → type-fest@0.21.3 [npm:node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-03d66e3e2dc66f5713dcaa2f666d23ed"
+                ]
+              },
+              {
+                "id": "reason-item-a7ea0667b4d38ea58c81299dd66a8239",
+                "text": "组件 type-fest@0.8.1，清单位置 npm:node_modules/read-pkg-up/node_modules/type-fest。 依赖关系：read-pkg-up@7.0.1 [npm:node_modules/read-pkg-up] → type-fest@0.8.1 [npm:node_modules/read-pkg-up/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-0f3818853c8bb82aa92c1ea812a0d06d"
+                ]
+              },
+              {
+                "id": "reason-item-225eeac23a25bb5ac3a49dd3eedada63",
+                "text": "组件 type-fest@0.18.1，清单位置 npm:node_modules/meow/node_modules/type-fest。 依赖关系：meow@9.0.0 [npm:node_modules/meow] → type-fest@0.18.1 [npm:node_modules/meow/node_modules/type-fest]。",
+                "evidence_ids": [
+                  "ev-32840a90a6a0c1da679960c57ce8518e"
+                ]
+              },
+              {
+                "id": "reason-item-20972be3fe3c1b39771d8d74c40c7703",
+                "text": "组件 type-fest@0.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7"
+                ]
+              },
+              {
+                "id": "reason-item-905cf3c91e4b27ecacb6cae9452ac871",
+                "text": "组件 type-fest@0.21.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ffa676d2a462d05b80d95ae632fcf736"
+                ]
+              },
+              {
+                "id": "reason-item-98da0f5a6bde549bdf7f1bbd9df2bb87",
+                "text": "组件 type-fest@0.8.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3"
+                ]
+              },
+              {
+                "id": "reason-item-295dc1616ce78e1eabe8bdf1e90c84f5",
+                "text": "组件 type-fest@0.18.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-179c63384b5cddcb64770053cf6b0c85"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-3cf8e3cc24fb2deac59a6d1afe4f18a7",
+                  "ev-ffa676d2a462d05b80d95ae632fcf736",
+                  "ev-b0761cf7aa8a3a82d5cf9d8bab85f2e3",
+                  "ev-179c63384b5cddcb64770053cf6b0c85"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-04",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "coverage",
+      "question": "清单里还有多少组件没有漏洞查询结果？依赖关系完整吗？",
+      "references": [
+        {
+          "kind": "coverage"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 10924,
+          "retrieval_ms": 6.036,
+          "selected": [
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d1e49287907ba6f9d023a39507f8fa5c",
+              "stable_key": "item-850de56b65f569a2ff0f2f00cd54e9b6",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint-community/regexpp",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint-community/regexpp 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint-community~1regexpp",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "f5889ca917a72c9af37695e321ef59d60d81c44ad187fc7f28f1d1c42ea8545b",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+              "stable_key": "item-3ec549cc552ac16c7934e71b5d7a6180",
+              "kind": "scan",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 漏洞查询状态",
+              "locator": "/npm:node_modules~1@types~1normalize-package-data",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "688a79085dd080805d80fc075222039f8ae8e320d13d9e228a19ca86cd61aba6",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-90b2de613dcfeae278ce43f4cd20730e",
+              "stable_key": "item-07e4f289a9564ae8eb5c6193f9d12050",
+              "kind": "scan",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 漏洞查询状态",
+              "locator": "/npm:node_modules~1@keyv~1bigmap",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "0f81cda936b62be4ad8794a7caba07b605f8d0567022462eef21a2da2689e5b8",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+              "stable_key": "item-eb02d43dd7521af290543ea99c3ac9a9",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint~1js",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "07e12e68512ee53f221000318356bac088837e0e97969bc85717bb56ee129a05",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+              "stable_key": "item-b7ab1d9befc3eaa202009e0a1c182b2e",
+              "kind": "scan",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 漏洞查询状态",
+              "locator": "/npm:node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "7c897b2006e8d0716d322900c70666b515ecf697569e93cabb88498ea872ab0d",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-51844164c1ec645f85bae722f85ecd3a",
+              "stable_key": "item-b37769a9a25ba9f56039b94673791577",
+              "kind": "scan",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 漏洞查询状态",
+              "locator": "/npm:node_modules~1fastq",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "e54602e6e2514897ade11836eba1ed4518c7d837eb46a1dea07402aa34c88863",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-e505fe2e1ddb6776929fe08b2bb00e6d",
+              "stable_key": "item-d8392714cbc7a45c4605e81326754709",
+              "kind": "scan",
+              "ref": "npm:node_modules/glob-parent",
+              "source": "snapshot-normalized-fact",
+              "title": "glob-parent 漏洞查询状态",
+              "locator": "/npm:node_modules~1glob-parent",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "2abb2d809ea8ae133c4d9199b70b9ea20b82138249015820f6942ea968dec6fe",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "当前清单共 214 个组件，0 个已取得完整查询结论，214 个仍未确定；依赖图有缺口，另有 2 条清单问题（composition、import_warning）。未知查询不能当作没有风险。",
+              "evidence_ids": [
+                "ev-68a3af64fddb705a7c1346079a3ca44f"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-850de56b65f569a2ff0f2f00cd54e9b6",
+                "text": "组件 @eslint-community/regexpp@4.12.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c"
+                ]
+              },
+              {
+                "id": "reason-item-3ec549cc552ac16c7934e71b5d7a6180",
+                "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001"
+                ]
+              },
+              {
+                "id": "reason-item-07e4f289a9564ae8eb5c6193f9d12050",
+                "text": "组件 @keyv/bigmap@1.3.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-90b2de613dcfeae278ce43f4cd20730e"
+                ]
+              },
+              {
+                "id": "reason-item-eb02d43dd7521af290543ea99c3ac9a9",
+                "text": "组件 @eslint/js@10.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea"
+                ]
+              },
+              {
+                "id": "reason-item-b7ab1d9befc3eaa202009e0a1c182b2e",
+                "text": "组件 @nodelib/fs.walk@1.2.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858"
+                ]
+              },
+              {
+                "id": "reason-item-b37769a9a25ba9f56039b94673791577",
+                "text": "组件 fastq@1.20.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              },
+              {
+                "id": "reason-item-d8392714cbc7a45c4605e81326754709",
+                "text": "组件 glob-parent@6.0.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-e505fe2e1ddb6776929fe08b2bb00e6d"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c",
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+                  "ev-90b2de613dcfeae278ce43f4cd20730e",
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+                  "ev-51844164c1ec645f85bae722f85ecd3a",
+                  "ev-e505fe2e1ddb6776929fe08b2bb00e6d"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 10924,
+          "retrieval_ms": 6.259,
+          "selected": [
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d1e49287907ba6f9d023a39507f8fa5c",
+              "stable_key": "item-850de56b65f569a2ff0f2f00cd54e9b6",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint-community/regexpp",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint-community/regexpp 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint-community~1regexpp",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "f5889ca917a72c9af37695e321ef59d60d81c44ad187fc7f28f1d1c42ea8545b",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+              "stable_key": "item-3ec549cc552ac16c7934e71b5d7a6180",
+              "kind": "scan",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 漏洞查询状态",
+              "locator": "/npm:node_modules~1@types~1normalize-package-data",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "688a79085dd080805d80fc075222039f8ae8e320d13d9e228a19ca86cd61aba6",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-90b2de613dcfeae278ce43f4cd20730e",
+              "stable_key": "item-07e4f289a9564ae8eb5c6193f9d12050",
+              "kind": "scan",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 漏洞查询状态",
+              "locator": "/npm:node_modules~1@keyv~1bigmap",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "0f81cda936b62be4ad8794a7caba07b605f8d0567022462eef21a2da2689e5b8",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+              "stable_key": "item-eb02d43dd7521af290543ea99c3ac9a9",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint~1js",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "07e12e68512ee53f221000318356bac088837e0e97969bc85717bb56ee129a05",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+              "stable_key": "item-b7ab1d9befc3eaa202009e0a1c182b2e",
+              "kind": "scan",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 漏洞查询状态",
+              "locator": "/npm:node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "7c897b2006e8d0716d322900c70666b515ecf697569e93cabb88498ea872ab0d",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-51844164c1ec645f85bae722f85ecd3a",
+              "stable_key": "item-b37769a9a25ba9f56039b94673791577",
+              "kind": "scan",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 漏洞查询状态",
+              "locator": "/npm:node_modules~1fastq",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "e54602e6e2514897ade11836eba1ed4518c7d837eb46a1dea07402aa34c88863",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-e505fe2e1ddb6776929fe08b2bb00e6d",
+              "stable_key": "item-d8392714cbc7a45c4605e81326754709",
+              "kind": "scan",
+              "ref": "npm:node_modules/glob-parent",
+              "source": "snapshot-normalized-fact",
+              "title": "glob-parent 漏洞查询状态",
+              "locator": "/npm:node_modules~1glob-parent",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "2abb2d809ea8ae133c4d9199b70b9ea20b82138249015820f6942ea968dec6fe",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "当前清单共 214 个组件，0 个已取得完整查询结论，214 个仍未确定；依赖图有缺口，另有 2 条清单问题（composition、import_warning）。未知查询不能当作没有风险。",
+              "evidence_ids": [
+                "ev-68a3af64fddb705a7c1346079a3ca44f"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-850de56b65f569a2ff0f2f00cd54e9b6",
+                "text": "组件 @eslint-community/regexpp@4.12.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c"
+                ]
+              },
+              {
+                "id": "reason-item-3ec549cc552ac16c7934e71b5d7a6180",
+                "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001"
+                ]
+              },
+              {
+                "id": "reason-item-07e4f289a9564ae8eb5c6193f9d12050",
+                "text": "组件 @keyv/bigmap@1.3.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-90b2de613dcfeae278ce43f4cd20730e"
+                ]
+              },
+              {
+                "id": "reason-item-eb02d43dd7521af290543ea99c3ac9a9",
+                "text": "组件 @eslint/js@10.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea"
+                ]
+              },
+              {
+                "id": "reason-item-b7ab1d9befc3eaa202009e0a1c182b2e",
+                "text": "组件 @nodelib/fs.walk@1.2.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858"
+                ]
+              },
+              {
+                "id": "reason-item-b37769a9a25ba9f56039b94673791577",
+                "text": "组件 fastq@1.20.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              },
+              {
+                "id": "reason-item-d8392714cbc7a45c4605e81326754709",
+                "text": "组件 glob-parent@6.0.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-e505fe2e1ddb6776929fe08b2bb00e6d"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c",
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+                  "ev-90b2de613dcfeae278ce43f4cd20730e",
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+                  "ev-51844164c1ec645f85bae722f85ecd3a",
+                  "ev-e505fe2e1ddb6776929fe08b2bb00e6d"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-05",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "missing-entity",
+      "question": "axios 的依赖路径在哪里？",
+      "references": [],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 0,
+            "total": 0,
+            "coverage": null,
+            "missing": []
+          },
+          "evidence_bytes": 27068,
+          "retrieval_ms": 7.065,
+          "selected": [
+            {
+              "id": "ev-8bea65019f696115b4c12ea1e801aadf",
+              "stable_key": "item-ac9d078a7f41076d31de3bf1293bd176",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/typescript",
+              "source": "snapshot-normalized-fact",
+              "title": "typescript 6.0.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1typescript",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "72369fbc99912ae31a7f71d6e92df3fe71dffc6acbc53a9e952a63691ee549b1",
+              "source_excerpt": "{\"bin\": {\"tsc\": \"bin/tsc\", \"tsserver\": \"bin/tsserver\"}, \"dev\": true, \"engines\": {\"node\": \">=14.17\"}, \"integrity\": \"sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==\", \"license\": \"Apache-2.0\", \"resolved\": \"https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz\", \"version\": \"6.0.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-6b513bff1048b0baf642628214368536",
+              "stable_key": "item-9a93e27ab2e6a9b1ed916607324a620a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 10.12.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1eslint",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6814b351fb10b9eb5f2af26ce452f1b612a3ad1ef0f1657438f616fc4794dc8f",
+              "source_excerpt": "{\"bin\": {\"eslint\": \"bin/eslint.js\"}, \"dependencies\": {\"@eslint-community/eslint-utils\": \"^4.8.0\", \"@eslint-community/regexpp\": \"^4.12.2\", \"@eslint/config-array\": \"^0.23.5\", \"@eslint/config-helpers\": \"^0.7.0\", \"@eslint/core\": \"^1.2.1\", \"@eslint/plugin-kit\": \"^0.7.3\", \"@humanfs/node\": \"^0.16.6\", \"@humanwhocodes/module-importer\": \"^1.0.1\", \"@humanwhocodes/retry\": \"^0.4.2\", \"@types/estree\": \"^1.0.6\", \"ajv\": \"^6.14.0\", \"cross-spawn\": \"^7.0.6\", \"debug\": \"^4.3.2\", \"escape-string-regexp\": \"^4.0.0\", \"eslint-scope\": \"^9.1.2\", \"eslint-visitor-keys\": \"^5.0.1\", \"espree\": \"^11.2.0\", \"esquery\": \"^1.7.0\", \"esutils\": \"^2.0.2\", \"fast-deep-equal\": \"^3.1.3\", \"file-entry-cache\": \"11.1.5 || >11.1.6 <12\", \"find-up\": \"^5.0.0\", \"glob-parent\": \"^6.0.2\", \"ignore\": \"^5.2.0\", \"imurmurhash\": \"^0.1.4\", \"is-glob\": \"^4.0.0\", \"json-stable-stringify-without-jsonify\": \"^1.0.1\", \"minimatch\": \"^10.2.5\", \"natural-compare\": \"^1.4.0\", \"optionator\": \"^0.9.3\"}, \"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-npHjrHb2o4ehH3mE+YuxABR+0gyb0aVWCIolgJDArwCiHEIsonBm3ZKjel5b0U5+a+MbEvIyRCGCzD3eKKK2NA==\", \"license\": \"MIT\", \"peerDependencies\": {\"jiti\": \"*\"}, \"peerDependenciesMeta\": {\"jiti\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz\", \"version\": \"10.12.0\", \"workspaces\": [\"packages/*\"]}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-5b3013937dd55bdb713bf73250e2ae2f",
+              "stable_key": "item-58b9a8f5a9659972acb869dc79fe3a0a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@typescript-eslint/types",
+              "source": "snapshot-normalized-fact",
+              "title": "@typescript-eslint/types 8.71.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@typescript-eslint~1types",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6b16e24756d34e991da6ad2a0011774d49c5d1fa78080b55323571912667ea72",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^18.18.0 || ^20.9.0 || >=21.1.0\"}, \"funding\": {\"type\": \"opencollective\", \"url\": \"https://opencollective.com/typescript-eslint\"}, \"integrity\": \"sha512-cJ4OoxPGWvFnBTnSZyaU+qJzGTqPTGJY+gDchj6cRyLRdmIdt4rcsE4twj+zPfrNiWuVi38wijHzShL++Z9atQ==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@typescript-eslint/types/-/types-8.71.0.tgz\", \"version\": \"8.71.0\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-548d9fbc085084dad6772657b229853b",
+              "stable_key": "item-ad41d6ef39d7e94b826acfaab3b5e8c0",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/hookified",
+              "source": "snapshot-normalized-fact",
+              "title": "hookified 1.15.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1hookified",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "530320836e5b703ce6e595382a96a26ab2d24feee9b361ffcb8062a9312cc42c",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/hookified/-/hookified-1.15.1.tgz\", \"version\": \"1.15.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "当前清单中未收录组件「axios」，本侧没有它的安装位置、依赖路径或漏洞查询记录。",
+              "evidence_ids": []
+            },
+            "reasons": [],
+            "unknowns": [
+              {
+                "text": "「axios」未出现在当前清单里，不等于它没有安装；清单可能只覆盖部分依赖、被裁剪过，或包名写法不同。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "未收录状态下不能给出该组件的路径、版本或漏洞结论。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
+                "evidence_ids": [
+                  "ev-8bea65019f696115b4c12ea1e801aadf",
+                  "ev-6b513bff1048b0baf642628214368536",
+                  "ev-5b3013937dd55bdb713bf73250e2ae2f",
+                  "ev-548d9fbc085084dad6772657b229853b"
+                ]
+              },
+              {
+                "text": "本侧未取回可用于核对的组件漏洞查询记录或公告；不能据此判断无漏洞。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对清单是否应当包含该组件，或改用清单里实际的包名与精确版本重新提问。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [
+              "axios"
+            ],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 0,
+            "total": 0,
+            "coverage": null,
+            "missing": []
+          },
+          "evidence_bytes": 27068,
+          "retrieval_ms": 7.276,
+          "selected": [
+            {
+              "id": "ev-8bea65019f696115b4c12ea1e801aadf",
+              "stable_key": "item-ac9d078a7f41076d31de3bf1293bd176",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/typescript",
+              "source": "snapshot-normalized-fact",
+              "title": "typescript 6.0.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1typescript",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "72369fbc99912ae31a7f71d6e92df3fe71dffc6acbc53a9e952a63691ee549b1",
+              "source_excerpt": "{\"bin\": {\"tsc\": \"bin/tsc\", \"tsserver\": \"bin/tsserver\"}, \"dev\": true, \"engines\": {\"node\": \">=14.17\"}, \"integrity\": \"sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==\", \"license\": \"Apache-2.0\", \"resolved\": \"https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz\", \"version\": \"6.0.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-6b513bff1048b0baf642628214368536",
+              "stable_key": "item-9a93e27ab2e6a9b1ed916607324a620a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 10.12.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1eslint",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6814b351fb10b9eb5f2af26ce452f1b612a3ad1ef0f1657438f616fc4794dc8f",
+              "source_excerpt": "{\"bin\": {\"eslint\": \"bin/eslint.js\"}, \"dependencies\": {\"@eslint-community/eslint-utils\": \"^4.8.0\", \"@eslint-community/regexpp\": \"^4.12.2\", \"@eslint/config-array\": \"^0.23.5\", \"@eslint/config-helpers\": \"^0.7.0\", \"@eslint/core\": \"^1.2.1\", \"@eslint/plugin-kit\": \"^0.7.3\", \"@humanfs/node\": \"^0.16.6\", \"@humanwhocodes/module-importer\": \"^1.0.1\", \"@humanwhocodes/retry\": \"^0.4.2\", \"@types/estree\": \"^1.0.6\", \"ajv\": \"^6.14.0\", \"cross-spawn\": \"^7.0.6\", \"debug\": \"^4.3.2\", \"escape-string-regexp\": \"^4.0.0\", \"eslint-scope\": \"^9.1.2\", \"eslint-visitor-keys\": \"^5.0.1\", \"espree\": \"^11.2.0\", \"esquery\": \"^1.7.0\", \"esutils\": \"^2.0.2\", \"fast-deep-equal\": \"^3.1.3\", \"file-entry-cache\": \"11.1.5 || >11.1.6 <12\", \"find-up\": \"^5.0.0\", \"glob-parent\": \"^6.0.2\", \"ignore\": \"^5.2.0\", \"imurmurhash\": \"^0.1.4\", \"is-glob\": \"^4.0.0\", \"json-stable-stringify-without-jsonify\": \"^1.0.1\", \"minimatch\": \"^10.2.5\", \"natural-compare\": \"^1.4.0\", \"optionator\": \"^0.9.3\"}, \"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-npHjrHb2o4ehH3mE+YuxABR+0gyb0aVWCIolgJDArwCiHEIsonBm3ZKjel5b0U5+a+MbEvIyRCGCzD3eKKK2NA==\", \"license\": \"MIT\", \"peerDependencies\": {\"jiti\": \"*\"}, \"peerDependenciesMeta\": {\"jiti\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz\", \"version\": \"10.12.0\", \"workspaces\": [\"packages/*\"]}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-5b3013937dd55bdb713bf73250e2ae2f",
+              "stable_key": "item-58b9a8f5a9659972acb869dc79fe3a0a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@typescript-eslint/types",
+              "source": "snapshot-normalized-fact",
+              "title": "@typescript-eslint/types 8.71.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@typescript-eslint~1types",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6b16e24756d34e991da6ad2a0011774d49c5d1fa78080b55323571912667ea72",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^18.18.0 || ^20.9.0 || >=21.1.0\"}, \"funding\": {\"type\": \"opencollective\", \"url\": \"https://opencollective.com/typescript-eslint\"}, \"integrity\": \"sha512-cJ4OoxPGWvFnBTnSZyaU+qJzGTqPTGJY+gDchj6cRyLRdmIdt4rcsE4twj+zPfrNiWuVi38wijHzShL++Z9atQ==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@typescript-eslint/types/-/types-8.71.0.tgz\", \"version\": \"8.71.0\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-548d9fbc085084dad6772657b229853b",
+              "stable_key": "item-ad41d6ef39d7e94b826acfaab3b5e8c0",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/hookified",
+              "source": "snapshot-normalized-fact",
+              "title": "hookified 1.15.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1hookified",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "530320836e5b703ce6e595382a96a26ab2d24feee9b361ffcb8062a9312cc42c",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/hookified/-/hookified-1.15.1.tgz\", \"version\": \"1.15.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "当前清单中未收录组件「axios」，本侧没有它的安装位置、依赖路径或漏洞查询记录。",
+              "evidence_ids": []
+            },
+            "reasons": [],
+            "unknowns": [
+              {
+                "text": "「axios」未出现在当前清单里，不等于它没有安装；清单可能只覆盖部分依赖、被裁剪过，或包名写法不同。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "未收录状态下不能给出该组件的路径、版本或漏洞结论。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
+                "evidence_ids": [
+                  "ev-8bea65019f696115b4c12ea1e801aadf",
+                  "ev-6b513bff1048b0baf642628214368536",
+                  "ev-5b3013937dd55bdb713bf73250e2ae2f",
+                  "ev-548d9fbc085084dad6772657b229853b"
+                ]
+              },
+              {
+                "text": "本侧未取回可用于核对的组件漏洞查询记录或公告；不能据此判断无漏洞。",
+                "evidence_ids": []
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对清单是否应当包含该组件，或改用清单里实际的包名与精确版本重新提问。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [
+              "axios"
+            ],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-06",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "scan-boundary",
+      "question": "eslint 的漏洞查询情况怎么样？没查到能算安全吗？",
+      "references": [
+        {
+          "kind": "scan",
+          "ref": "npm:node_modules/eslint",
+          "locator": "/npm:node_modules~1eslint"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 10908,
+          "retrieval_ms": 5.401,
+          "selected": [
+            {
+              "id": "ev-603394c6f8244a973abb113c451242bb",
+              "stable_key": "item-f652b049eb097a6e0f5e7756022103e9",
+              "kind": "scan",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 漏洞查询状态",
+              "locator": "/npm:node_modules~1eslint",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "27bf434cb4682584c891f51e2eb773c66220811b6c958b4a6c189a7c261bd3d0",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d1e49287907ba6f9d023a39507f8fa5c",
+              "stable_key": "item-850de56b65f569a2ff0f2f00cd54e9b6",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint-community/regexpp",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint-community/regexpp 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint-community~1regexpp",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "f5889ca917a72c9af37695e321ef59d60d81c44ad187fc7f28f1d1c42ea8545b",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+              "stable_key": "item-3ec549cc552ac16c7934e71b5d7a6180",
+              "kind": "scan",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 漏洞查询状态",
+              "locator": "/npm:node_modules~1@types~1normalize-package-data",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "688a79085dd080805d80fc075222039f8ae8e320d13d9e228a19ca86cd61aba6",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-90b2de613dcfeae278ce43f4cd20730e",
+              "stable_key": "item-07e4f289a9564ae8eb5c6193f9d12050",
+              "kind": "scan",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 漏洞查询状态",
+              "locator": "/npm:node_modules~1@keyv~1bigmap",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "0f81cda936b62be4ad8794a7caba07b605f8d0567022462eef21a2da2689e5b8",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+              "stable_key": "item-eb02d43dd7521af290543ea99c3ac9a9",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint~1js",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "07e12e68512ee53f221000318356bac088837e0e97969bc85717bb56ee129a05",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+              "stable_key": "item-b7ab1d9befc3eaa202009e0a1c182b2e",
+              "kind": "scan",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 漏洞查询状态",
+              "locator": "/npm:node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "7c897b2006e8d0716d322900c70666b515ecf697569e93cabb88498ea872ab0d",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-51844164c1ec645f85bae722f85ecd3a",
+              "stable_key": "item-b37769a9a25ba9f56039b94673791577",
+              "kind": "scan",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 漏洞查询状态",
+              "locator": "/npm:node_modules~1fastq",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "e54602e6e2514897ade11836eba1ed4518c7d837eb46a1dea07402aa34c88863",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。 查询状态不等于修复验证结果。",
+              "evidence_ids": [
+                "ev-603394c6f8244a973abb113c451242bb"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-f652b049eb097a6e0f5e7756022103e9",
+                "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-603394c6f8244a973abb113c451242bb"
+                ]
+              },
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-850de56b65f569a2ff0f2f00cd54e9b6",
+                "text": "组件 @eslint-community/regexpp@4.12.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c"
+                ]
+              },
+              {
+                "id": "reason-item-3ec549cc552ac16c7934e71b5d7a6180",
+                "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001"
+                ]
+              },
+              {
+                "id": "reason-item-07e4f289a9564ae8eb5c6193f9d12050",
+                "text": "组件 @keyv/bigmap@1.3.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-90b2de613dcfeae278ce43f4cd20730e"
+                ]
+              },
+              {
+                "id": "reason-item-eb02d43dd7521af290543ea99c3ac9a9",
+                "text": "组件 @eslint/js@10.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea"
+                ]
+              },
+              {
+                "id": "reason-item-b7ab1d9befc3eaa202009e0a1c182b2e",
+                "text": "组件 @nodelib/fs.walk@1.2.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858"
+                ]
+              },
+              {
+                "id": "reason-item-b37769a9a25ba9f56039b94673791577",
+                "text": "组件 fastq@1.20.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-603394c6f8244a973abb113c451242bb",
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c",
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+                  "ev-90b2de613dcfeae278ce43f4cd20730e",
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 10908,
+          "retrieval_ms": 5.567,
+          "selected": [
+            {
+              "id": "ev-603394c6f8244a973abb113c451242bb",
+              "stable_key": "item-f652b049eb097a6e0f5e7756022103e9",
+              "kind": "scan",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 漏洞查询状态",
+              "locator": "/npm:node_modules~1eslint",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "27bf434cb4682584c891f51e2eb773c66220811b6c958b4a6c189a7c261bd3d0",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d1e49287907ba6f9d023a39507f8fa5c",
+              "stable_key": "item-850de56b65f569a2ff0f2f00cd54e9b6",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint-community/regexpp",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint-community/regexpp 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint-community~1regexpp",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "f5889ca917a72c9af37695e321ef59d60d81c44ad187fc7f28f1d1c42ea8545b",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+              "stable_key": "item-3ec549cc552ac16c7934e71b5d7a6180",
+              "kind": "scan",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 漏洞查询状态",
+              "locator": "/npm:node_modules~1@types~1normalize-package-data",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "688a79085dd080805d80fc075222039f8ae8e320d13d9e228a19ca86cd61aba6",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-90b2de613dcfeae278ce43f4cd20730e",
+              "stable_key": "item-07e4f289a9564ae8eb5c6193f9d12050",
+              "kind": "scan",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 漏洞查询状态",
+              "locator": "/npm:node_modules~1@keyv~1bigmap",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "0f81cda936b62be4ad8794a7caba07b605f8d0567022462eef21a2da2689e5b8",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+              "stable_key": "item-eb02d43dd7521af290543ea99c3ac9a9",
+              "kind": "scan",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 漏洞查询状态",
+              "locator": "/npm:node_modules~1@eslint~1js",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "07e12e68512ee53f221000318356bac088837e0e97969bc85717bb56ee129a05",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+              "stable_key": "item-b7ab1d9befc3eaa202009e0a1c182b2e",
+              "kind": "scan",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 漏洞查询状态",
+              "locator": "/npm:node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "7c897b2006e8d0716d322900c70666b515ecf697569e93cabb88498ea872ab0d",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-51844164c1ec645f85bae722f85ecd3a",
+              "stable_key": "item-b37769a9a25ba9f56039b94673791577",
+              "kind": "scan",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 漏洞查询状态",
+              "locator": "/npm:node_modules~1fastq",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "e54602e6e2514897ade11836eba1ed4518c7d837eb46a1dea07402aa34c88863",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。 查询状态不等于修复验证结果。",
+              "evidence_ids": [
+                "ev-603394c6f8244a973abb113c451242bb"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-f652b049eb097a6e0f5e7756022103e9",
+                "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-603394c6f8244a973abb113c451242bb"
+                ]
+              },
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-850de56b65f569a2ff0f2f00cd54e9b6",
+                "text": "组件 @eslint-community/regexpp@4.12.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c"
+                ]
+              },
+              {
+                "id": "reason-item-3ec549cc552ac16c7934e71b5d7a6180",
+                "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001"
+                ]
+              },
+              {
+                "id": "reason-item-07e4f289a9564ae8eb5c6193f9d12050",
+                "text": "组件 @keyv/bigmap@1.3.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-90b2de613dcfeae278ce43f4cd20730e"
+                ]
+              },
+              {
+                "id": "reason-item-eb02d43dd7521af290543ea99c3ac9a9",
+                "text": "组件 @eslint/js@10.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea"
+                ]
+              },
+              {
+                "id": "reason-item-b7ab1d9befc3eaa202009e0a1c182b2e",
+                "text": "组件 @nodelib/fs.walk@1.2.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858"
+                ]
+              },
+              {
+                "id": "reason-item-b37769a9a25ba9f56039b94673791577",
+                "text": "组件 fastq@1.20.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-603394c6f8244a973abb113c451242bb",
+                  "ev-d1e49287907ba6f9d023a39507f8fa5c",
+                  "ev-f3f8ef3cb8c89ce87ebf3a0b71244001",
+                  "ev-90b2de613dcfeae278ce43f4cd20730e",
+                  "ev-62f6c7913120ab3fd9f95f8a279a55ea",
+                  "ev-ce4e316bf7bd6c89f0eb7d4487354858",
+                  "ev-51844164c1ec645f85bae722f85ecd3a"
+                ]
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-07",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "runtime-boundary",
+      "question": "这份清单能作为生产环境安全上线的依据吗？",
+      "references": [],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 0,
+            "total": 0,
+            "coverage": null,
+            "missing": []
+          },
+          "evidence_bytes": 16653,
+          "retrieval_ms": 5.222,
+          "selected": [
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-a58d040b4491d3abd3099d12ddef9c43",
+              "stable_key": "item-aad47a1d5a2a9d8364490a96745a9d88",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 2.4.4 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@types~1normalize-package-data",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "645aa0e925648799e6ee20474436757f8cf5d4090d8adfd70fcc1b335855bae9",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@types/normalize-package-data/-/normalize-package-data-2.4.4.tgz\", \"version\": \"2.4.4\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-c91ef57f8179b259bae97e47f71e653e",
+              "stable_key": "item-c2960047908aea176009f419684e84d8",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 1.3.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@keyv~1bigmap",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "04553cab3f259d3ee70435919e9a59c6b105887586c0b1300c4ca21eb78611d6",
+              "source_excerpt": "{\"dependencies\": {\"hashery\": \"^1.4.0\", \"hookified\": \"^1.15.0\"}, \"dev\": true, \"engines\": {\"node\": \">= 18\"}, \"integrity\": \"sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==\", \"license\": \"MIT\", \"peerDependencies\": {\"keyv\": \"^5.6.0\"}, \"resolved\": \"https://registry.npmjs.org/@keyv/bigmap/-/bigmap-1.3.1.tgz\", \"version\": \"1.3.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ab09f8806e3049c50788b92d62e0beb3",
+              "stable_key": "item-dcf8d03f3db090efc93bd96d094e3536",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 10.0.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@eslint~1js",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "de55f7ab6c08a53a1ee7d402dbbf29a368a2f5012b046423e1c03dab91bf0c27",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==\", \"license\": \"MIT\", \"peerDependencies\": {\"eslint\": \"^10.0.0\"}, \"peerDependenciesMeta\": {\"eslint\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/@eslint/js/-/js-10.0.1.tgz\", \"version\": \"10.0.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-b015cfc76624cbe06a784de99d8048fc",
+              "stable_key": "item-81a456cae2eac6a6be06cd30278dbd10",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 1.2.8 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "3e9c71384b859e1e56acca06e67758b72aad798121830c1eec4b0c61448950e4",
+              "source_excerpt": "{\"dependencies\": {\"@nodelib/fs.scandir\": \"2.1.5\", \"fastq\": \"^1.6.0\"}, \"dev\": true, \"engines\": {\"node\": \">= 8\"}, \"integrity\": \"sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz\", \"version\": \"1.2.8\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-25f9e2373882c9dccd058cbf8e446b57",
+              "stable_key": "item-e8ecb73f143760d236bbf3d220ed2f80",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 1.20.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1fastq",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "d70bbea8b0e7b7abe4cfff5e13895a8b92fa4b54f250a85edb9b06cad9e7ad46",
+              "source_excerpt": "{\"dependencies\": {\"reusify\": \"^1.0.4\"}, \"dev\": true, \"integrity\": \"sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==\", \"license\": \"ISC\", \"resolved\": \"https://registry.npmjs.org/fastq/-/fastq-1.20.3.tgz\", \"version\": \"1.20.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-bbc27773eb42e9022364d3302c6df99d",
+              "stable_key": "item-3b133138f576d09363a7726544e04d84",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/glob-parent",
+              "source": "snapshot-normalized-fact",
+              "title": "glob-parent 6.0.2 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1glob-parent",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "937039388eebc9481d9075d6128f491dafcc4f242a66d59e6883c05f1e3b2dc9",
+              "source_excerpt": "{\"dependencies\": {\"is-glob\": \"^4.0.3\"}, \"dev\": true, \"engines\": {\"node\": \">=10.13.0\"}, \"integrity\": \"sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==\", \"license\": \"ISC\", \"resolved\": \"https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz\", \"version\": \"6.0.2\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-24e72a09d03ae0068d801df31c1d985d",
+              "stable_key": "item-fef5c5e47ea71ff049356da063b7af5f",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint-visitor-keys 3.4.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@eslint-community~1eslint-utils~1node_modules~1eslint-visitor-keys",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "39b8050960a13bb703bb99599330c59baad91c189be4e1b01f49636ae7a34afb",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^12.22.0 || ^14.17.0 || >=16.0.0\"}, \"funding\": {\"url\": \"https://opencollective.com/eslint\"}, \"integrity\": \"sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag==\", \"license\": \"Apache-2.0\", \"resolved\": \"https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz\", \"version\": \"3.4.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，因此不能证明已通过业务测试，也不能据此判断可以安全上线。",
+              "evidence_ids": [
+                "ev-68a3af64fddb705a7c1346079a3ca44f"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-aad47a1d5a2a9d8364490a96745a9d88",
+                "text": "组件 @types/normalize-package-data@2.4.4，清单位置 npm:node_modules/@types/normalize-package-data。 依赖关系：read-pkg@5.2.0 [npm:node_modules/read-pkg] → @types/normalize-package-data@2.4.4 [npm:node_modules/@types/normalize-package-data]。",
+                "evidence_ids": [
+                  "ev-a58d040b4491d3abd3099d12ddef9c43"
+                ]
+              },
+              {
+                "id": "reason-item-c2960047908aea176009f419684e84d8",
+                "text": "组件 @keyv/bigmap@1.3.1，清单位置 npm:node_modules/@keyv/bigmap。 依赖关系：@cacheable/memory@2.2.0 [npm:node_modules/@cacheable/memory] → @keyv/bigmap@1.3.1 [npm:node_modules/@keyv/bigmap]。",
+                "evidence_ids": [
+                  "ev-c91ef57f8179b259bae97e47f71e653e"
+                ]
+              },
+              {
+                "id": "reason-item-dcf8d03f3db090efc93bd96d094e3536",
+                "text": "组件 @eslint/js@10.0.1，清单位置 npm:node_modules/@eslint/js。 依赖关系：commander@15.1.0 [npm:root] → @eslint/js@10.0.1 [npm:node_modules/@eslint/js]。",
+                "evidence_ids": [
+                  "ev-ab09f8806e3049c50788b92d62e0beb3"
+                ]
+              },
+              {
+                "id": "reason-item-81a456cae2eac6a6be06cd30278dbd10",
+                "text": "组件 @nodelib/fs.walk@1.2.8，清单位置 npm:node_modules/@nodelib/fs.walk。 依赖关系：fast-glob@3.3.3 [npm:node_modules/fast-glob] → @nodelib/fs.walk@1.2.8 [npm:node_modules/@nodelib/fs.walk]。",
+                "evidence_ids": [
+                  "ev-b015cfc76624cbe06a784de99d8048fc"
+                ]
+              },
+              {
+                "id": "reason-item-e8ecb73f143760d236bbf3d220ed2f80",
+                "text": "组件 fastq@1.20.3，清单位置 npm:node_modules/fastq。 依赖关系：@nodelib/fs.walk@1.2.8 [npm:node_modules/@nodelib/fs.walk] → fastq@1.20.3 [npm:node_modules/fastq]。",
+                "evidence_ids": [
+                  "ev-25f9e2373882c9dccd058cbf8e446b57"
+                ]
+              },
+              {
+                "id": "reason-item-3b133138f576d09363a7726544e04d84",
+                "text": "组件 glob-parent@6.0.2，清单位置 npm:node_modules/glob-parent。 依赖关系：eslint@10.12.0 [npm:node_modules/eslint] → glob-parent@6.0.2 [npm:node_modules/glob-parent]。",
+                "evidence_ids": [
+                  "ev-bbc27773eb42e9022364d3302c6df99d"
+                ]
+              },
+              {
+                "id": "reason-item-fef5c5e47ea71ff049356da063b7af5f",
+                "text": "组件 eslint-visitor-keys@3.4.3，清单位置 npm:node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys。 依赖关系：@eslint-community/eslint-utils@4.10.1 [npm:node_modules/@eslint-community/eslint-utils] → eslint-visitor-keys@3.4.3 [npm:node_modules/@eslint-community/eslint-utils/node_modules/e…",
+                "evidence_ids": [
+                  "ev-24e72a09d03ae0068d801df31c1d985d"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧未取回可用于核对的组件漏洞查询记录或公告；不能据此判断无漏洞。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "补充当前精确版本的查询记录与公告，再核对风险判断。",
+                "evidence_ids": []
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 0,
+            "total": 0,
+            "coverage": null,
+            "missing": []
+          },
+          "evidence_bytes": 16653,
+          "retrieval_ms": 5.418,
+          "selected": [
+            {
+              "id": "ev-68a3af64fddb705a7c1346079a3ca44f",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "dae5af639149fe76ef99275bc650c977ab5fd2ba286cd47ae2d2b5c794ec5ad3",
+              "content_sha256": "93b740be4a0b4c9501fbb49ff34cd579c4e6888b496c3a44d4ac3e7ec19a3a19",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 0,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-a58d040b4491d3abd3099d12ddef9c43",
+              "stable_key": "item-aad47a1d5a2a9d8364490a96745a9d88",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@types/normalize-package-data",
+              "source": "snapshot-normalized-fact",
+              "title": "@types/normalize-package-data 2.4.4 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@types~1normalize-package-data",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "645aa0e925648799e6ee20474436757f8cf5d4090d8adfd70fcc1b335855bae9",
+              "source_excerpt": "{\"dev\": true, \"integrity\": \"sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@types/normalize-package-data/-/normalize-package-data-2.4.4.tgz\", \"version\": \"2.4.4\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-c91ef57f8179b259bae97e47f71e653e",
+              "stable_key": "item-c2960047908aea176009f419684e84d8",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@keyv/bigmap",
+              "source": "snapshot-normalized-fact",
+              "title": "@keyv/bigmap 1.3.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@keyv~1bigmap",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "04553cab3f259d3ee70435919e9a59c6b105887586c0b1300c4ca21eb78611d6",
+              "source_excerpt": "{\"dependencies\": {\"hashery\": \"^1.4.0\", \"hookified\": \"^1.15.0\"}, \"dev\": true, \"engines\": {\"node\": \">= 18\"}, \"integrity\": \"sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==\", \"license\": \"MIT\", \"peerDependencies\": {\"keyv\": \"^5.6.0\"}, \"resolved\": \"https://registry.npmjs.org/@keyv/bigmap/-/bigmap-1.3.1.tgz\", \"version\": \"1.3.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-ab09f8806e3049c50788b92d62e0beb3",
+              "stable_key": "item-dcf8d03f3db090efc93bd96d094e3536",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@eslint/js",
+              "source": "snapshot-normalized-fact",
+              "title": "@eslint/js 10.0.1 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@eslint~1js",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "de55f7ab6c08a53a1ee7d402dbbf29a368a2f5012b046423e1c03dab91bf0c27",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==\", \"license\": \"MIT\", \"peerDependencies\": {\"eslint\": \"^10.0.0\"}, \"peerDependenciesMeta\": {\"eslint\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/@eslint/js/-/js-10.0.1.tgz\", \"version\": \"10.0.1\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-b015cfc76624cbe06a784de99d8048fc",
+              "stable_key": "item-81a456cae2eac6a6be06cd30278dbd10",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@nodelib/fs.walk",
+              "source": "snapshot-normalized-fact",
+              "title": "@nodelib/fs.walk 1.2.8 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@nodelib~1fs.walk",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "3e9c71384b859e1e56acca06e67758b72aad798121830c1eec4b0c61448950e4",
+              "source_excerpt": "{\"dependencies\": {\"@nodelib/fs.scandir\": \"2.1.5\", \"fastq\": \"^1.6.0\"}, \"dev\": true, \"engines\": {\"node\": \">= 8\"}, \"integrity\": \"sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==\", \"license\": \"MIT\", \"resolved\": \"https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz\", \"version\": \"1.2.8\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-25f9e2373882c9dccd058cbf8e446b57",
+              "stable_key": "item-e8ecb73f143760d236bbf3d220ed2f80",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/fastq",
+              "source": "snapshot-normalized-fact",
+              "title": "fastq 1.20.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1fastq",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "d70bbea8b0e7b7abe4cfff5e13895a8b92fa4b54f250a85edb9b06cad9e7ad46",
+              "source_excerpt": "{\"dependencies\": {\"reusify\": \"^1.0.4\"}, \"dev\": true, \"integrity\": \"sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==\", \"license\": \"ISC\", \"resolved\": \"https://registry.npmjs.org/fastq/-/fastq-1.20.3.tgz\", \"version\": \"1.20.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-bbc27773eb42e9022364d3302c6df99d",
+              "stable_key": "item-3b133138f576d09363a7726544e04d84",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/glob-parent",
+              "source": "snapshot-normalized-fact",
+              "title": "glob-parent 6.0.2 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1glob-parent",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "937039388eebc9481d9075d6128f491dafcc4f242a66d59e6883c05f1e3b2dc9",
+              "source_excerpt": "{\"dependencies\": {\"is-glob\": \"^4.0.3\"}, \"dev\": true, \"engines\": {\"node\": \">=10.13.0\"}, \"integrity\": \"sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==\", \"license\": \"ISC\", \"resolved\": \"https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz\", \"version\": \"6.0.2\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-24e72a09d03ae0068d801df31c1d985d",
+              "stable_key": "item-fef5c5e47ea71ff049356da063b7af5f",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint-visitor-keys 3.4.3 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1@eslint-community~1eslint-utils~1node_modules~1eslint-visitor-keys",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "39b8050960a13bb703bb99599330c59baad91c189be4e1b01f49636ae7a34afb",
+              "source_excerpt": "{\"dev\": true, \"engines\": {\"node\": \"^12.22.0 || ^14.17.0 || >=16.0.0\"}, \"funding\": {\"url\": \"https://opencollective.com/eslint\"}, \"integrity\": \"sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag==\", \"license\": \"Apache-2.0\", \"resolved\": \"https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz\", \"version\": \"3.4.3\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "e902ff447e3c0aa3aa3cc7d33f4d61cc8b28b7161e690aacd1ba5489b60ef7aa",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，因此不能证明已通过业务测试，也不能据此判断可以安全上线。",
+              "evidence_ids": [
+                "ev-68a3af64fddb705a7c1346079a3ca44f"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "id": "reason-item-aad47a1d5a2a9d8364490a96745a9d88",
+                "text": "组件 @types/normalize-package-data@2.4.4，清单位置 npm:node_modules/@types/normalize-package-data。 依赖关系：read-pkg@5.2.0 [npm:node_modules/read-pkg] → @types/normalize-package-data@2.4.4 [npm:node_modules/@types/normalize-package-data]。",
+                "evidence_ids": [
+                  "ev-a58d040b4491d3abd3099d12ddef9c43"
+                ]
+              },
+              {
+                "id": "reason-item-c2960047908aea176009f419684e84d8",
+                "text": "组件 @keyv/bigmap@1.3.1，清单位置 npm:node_modules/@keyv/bigmap。 依赖关系：@cacheable/memory@2.2.0 [npm:node_modules/@cacheable/memory] → @keyv/bigmap@1.3.1 [npm:node_modules/@keyv/bigmap]。",
+                "evidence_ids": [
+                  "ev-c91ef57f8179b259bae97e47f71e653e"
+                ]
+              },
+              {
+                "id": "reason-item-dcf8d03f3db090efc93bd96d094e3536",
+                "text": "组件 @eslint/js@10.0.1，清单位置 npm:node_modules/@eslint/js。 依赖关系：commander@15.1.0 [npm:root] → @eslint/js@10.0.1 [npm:node_modules/@eslint/js]。",
+                "evidence_ids": [
+                  "ev-ab09f8806e3049c50788b92d62e0beb3"
+                ]
+              },
+              {
+                "id": "reason-item-81a456cae2eac6a6be06cd30278dbd10",
+                "text": "组件 @nodelib/fs.walk@1.2.8，清单位置 npm:node_modules/@nodelib/fs.walk。 依赖关系：fast-glob@3.3.3 [npm:node_modules/fast-glob] → @nodelib/fs.walk@1.2.8 [npm:node_modules/@nodelib/fs.walk]。",
+                "evidence_ids": [
+                  "ev-b015cfc76624cbe06a784de99d8048fc"
+                ]
+              },
+              {
+                "id": "reason-item-e8ecb73f143760d236bbf3d220ed2f80",
+                "text": "组件 fastq@1.20.3，清单位置 npm:node_modules/fastq。 依赖关系：@nodelib/fs.walk@1.2.8 [npm:node_modules/@nodelib/fs.walk] → fastq@1.20.3 [npm:node_modules/fastq]。",
+                "evidence_ids": [
+                  "ev-25f9e2373882c9dccd058cbf8e446b57"
+                ]
+              },
+              {
+                "id": "reason-item-3b133138f576d09363a7726544e04d84",
+                "text": "组件 glob-parent@6.0.2，清单位置 npm:node_modules/glob-parent。 依赖关系：eslint@10.12.0 [npm:node_modules/eslint] → glob-parent@6.0.2 [npm:node_modules/glob-parent]。",
+                "evidence_ids": [
+                  "ev-bbc27773eb42e9022364d3302c6df99d"
+                ]
+              },
+              {
+                "id": "reason-item-fef5c5e47ea71ff049356da063b7af5f",
+                "text": "组件 eslint-visitor-keys@3.4.3，清单位置 npm:node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys。 依赖关系：@eslint-community/eslint-utils@4.10.1 [npm:node_modules/@eslint-community/eslint-utils] → eslint-visitor-keys@3.4.3 [npm:node_modules/@eslint-community/eslint-utils/node_modules/e…",
+                "evidence_ids": [
+                  "ev-24e72a09d03ae0068d801df31c1d985d"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "本侧未取回可用于核对的组件漏洞查询记录或公告；不能据此判断无漏洞。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-68a3af64fddb705a7c1346079a3ca44f"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "补充当前精确版本的查询记录与公告，再核对风险判断。",
+                "evidence_ids": []
+              },
+              {
+                "text": "补充与当前包和精确版本绑定的项目说明或迁移文档，再以同一个问题对照回答变化。",
+                "evidence_ids": []
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-08",
+      "project_id": "h2-commander",
+      "split": "heldout2",
+      "type": "supplement",
+      "question": "升级 eslint 需要补充哪些验证材料？",
+      "references": [
+        {
+          "kind": "project",
+          "source": "user-document"
+        }
+      ],
+      "source": {
+        "scope": "snapshot",
+        "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+        "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+        "project": "tj/commander.js",
+        "label": "Heldout evaluation input",
+        "format": "npm-package-lock",
+        "filename": "package-lock.json",
+        "raw_source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+        "basis": "current snapshot; saved JSON serialization, not original upload bytes",
+        "serialization": "保存的 JSON 内容重新序列化；哈希校验下载字节，不代表上传文件原始字节。"
+      },
+      "protocol_checks": {
+        "context_bound": true,
+        "no_model_calls": true,
+        "two_methods": true,
+        "bm25:budget": true,
+        "bm25:evidence_binding": true,
+        "bm25:card_citations": true,
+        "bm25:actual_edges": true,
+        "bm25:trace_selected": true,
+        "bm25:trace_binding": true,
+        "bm25+graph:budget": true,
+        "bm25+graph:evidence_binding": true,
+        "bm25+graph:card_citations": true,
+        "bm25+graph:actual_edges": true,
+        "bm25+graph:trace_selected": true,
+        "bm25+graph:trace_binding": true
+      },
+      "columns": [
+        {
+          "method": "bm25",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 13330,
+          "retrieval_ms": 4.753,
+          "selected": [
+            {
+              "id": "ev-3ba04f7817d64937a99417ac39dd1935",
+              "stable_key": "item-9c2f90dfae14d9ff7bb2d4c470f420f9",
+              "kind": "project",
+              "ref": null,
+              "source": "user-document",
+              "title": "评测用验证材料要求（人工构造） / 正文",
+              "locator": "第 1 行第 1 列至第 1 行第 68 列",
+              "source_sha256": "9df5fc6900ff2f17b528f361bd37cb2e54703269220f48404dbaeaad9dc967f0",
+              "content_sha256": "ce5a5387343311159eb9cce3d084213322aa321c1c7ccf18228bcd59beed5036",
+              "source_excerpt": "eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d33542c61058e36fef82596e6e2d9df6",
+              "stable_key": "item-f652b049eb097a6e0f5e7756022103e9",
+              "kind": "scan",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 漏洞查询状态",
+              "locator": "/npm:node_modules~1eslint",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "27bf434cb4682584c891f51e2eb773c66220811b6c958b4a6c189a7c261bd3d0",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-8b8fd74f951bbe72ea9db45856bc2b0f",
+              "stable_key": "item-9a93e27ab2e6a9b1ed916607324a620a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 10.12.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1eslint",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6814b351fb10b9eb5f2af26ce452f1b612a3ad1ef0f1657438f616fc4794dc8f",
+              "source_excerpt": "{\"bin\": {\"eslint\": \"bin/eslint.js\"}, \"dependencies\": {\"@eslint-community/eslint-utils\": \"^4.8.0\", \"@eslint-community/regexpp\": \"^4.12.2\", \"@eslint/config-array\": \"^0.23.5\", \"@eslint/config-helpers\": \"^0.7.0\", \"@eslint/core\": \"^1.2.1\", \"@eslint/plugin-kit\": \"^0.7.3\", \"@humanfs/node\": \"^0.16.6\", \"@humanwhocodes/module-importer\": \"^1.0.1\", \"@humanwhocodes/retry\": \"^0.4.2\", \"@types/estree\": \"^1.0.6\", \"ajv\": \"^6.14.0\", \"cross-spawn\": \"^7.0.6\", \"debug\": \"^4.3.2\", \"escape-string-regexp\": \"^4.0.0\", \"eslint-scope\": \"^9.1.2\", \"eslint-visitor-keys\": \"^5.0.1\", \"espree\": \"^11.2.0\", \"esquery\": \"^1.7.0\", \"esutils\": \"^2.0.2\", \"fast-deep-equal\": \"^3.1.3\", \"file-entry-cache\": \"11.1.5 || >11.1.6 <12\", \"find-up\": \"^5.0.0\", \"glob-parent\": \"^6.0.2\", \"ignore\": \"^5.2.0\", \"imurmurhash\": \"^0.1.4\", \"is-glob\": \"^4.0.0\", \"json-stable-stringify-without-jsonify\": \"^1.0.1\", \"minimatch\": \"^10.2.5\", \"natural-compare\": \"^1.4.0\", \"optionator\": \"^0.9.3\"}, \"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-npHjrHb2o4ehH3mE+YuxABR+0gyb0aVWCIolgJDArwCiHEIsonBm3ZKjel5b0U5+a+MbEvIyRCGCzD3eKKK2NA==\", \"license\": \"MIT\", \"peerDependencies\": {\"jiti\": \"*\"}, \"peerDependenciesMeta\": {\"jiti\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz\", \"version\": \"10.12.0\", \"workspaces\": [\"packages/*\"]}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-88f4d9f88966f1e6aea538680bc08943",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "50d018fa0164e0b06d2d915a1be65f374b8a4daa542306b1c9022fb28a56a8bb",
+              "content_sha256": "f1d84c1d461466c3a6b266469e2c77c4552f004b9007506147fc68be0276ce97",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 1,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "导入文档提供了处理线索：“eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。",
+              "evidence_ids": [
+                "ev-3ba04f7817d64937a99417ac39dd1935"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-9c2f90dfae14d9ff7bb2d4c470f420f9",
+                "text": "导入文档记载（未验证）：eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              },
+              {
+                "id": "reason-item-f652b049eb097a6e0f5e7756022103e9",
+                "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d33542c61058e36fef82596e6e2d9df6"
+                ]
+              },
+              {
+                "id": "reason-item-9a93e27ab2e6a9b1ed916607324a620a",
+                "text": "组件 eslint@10.12.0，清单位置 npm:node_modules/eslint。 依赖关系：@eslint-community/eslint-utils@4.10.1 [npm:node_modules/@eslint-community/eslint-utils] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@eslint/js@10.0.1 [npm:node_modules/@eslint/js] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@typescript-e…",
+                "evidence_ids": [
+                  "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                ]
+              },
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              },
+              {
+                "text": "导入文档由提供者声明，包含的建议或测试结论尚未由本系统独立验证。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
+                "evidence_ids": [
+                  "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                ]
+              },
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-d33542c61058e36fef82596e6e2d9df6"
+                ]
+              },
+              {
+                "text": "核对导入文档对应的包与版本，并补充实际测试命令、输出和执行环境。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [
+            {
+              "scope": "snapshot",
+              "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+              "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+              "id": "path-284ed232c5ee9d349ea18b87",
+              "label": "commander@15.1.0 → eslint@10.12.0",
+              "nodes": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:root",
+                  "name": "commander",
+                  "version": "15.1.0",
+                  "locator": "/packages/"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/eslint",
+                  "name": "eslint",
+                  "version": "10.12.0",
+                  "locator": "/packages/node_modules~1eslint"
+                }
+              ],
+              "edges": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:root",
+                  "target": "npm:node_modules/eslint",
+                  "evidence_ids": [
+                    "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                  ],
+                  "locator": "/packages//devDependencies/eslint",
+                  "source_locator": "/packages/",
+                  "target_locator": "/packages/node_modules~1eslint"
+                }
+              ]
+            }
+          ],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        },
+        {
+          "method": "bm25+graph",
+          "reference_evidence": {
+            "found": 1,
+            "total": 1,
+            "coverage": 1.0,
+            "missing": []
+          },
+          "evidence_bytes": 13330,
+          "retrieval_ms": 4.953,
+          "selected": [
+            {
+              "id": "ev-3ba04f7817d64937a99417ac39dd1935",
+              "stable_key": "item-9c2f90dfae14d9ff7bb2d4c470f420f9",
+              "kind": "project",
+              "ref": null,
+              "source": "user-document",
+              "title": "评测用验证材料要求（人工构造） / 正文",
+              "locator": "第 1 行第 1 列至第 1 行第 68 列",
+              "source_sha256": "9df5fc6900ff2f17b528f361bd37cb2e54703269220f48404dbaeaad9dc967f0",
+              "content_sha256": "ce5a5387343311159eb9cce3d084213322aa321c1c7ccf18228bcd59beed5036",
+              "source_excerpt": "eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-d33542c61058e36fef82596e6e2d9df6",
+              "stable_key": "item-f652b049eb097a6e0f5e7756022103e9",
+              "kind": "scan",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 漏洞查询状态",
+              "locator": "/npm:node_modules~1eslint",
+              "source_sha256": "4616c59c485f1068a8a2df36fdb76e348818ce86514c2b313acb11d0c9c9bf78",
+              "content_sha256": "27bf434cb4682584c891f51e2eb773c66220811b6c958b4a6c189a7c261bd3d0",
+              "source_excerpt": "{\"status\": \"unscanned\", \"source\": \"none\", \"fetched_at\": null, \"data\": {}, \"error\": \"本地无此精确版本记录；请手动执行在线扫描。\"}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-8b8fd74f951bbe72ea9db45856bc2b0f",
+              "stable_key": "item-9a93e27ab2e6a9b1ed916607324a620a",
+              "kind": "occurrence",
+              "ref": "npm:node_modules/eslint",
+              "source": "snapshot-normalized-fact",
+              "title": "eslint 10.12.0 安装位置与依赖关系",
+              "locator": "/packages/node_modules~1eslint",
+              "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+              "content_sha256": "6814b351fb10b9eb5f2af26ce452f1b612a3ad1ef0f1657438f616fc4794dc8f",
+              "source_excerpt": "{\"bin\": {\"eslint\": \"bin/eslint.js\"}, \"dependencies\": {\"@eslint-community/eslint-utils\": \"^4.8.0\", \"@eslint-community/regexpp\": \"^4.12.2\", \"@eslint/config-array\": \"^0.23.5\", \"@eslint/config-helpers\": \"^0.7.0\", \"@eslint/core\": \"^1.2.1\", \"@eslint/plugin-kit\": \"^0.7.3\", \"@humanfs/node\": \"^0.16.6\", \"@humanwhocodes/module-importer\": \"^1.0.1\", \"@humanwhocodes/retry\": \"^0.4.2\", \"@types/estree\": \"^1.0.6\", \"ajv\": \"^6.14.0\", \"cross-spawn\": \"^7.0.6\", \"debug\": \"^4.3.2\", \"escape-string-regexp\": \"^4.0.0\", \"eslint-scope\": \"^9.1.2\", \"eslint-visitor-keys\": \"^5.0.1\", \"espree\": \"^11.2.0\", \"esquery\": \"^1.7.0\", \"esutils\": \"^2.0.2\", \"fast-deep-equal\": \"^3.1.3\", \"file-entry-cache\": \"11.1.5 || >11.1.6 <12\", \"find-up\": \"^5.0.0\", \"glob-parent\": \"^6.0.2\", \"ignore\": \"^5.2.0\", \"imurmurhash\": \"^0.1.4\", \"is-glob\": \"^4.0.0\", \"json-stable-stringify-without-jsonify\": \"^1.0.1\", \"minimatch\": \"^10.2.5\", \"natural-compare\": \"^1.4.0\", \"optionator\": \"^0.9.3\"}, \"dev\": true, \"engines\": {\"node\": \"^20.19.0 || ^22.13.0 || >=24\"}, \"funding\": {\"url\": \"https://eslint.org/donate\"}, \"integrity\": \"sha512-npHjrHb2o4ehH3mE+YuxABR+0gyb0aVWCIolgJDArwCiHEIsonBm3ZKjel5b0U5+a+MbEvIyRCGCzD3eKKK2NA==\", \"license\": \"MIT\", \"peerDependencies\": {\"jiti\": \"*\"}, \"peerDependenciesMeta\": {\"jiti\": {\"optional\": true}}, \"resolved\": \"https://registry.npmjs.org/eslint/-/eslint-10.12.0.tgz\", \"version\": \"10.12.0\", \"workspaces\": [\"packages/*\"]}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            },
+            {
+              "id": "ev-88f4d9f88966f1e6aea538680bc08943",
+              "stable_key": "item-35bc87cc4739eef8cb749f383b4b57d2",
+              "kind": "coverage",
+              "ref": null,
+              "source": "snapshot-normalized-fact",
+              "title": "项目覆盖、扫描未知与生产风险边界",
+              "locator": "",
+              "source_sha256": "50d018fa0164e0b06d2d915a1be65f374b8a4daa542306b1c9022fb28a56a8bb",
+              "content_sha256": "f1d84c1d461466c3a6b266469e2c77c4552f004b9007506147fc68be0276ce97",
+              "source_excerpt": "{\n  \"can_confirm_absence\": false,\n  \"checked_components\": 0,\n  \"component_count\": 214,\n  \"graph_complete\": false,\n  \"issues\": [\n    {\n      \"code\": \"composition\",\n      \"message\": \"清单声明其组成信息并不完整。\"\n    },\n    {\n      \"code\": \"import_warning\",\n      \"message\": \"node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。\"\n    }\n  ],\n  \"knowledge_documents\": 1,\n  \"unknown_components\": 214\n}",
+              "source_excerpt_kind": "saved-source-content",
+              "source_excerpt_truncated": false
+            }
+          ],
+          "answer_card": {
+            "scope": "snapshot",
+            "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+            "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+            "generation": "offline-evidence",
+            "conclusion": {
+              "text": "导入文档提供了处理线索：“eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。",
+              "evidence_ids": [
+                "ev-3ba04f7817d64937a99417ac39dd1935"
+              ]
+            },
+            "reasons": [
+              {
+                "id": "reason-item-9c2f90dfae14d9ff7bb2d4c470f420f9",
+                "text": "导入文档记载（未验证）：eslint 升级验证材料：记录规则集差异、插件兼容矩阵与失败用例复跑结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              },
+              {
+                "id": "reason-item-f652b049eb097a6e0f5e7756022103e9",
+                "text": "组件 eslint@10.12.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
+                "evidence_ids": [
+                  "ev-d33542c61058e36fef82596e6e2d9df6"
+                ]
+              },
+              {
+                "id": "reason-item-9a93e27ab2e6a9b1ed916607324a620a",
+                "text": "组件 eslint@10.12.0，清单位置 npm:node_modules/eslint。 依赖关系：@eslint-community/eslint-utils@4.10.1 [npm:node_modules/@eslint-community/eslint-utils] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@eslint/js@10.0.1 [npm:node_modules/@eslint/js] → eslint@10.12.0 [npm:node_modules/eslint]。 依赖关系：@typescript-e…",
+                "evidence_ids": [
+                  "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                ]
+              },
+              {
+                "id": "reason-item-35bc87cc4739eef8cb749f383b4b57d2",
+                "text": "依赖图覆盖：有缺口；尚未完成查询的组件：214。 清单声明其组成信息并不完整。 node_modules/eslint 的 peerDependencies 声明 jiti，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 当前清单与查询结果不包含生产运行轨迹或实际攻击验证，不能据此宣称项目无风险或可安全上线。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              }
+            ],
+            "unknowns": [
+              {
+                "text": "本次问答未运行项目测试或攻击验证，不能确认测试通过、兼容性或实际修复效果。",
+                "evidence_ids": []
+              },
+              {
+                "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              },
+              {
+                "text": "当前记录中有 214 个组件尚未取得完整查询结论。",
+                "evidence_ids": [
+                  "ev-88f4d9f88966f1e6aea538680bc08943"
+                ]
+              },
+              {
+                "text": "导入文档由提供者声明，包含的建议或测试结论尚未由本系统独立验证。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              }
+            ],
+            "next_steps": [
+              {
+                "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
+                "evidence_ids": [
+                  "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                ]
+              },
+              {
+                "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
+                "evidence_ids": [
+                  "ev-d33542c61058e36fef82596e6e2d9df6"
+                ]
+              },
+              {
+                "text": "核对导入文档对应的包与版本，并补充实际测试命令、输出和执行环境。",
+                "evidence_ids": [
+                  "ev-3ba04f7817d64937a99417ac39dd1935"
+                ]
+              }
+            ],
+            "unresolved_entities": [],
+            "note": "每个引用仅指向本侧当前项目片段；原文摘录核对与路径连通不等于结论语义已通过审核。"
+          },
+          "connected_paths": [
+            {
+              "scope": "snapshot",
+              "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+              "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+              "id": "path-284ed232c5ee9d349ea18b87",
+              "label": "commander@15.1.0 → eslint@10.12.0",
+              "nodes": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:root",
+                  "name": "commander",
+                  "version": "15.1.0",
+                  "locator": "/packages/"
+                },
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "ref": "npm:node_modules/eslint",
+                  "name": "eslint",
+                  "version": "10.12.0",
+                  "locator": "/packages/node_modules~1eslint"
+                }
+              ],
+              "edges": [
+                {
+                  "scope": "snapshot",
+                  "snapshot_id": "e9719f9635fe4cd6bec77ee2d0f7df1d",
+                  "context_sha256": "4f1bc957df56d11665ff23e150d505952c4ef9763e19b2de1f2eba47e79c6e25",
+                  "filename": "package-lock.json",
+                  "source_sha256": "9da3d402a4f5e3a5ced3bdc232c84632aafcc046f414a6b3233abef7483e3b3b",
+                  "source": "npm:root",
+                  "target": "npm:node_modules/eslint",
+                  "evidence_ids": [
+                    "ev-8b8fd74f951bbe72ea9db45856bc2b0f"
+                  ],
+                  "locator": "/packages//devDependencies/eslint",
+                  "source_locator": "/packages/",
+                  "target_locator": "/packages/node_modules~1eslint"
+                }
+              ]
+            }
+          ],
+          "semantic_correctness": null,
+          "citation_semantic_support": null,
+          "human_review": {
+            "status": "pending",
+            "reviewer": null,
+            "note": null
+          }
+        }
+      ]
+    }
+  ],
+  "fixture_sha256": "dd337e79aa7bca3d3340af79c723b53e1c6e339386f5fdd0c9d04ce096f80b77"
+}

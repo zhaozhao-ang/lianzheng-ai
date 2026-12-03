@@ -420,6 +420,41 @@ def test_cannot_prove_question_answers_no_first(query):
         assert column['answer_card']['conclusion']['text'].startswith('不能。')
 
 
+def test_plain_package_name_absent_is_reported(query):
+    result = ask(query, question='lodash 的依赖路径在哪里？')
+    for column in result['columns']:
+        card = column['answer_card']
+        assert card['unresolved_entities'] == ['lodash']
+        assert '未收录' in card['conclusion']['text']
+
+
+def test_uppercase_and_format_names_do_not_trigger_missing_entity(query):
+    for question in ('React 的依赖路径在哪里？', 'package.json 的依赖路径怎么读？'):
+        result = ask(query, question=question)
+        for column in result['columns']:
+            assert column['answer_card']['unresolved_entities'] == []
+
+
+def test_occurrence_count_wording_lists_locations(query):
+    result = ask(query, question='minimist 在清单里装了几处，版本分别是什么？')
+    for column in result['columns']:
+        text = column['answer_card']['conclusion']['text']
+        assert '处安装' in text and ' 位于 ' in text
+
+
+def test_coverage_wording_variant_summarizes_numbers(query):
+    result = ask(query, question='清单里还有多少组件没查过漏洞，依赖图完整吗？')
+    for column in result['columns']:
+        text = column['answer_card']['conclusion']['text']
+        assert '个组件' in text and '依赖图' in text
+
+
+def test_brought_by_wording_answers_with_path(query):
+    result = ask(query, question='minimist 是被哪个包引入的？')
+    for column in result['columns']:
+        assert '引入路径' in column['answer_card']['conclusion']['text']
+
+
 def test_occurrence_rows_keep_only_the_asked_package():
     docs = [
         {'id': 'e1', 'title': 'minimist 1.2.5 安装位置与依赖关系', 'ref': 'npm:node_modules/minimist', 'text': ''},

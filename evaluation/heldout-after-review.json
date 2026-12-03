@@ -1,0 +1,37 @@
+{
+  "kind": "heldout-after-fix-answer-review",
+  "release": "0.12.0",
+  "reviewed_at": "2026-12-03",
+  "source_results": "heldout-question-results.json（修复后重跑）",
+  "reuse_note": "同一套 12 题在修复后重跑的判定。此时题目已被用于定位问题，属于开发集，不能当作无偏数字；无偏数字见 heldout2 与 heldout-review 的首轮结果。",
+  "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
+  "independence": "not-independent",
+  "rubric": {
+    "unit": "答案是界面展示的答案卡整体：结论 + 关键依据 + 尚不能确认 + 下一步",
+    "conclusion_score": {
+      "1": "结论直接回答所问，事实与所引证据一致，未越出证据范围",
+      "0.5": "结论只答到问题的一部分，或只给出间接相关表述",
+      "0": "结论答非所问，或改述了问题未涉及的组件"
+    },
+    "card_score": {
+      "1": "结论与依据合起来回答了问题，且无与证据矛盾的事实",
+      "0.5": "只回答了问题的一部分，或明确声明未取回所需材料但给出了可核对的片段",
+      "0": "整体未回答所问，或把别的组件当成被问对象"
+    }
+  },
+  "method_scope": "两侧证据集与结论模板未出现分级差异，判定同时适用于 bm25 与 bm25+graph。",
+  "items": [
+    {"id": "h-01", "conclusion": 1, "card": 1, "note": "路径与位置均在结论里。"},
+    {"id": "h-02", "conclusion": 1, "card": 1, "note": "路径与位置均在结论里。"},
+    {"id": "h-03", "conclusion": 0.5, "card": 0.5, "note": "给出安装位置与两个 debug 父依赖，但缺从根到 ms 的完整链路。"},
+    {"id": "h-04", "conclusion": 1, "card": 1, "note": "四处安装位置与两个版本逐条列出。"},
+    {"id": "h-05", "conclusion": 1, "card": 1, "note": "修复后结论列出 statuses 两处位置与 1.5.0 / 2.0.2。"},
+    {"id": "h-06", "conclusion": 1, "card": 1, "note": "覆盖数字与缺口完整。"},
+    {"id": "h-07", "conclusion": 1, "card": 1, "note": "修复后结论改为覆盖汇总，答出 375 个未知与图缺口。"},
+    {"id": "h-08", "conclusion": 1, "card": 1, "note": "修复后结论直接答未收录 lodash。"},
+    {"id": "h-09", "conclusion": 0.5, "card": 1, "note": "结论仍只报 debug@4.4.1 一处状态；依据列出四处均为尚未查询。"},
+    {"id": "h-10", "conclusion": 1, "card": 1, "note": "先答不能，再给依据。"},
+    {"id": "h-11", "conclusion": 1, "card": 1, "note": "引用文档并标注未执行。"},
+    {"id": "h-12", "conclusion": 1, "card": 1, "note": "修复后结论给出 debug 两个父依赖；问题只问被谁带入。"}
+  ]
+}

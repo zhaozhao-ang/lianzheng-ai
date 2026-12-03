@@ -1,6 +1,6 @@
-"""独立留出题集评测：一个此前未参与调试的真实项目，12 道冻结问题。
+"""独立留出题集评测：一个此前未参与调试的真实项目，题目在首次运行前冻结。
 
-题目在第一次运行前写好（见 fixtures/heldout-questions.json 的 authoring_note），
+题目与参考见 --fixture 指定的 JSON（heldout-questions.json、heldout2-questions.json）。
 运行后不再改措辞与参考标注。无模型、无网络、不碰主数据库。
 """
 import argparse
@@ -26,12 +26,15 @@ from evaluate_project_questions import (_blocked, checked_file, frozen, protocol
 def load_fixture(path=ROOT / 'fixtures/heldout-questions.json', root=ROOT):
     fixture = json.loads(path.read_bytes())
     projects = fixture['projects']
-    if len(projects) != 1 or [p['split'] for p in projects] != ['heldout']:
+    if len(projects) != 1:
         raise ValueError('Expected one heldout project')
+    split = projects[0]['split']
+    if fixture.get('splits') != [split]:
+        raise ValueError('Fixture split and project split disagree')
     tasks = projects[0]['tasks']
     ids = [task['id'] for task in tasks]
-    if len(tasks) != 12 or len(set(ids)) != 12:
-        raise ValueError('Expected 12 unique questions')
+    if len(tasks) < 8 or len(set(ids)) != len(tasks):
+        raise ValueError('Expected at least 8 unique questions')
     for project in projects:
         source = project['source']
         checked_file(root, source['path'], source['sha256'])
@@ -52,6 +55,7 @@ def evaluate(fixture, root=ROOT):
         query = ProjectQuery(service)
         for project in fixture['projects']:
             source = project['source']
+            split = project['split']
             raw = json.loads(checked_file(root, source['path'], source['sha256']))
             imported = service.import_lockfile(raw, project=source['repository'], label='Heldout evaluation input')
             identifier = imported['snapshot']['id']
@@ -105,14 +109,14 @@ def evaluate(fixture, root=ROOT):
     for method in METHODS:
         scores = [col['reference_evidence'] for row in rows for col in row['columns'] if col['method'] == method]
         total = sum(s['total'] for s in scores); found = sum(s['found'] for s in scores)
-        summaries.append({'split': 'heldout', 'method': method, 'question_count': len(scores),
+        summaries.append({'split': split, 'method': method, 'question_count': len(scores),
                           'scored_questions': sum(s['total'] > 0 for s in scores),
                           'reference_found': found, 'reference_total': total,
                           'micro_reference_coverage': found / total if total else None,
                           'answer_accuracy': None, 'semantic_support': None})
     checks = [v for row in rows for v in row['protocol_checks'].values()] + [r['passed'] for r in workflow]
-    return {'release': '0.12.0', 'generated_at': now(), 'kind': 'heldout-project-offline-retrieval-evaluation',
-            'question_count': len(rows), 'project_count': len(project_rows), 'split': 'heldout',
+    return {'release': '0.12.0', 'generated_at': now(), 'kind': split + '-project-offline-retrieval-evaluation',
+            'question_count': len(rows), 'project_count': len(project_rows), 'split': split,
             'model_calls': 0, 'network_calls': 0, 'dependency_scripts_executed': False,
             'passed': sum(checks), 'total': len(checks),
             'limitations': fixture['limitations'] + [
@@ -125,9 +129,10 @@ def evaluate(fixture, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fixture', type=Path, default=ROOT / 'fixtures/heldout-questions.json')
     parser.add_argument('--output', type=Path, default=ROOT / 'evaluation/heldout-question-results.json')
     args = parser.parse_args()
-    path = ROOT / 'fixtures/heldout-questions.json'
+    path = args.fixture
     report = evaluate(load_fixture(path))
     report['fixture_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)

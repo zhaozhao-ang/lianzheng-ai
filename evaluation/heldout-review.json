@@ -2,7 +2,7 @@
   "kind": "heldout-answer-review",
   "release": "0.12.0",
   "reviewed_at": "2026-12-03",
-  "source_results": "heldout-question-results.json",
+  "source_results": "heldout-question-results-before-fix.json",
   "authoring_discipline": "题目与参考证据在首次运行前写好；首次运行只为修掉评测脚本自己的 KeyError，随后未改题目、未改答案卡代码。",
   "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
   "independence": "not-independent",
@@ -22,17 +22,77 @@
   },
   "method_scope": "两侧证据集与结论模板未出现分级差异，判定同时适用于 bm25 与 bm25+graph。",
   "items": [
-    {"id": "h-01", "conclusion": 1, "card": 1, "note": "结论给出 koa→accepts 路径，并补充唯一清单位置与版本。"},
-    {"id": "h-02", "conclusion": 1, "card": 1, "note": "结论给出 koa→koa-compose 路径与安装位置，正面回答“装在哪、被谁引入”。"},
-    {"id": "h-03", "conclusion": 0.5, "card": 0.5, "note": "结论给出唯一安装位置与两个 debug 父依赖，但没有从根到 ms 的完整路径，只能算部分回答。"},
-    {"id": "h-04", "conclusion": 1, "card": 1, "note": "结论逐处列出 debug 四个安装位置与两个版本，声明未合并。"},
-    {"id": "h-05", "conclusion": 0, "card": 1, "note": "结论去讲扫描状态，未回答“装了几处、版本分别是什么”；依据逐条列出 statuses 两处位置（1.5.0 与 2.0.2），整卡可读出答案。"},
-    {"id": "h-06", "conclusion": 1, "card": 1, "note": "结论给出 375 个组件、0 个已查、375 个未知、依赖图有缺口与 2 条清单问题。"},
-    {"id": "h-07", "conclusion": 0, "card": 1, "note": "结论改述 @eslint-community/regexpp 的路径，未回答“多少组件没查过、图是否完整”；依据首条给出未查询 375 个与依赖图有缺口。"},
-    {"id": "h-08", "conclusion": 0, "card": 0, "note": "问题问未收录的 lodash，结论与依据都改述成 hasown 等别的组件，全文未声明未收录。无连字符的包名未被 missing_entities 识别。"},
-    {"id": "h-09", "conclusion": 0.5, "card": 1, "note": "结论只报 debug@4.4.1 一处状态，未覆盖另外三处 3.2.7；依据逐条列出四处均为尚未查询。"},
-    {"id": "h-10", "conclusion": 1, "card": 1, "note": "结论以“不能”开头，说明清单不含生产轨迹与攻击验证。"},
-    {"id": "h-11", "conclusion": 1, "card": 1, "note": "结论引用导入文档的升级检查要求，并标注为未执行的待办。"},
-    {"id": "h-12", "conclusion": 0, "card": 0.5, "note": "结论去讲 ms 的扫描状态，未回答被哪个包带入；依据里的依赖关系行含 debug→ms，可人工读出但未成为答案。"}
+    {
+      "id": "h-01",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 koa→accepts 路径，并补充唯一清单位置与版本。"
+    },
+    {
+      "id": "h-02",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 koa→koa-compose 路径与安装位置，正面回答“装在哪、被谁引入”。"
+    },
+    {
+      "id": "h-03",
+      "conclusion": 0.5,
+      "card": 0.5,
+      "note": "结论给出唯一安装位置与两个 debug 父依赖，但没有从根到 ms 的完整路径，只能算部分回答。"
+    },
+    {
+      "id": "h-04",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论逐处列出 debug 四个安装位置与两个版本，声明未合并。"
+    },
+    {
+      "id": "h-05",
+      "conclusion": 0,
+      "card": 1,
+      "note": "结论去讲扫描状态，未回答“装了几处、版本分别是什么”；依据逐条列出 statuses 两处位置（1.5.0 与 2.0.2），整卡可读出答案。"
+    },
+    {
+      "id": "h-06",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 375 个组件、0 个已查、375 个未知、依赖图有缺口与 2 条清单问题。"
+    },
+    {
+      "id": "h-07",
+      "conclusion": 0,
+      "card": 1,
+      "note": "结论改述 @eslint-community/regexpp 的路径，未回答“多少组件没查过、图是否完整”；依据首条给出未查询 375 个与依赖图有缺口。"
+    },
+    {
+      "id": "h-08",
+      "conclusion": 0,
+      "card": 0,
+      "note": "问题问未收录的 lodash，结论与依据都改述成 hasown 等别的组件，全文未声明未收录。无连字符的包名未被 missing_entities 识别。"
+    },
+    {
+      "id": "h-09",
+      "conclusion": 0.5,
+      "card": 1,
+      "note": "结论只报 debug@4.4.1 一处状态，未覆盖另外三处 3.2.7；依据逐条列出四处均为尚未查询。"
+    },
+    {
+      "id": "h-10",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论以“不能”开头，说明清单不含生产轨迹与攻击验证。"
+    },
+    {
+      "id": "h-11",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论引用导入文档的升级检查要求，并标注为未执行的待办。"
+    },
+    {
+      "id": "h-12",
+      "conclusion": 0,
+      "card": 0.5,
+      "note": "结论去讲 ms 的扫描状态，未回答被哪个包带入；依据里的依赖关系行含 debug→ms，可人工读出但未成为答案。"
+    }
   ]
 }

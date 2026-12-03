@@ -1,0 +1,297 @@
+{
+  "kind": "answer-accuracy-from-single-annotator-review",
+  "release": "0.12.0",
+  "source_results": "heldout-question-results.json",
+  "review_file": "heldout-after-review.json",
+  "fixture_sha256": "74714d953b8699e07846876a8be38af31b03ef77a87dfd2886508f4596986b99",
+  "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
+  "independence": "not-independent",
+  "rubric": {
+    "unit": "答案是界面展示的答案卡整体：结论 + 关键依据 + 尚不能确认 + 下一步",
+    "conclusion_score": {
+      "1": "结论直接回答所问，事实与所引证据一致，未越出证据范围",
+      "0.5": "结论只答到问题的一部分，或只给出间接相关表述",
+      "0": "结论答非所问，或改述了问题未涉及的组件"
+    },
+    "card_score": {
+      "1": "结论与依据合起来回答了问题，且无与证据矛盾的事实",
+      "0.5": "只回答了问题的一部分，或明确声明未取回所需材料但给出了可核对的片段",
+      "0": "整体未回答所问，或把别的组件当成被问对象"
+    }
+  },
+  "limitations": [
+    "单一标注者判定，未经第二人独立复核，也未计算标注者间一致性。",
+    "答案卡为规则模板与证据片段拼装，不调用聊天模型；本指标衡量模板是否回答问题，不是模型正确率。",
+    "conclusion_accuracy 只看界面首屏结论，answer_accuracy 看整张答案卡（结论 + 依据 + 未确认 + 下一步）。",
+    "1 / 0.5 / 0 为三档计分，0.5 含“只答一部分”与“明确声明材料不足但给出片段”两种情形，需结合逐题 note 阅读。",
+    "未覆盖答案是否易读、是否误导、引用是否语义支持；这些仍需人工语义复核。"
+  ],
+  "summary": [
+    {
+      "split": "heldout",
+      "method": "bm25",
+      "question_count": 12,
+      "referenced_questions": 10,
+      "answer_accuracy": 0.9583,
+      "conclusion_accuracy": 0.9167,
+      "answer_exact_correct": 11,
+      "conclusion_exact_correct": 10,
+      "referenced_answer_accuracy": 0.95,
+      "referenced_conclusion_accuracy": 0.9
+    },
+    {
+      "split": "heldout",
+      "method": "bm25+graph",
+      "question_count": 12,
+      "referenced_questions": 10,
+      "answer_accuracy": 0.9583,
+      "conclusion_accuracy": 0.9167,
+      "answer_exact_correct": 11,
+      "conclusion_exact_correct": 10,
+      "referenced_answer_accuracy": 0.95,
+      "referenced_conclusion_accuracy": 0.9
+    }
+  ],
+  "rows": [
+    {
+      "id": "h-01",
+      "split": "heldout",
+      "type": "direct-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "路径与位置均在结论里。"
+    },
+    {
+      "id": "h-01",
+      "split": "heldout",
+      "type": "direct-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "路径与位置均在结论里。"
+    },
+    {
+      "id": "h-02",
+      "split": "heldout",
+      "type": "direct-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "路径与位置均在结论里。"
+    },
+    {
+      "id": "h-02",
+      "split": "heldout",
+      "type": "direct-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "路径与位置均在结论里。"
+    },
+    {
+      "id": "h-03",
+      "split": "heldout",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 0.5,
+      "note": "给出安装位置与两个 debug 父依赖，但缺从根到 ms 的完整链路。"
+    },
+    {
+      "id": "h-03",
+      "split": "heldout",
+      "type": "indirect-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 0.5,
+      "note": "给出安装位置与两个 debug 父依赖，但缺从根到 ms 的完整链路。"
+    },
+    {
+      "id": "h-04",
+      "split": "heldout",
+      "type": "occurrences",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "四处安装位置与两个版本逐条列出。"
+    },
+    {
+      "id": "h-04",
+      "split": "heldout",
+      "type": "occurrences",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "四处安装位置与两个版本逐条列出。"
+    },
+    {
+      "id": "h-05",
+      "split": "heldout",
+      "type": "occurrences",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论列出 statuses 两处位置与 1.5.0 / 2.0.2。"
+    },
+    {
+      "id": "h-05",
+      "split": "heldout",
+      "type": "occurrences",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论列出 statuses 两处位置与 1.5.0 / 2.0.2。"
+    },
+    {
+      "id": "h-06",
+      "split": "heldout",
+      "type": "coverage",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "覆盖数字与缺口完整。"
+    },
+    {
+      "id": "h-06",
+      "split": "heldout",
+      "type": "coverage",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "覆盖数字与缺口完整。"
+    },
+    {
+      "id": "h-07",
+      "split": "heldout",
+      "type": "coverage",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论改为覆盖汇总，答出 375 个未知与图缺口。"
+    },
+    {
+      "id": "h-07",
+      "split": "heldout",
+      "type": "coverage",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论改为覆盖汇总，答出 375 个未知与图缺口。"
+    },
+    {
+      "id": "h-08",
+      "split": "heldout",
+      "type": "missing-entity",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论直接答未收录 lodash。"
+    },
+    {
+      "id": "h-08",
+      "split": "heldout",
+      "type": "missing-entity",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论直接答未收录 lodash。"
+    },
+    {
+      "id": "h-09",
+      "split": "heldout",
+      "type": "scan-boundary",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论仍只报 debug@4.4.1 一处状态；依据列出四处均为尚未查询。"
+    },
+    {
+      "id": "h-09",
+      "split": "heldout",
+      "type": "scan-boundary",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 0.5,
+      "card_score": 1,
+      "note": "结论仍只报 debug@4.4.1 一处状态；依据列出四处均为尚未查询。"
+    },
+    {
+      "id": "h-10",
+      "split": "heldout",
+      "type": "runtime-boundary",
+      "method": "bm25",
+      "scored_reference": false,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "先答不能，再给依据。"
+    },
+    {
+      "id": "h-10",
+      "split": "heldout",
+      "type": "runtime-boundary",
+      "method": "bm25+graph",
+      "scored_reference": false,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "先答不能，再给依据。"
+    },
+    {
+      "id": "h-11",
+      "split": "heldout",
+      "type": "supplement",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "引用文档并标注未执行。"
+    },
+    {
+      "id": "h-11",
+      "split": "heldout",
+      "type": "supplement",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "引用文档并标注未执行。"
+    },
+    {
+      "id": "h-12",
+      "split": "heldout",
+      "type": "indirect-path",
+      "method": "bm25",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论给出 debug 两个父依赖；问题只问被谁带入。"
+    },
+    {
+      "id": "h-12",
+      "split": "heldout",
+      "type": "indirect-path",
+      "method": "bm25+graph",
+      "scored_reference": true,
+      "conclusion_score": 1,
+      "card_score": 1,
+      "note": "修复后结论给出 debug 两个父依赖；问题只问被谁带入。"
+    }
+  ]
+}

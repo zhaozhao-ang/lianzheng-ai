@@ -83,34 +83,44 @@ VERSION_ONLY = re.compile(r'\d+(?:\.\d+)+')
 # 清单文件、格式名和方法名不是包名，不能因为“没在清单里”而拒答。
 NON_PACKAGE = {'package-lock.json', 'package.json', 'node_modules', 'bom.json', 'sbom', 'cyclonedx',
                'openapi.json', 'requirements.txt', 'readme.md', 'bm25', 'tfidf', 'rrf', 'graphrag',
-               'osv', 'gpt', 'llm', 'api', 'json', 'html', 'sqlite', 'npm', 'psd', 'uxp'}
+               'osv', 'gpt', 'llm', 'api', 'json', 'html', 'sqlite', 'npm', 'psd', 'uxp',
+               'package', 'packages', 'dependencies', 'dependency', 'version', 'versions',
+               'project', 'component', 'components', 'root', 'lock', 'file', 'files',
+               'graph', 'rag', 'ai', 'js', 'ts', 'css', 'web', 'app', 'dev', 'prod', 'test', 'main', 'node'}
+# “lodash 的依赖路径”“ms 是被哪个包带进来的”：紧跟在英文名字后的虚词说明它就是被问的对象。
+# 只靠“像不像包名”（连字符、作用域、数字）会漏掉 lodash、react 这类普通单词。
+SUBJECT = re.compile(r'([A-Za-z0-9@][A-Za-z0-9@._/-]*)\s*(?:是怎么|是什么|是|的|有哪些|装了几|通过|在)')
 
 
 def missing_entities(question, nodes):
     """问题点名的包名中，本快照没有声明的那些。
 
-    只把“像包名”的 token 当作候选：带连字符、带作用域、带数字，或紧跟 ``@版本``。
-    命中不足时宁可不动：漏判只是回到原来的证据摘要，误判会凭空拒答一个真实存在的组件。
+    候选来自两处：像包名的 token（带连字符、作用域、数字或紧跟 ``@版本``），
+    以及语法上处于主语位置的 token（``lodash 的依赖路径``）。格式名、方法名与
+    通用英文词在 ``NON_PACKAGE`` 里排除；大写开头的不动，避免把 React 组件名当成包名。
     """
     known = {(node.get('name') or '').strip().lower() for node in nodes}
+    subjects = {raw.lower() for raw in SUBJECT.findall(question)}
     found = []
     for raw in PACKAGE_TOKEN.findall(question):
-        if raw != raw.lower() or len(raw) < 4:
+        if raw != raw.lower() or len(raw) < 2:
             continue
         token = raw.strip('.')
-        if not token or token in known or token in NON_PACKAGE or VERSION_ONLY.fullmatch(token):
+        if not token or token.isdigit() or token in known or token in NON_PACKAGE or VERSION_ONLY.fullmatch(token):
+            continue
+        if token.startswith(('ghsa-', 'cve-')):
             continue
         looks_like_package = ('-' in token or '/' in token or any(character.isdigit() for character in token)
-                              or question.find(raw + '@') >= 0)
+                              or question.find(raw + '@') >= 0 or token in subjects)
         if looks_like_package and token not in found:
             found.append(token)
     return found
 
 
 # 问题问的是“列一遍”而不是“解释一条”：列出全部位置、或汇总覆盖缺口。
-LIST_OCCURRENCE = re.compile(r'安装位置和版本|有哪些安装位置|哪些安装位置|不要合并|几处安装|安装了几')
+LIST_OCCURRENCE = re.compile(r'安装位置和版本|有哪些安装位置|哪些安装位置|不要合并|几处安装|装了几处|安装了几|哪几处|版本分别')
 PATH_ASK = re.compile(r'路径|引入')
-COVERAGE_ASK = re.compile(r'覆盖情况|覆盖范围|清单覆盖|缺失关系|未知查询')
+COVERAGE_ASK = re.compile(r'覆盖情况|覆盖范围|清单覆盖|缺失关系|未知查询|多少组件|没查过|未查过|依赖图.{0,4}完整|图.{0,3}完整吗')
 # 问“能不能证明可以上线”时，结论必须先给“不能”，再给证据，不能去描述某个组件。
 CANNOT_PROVE = re.compile(r'(?:能|能否|可以)证明|安全上线|可以上线|能保证')
 
@@ -176,7 +186,7 @@ def answer_card(state, question, column):
     model_claims = [f for f in column['evidence_links']['facts']
                     if f['kind'] == 'model-claim' and f.get('evidence_ids') and
                     all(identifier in lookup for identifier in f['evidence_ids'])]
-    wants_path = bool(re.search(r'路径|引入|依赖|位置|间接|直接|残留', question))
+    wants_path = bool(re.search(r'路径|引入|依赖|位置|间接|直接|残留|带进|被谁|哪个包', question))
     wants_action = bool(re.search(r'升级|修复|迁移|替换|处理|方案|兼容|测试|验证', question))
     unresolved = missing_entities(question, state['graph']['nodes']) if ENTITY_INTENT.search(question) else []
 

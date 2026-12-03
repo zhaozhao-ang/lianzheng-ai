@@ -1,7 +1,7 @@
 {
   "kind": "answer-accuracy-from-single-annotator-review",
   "release": "0.12.0",
-  "source_results": "heldout-question-results.json",
+  "source_results": "heldout-question-results-before-fix.json",
   "review_file": "heldout-review.json",
   "fixture_sha256": "74714d953b8699e07846876a8be38af31b03ef77a87dfd2886508f4596986b99",
   "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",

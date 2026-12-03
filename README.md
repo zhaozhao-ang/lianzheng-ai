@@ -12,10 +12,12 @@ v0.12 增加答案条目与前后原文联动、真实检索过程回放、当�
 - 新增 [多项目问答评测 HTML](evaluation/project-question-results.html) / [JSON](evaluation/project-question-results.json)：3 项目、24 问（8 开发、16 验证）。参考标注冻结后再运行，保留所有未命中。两侧参考覆盖打平：开发集各 15/17，验证集各 22/22。
 - 新增 [答案准确率复核](evaluation/answer-review.json) 与 [折算报告](evaluation/project-question-accuracy.json)：逐题判“结论是否直接回答”与“整卡是否解决问题”，三档计分。整卡与首屏结论都是 **0.938（开发）/ 0.938（验证）**，两个检索方法同分。首轮结论只有 0.375 / 0.375，三类答非所问已在本版修掉：否定题（“不存在的组件”）曾被改述成别的真实组件，改由 `missing_entities` 直接拒答；“有哪些安装位置和版本”“覆盖情况”这类问题曾去讲一条代表性路径或某个组件的扫描状态，改由按问题形状给结论；“能不能证明可以上线”曾去描述某个组件，改为先答“不能”再给依据。剩余 3 道间接路径题只拿 0.5：缺少从项目根到组件的完整链路，只能给出安装位置与直接父依赖。**注意**：这 24 题同时是本次调试用的题，0.938 说明这些问法已能正面回答，不等于对未见问题的一般准确率；引用语义支持仍未复核。
 - 两个验证项目此前用于导入兼容性检查，因此不宣称完全未见数据；补充文档是人工编写的未执行检查要求，不是上游项目测试记录。排序参数与证据预算未因结果调整。
-- 新增**独立留出题集** [题目](fixtures/heldout-questions.json) 与 [结果](evaluation/heldout-question-results.json)：换一个此前未参与调试的真实项目 `koajs/koa@2862e789`（376 个组件、780 条依赖边），12 道题在首次运行前写好，运行后未改题目、未改答案卡代码。10 道有参考的题共 17 条参考，两侧都命中 17/17。判定结果 **整卡 0.833、首屏结论 0.583**（有参考子集 0.900 / 0.600）。
-- 留出集暴露的都是“换一种问法就回到旧分支”：`statuses 装了几处`、`多少组件没查过漏洞`、`ms 是被哪个包带进来的` 分别被答成扫描状态、某组件的路径、扫描状态；`lodash` 这种无连字符的未收录包名没被 `missing_entities` 识别，又被改述成 `hasown`。可见 0.938 来自模板对那 24 题问法的覆盖，整卡还能靠依据兜住，首屏结论换措辞就掉到 0.583。未收录判定需要从“像包名”改成“问题点名且不在快照”，下一版再动。
+- 新增**独立留出题集** [题目](fixtures/heldout-questions.json) 与 [首轮结果](evaluation/heldout-question-results-before-fix.json)：换一个此前未参与调试的真实项目 `koajs/koa@2862e789`（376 个组件、780 条依赖边），12 道题在首次运行前写好，运行后未改题目、未改答案卡代码。10 道有参考的题共 17 条参考，两侧都命中 17/17。判定结果 **整卡 0.833、首屏结论 0.583**（有参考子集 0.900 / 0.600）。
+- 首轮留出集暴露的都是“换一种问法就回到旧分支”：`statuses 装了几处`、`多少组件没查过漏洞`、`ms 是被哪个包带进来的` 分别被答成扫描状态、某组件的路径、扫描状态；`lodash` 这种无连字符的未收录包名没被 `missing_entities` 识别，又被改述成 `hasown`。可见 0.938 来自模板对那 24 题问法的覆盖，整卡还能靠依据兜住，首屏结论换措辞就掉到 0.583。
+- 已按首轮发现修正：未收录判定改为“包名特征 **或** 处于英文主语位置（`lodash 的…`）”，格式名与通用英文词继续排除；列举、覆盖、“被哪个包带进”的措辞补齐。同一 12 题重跑 **整卡 0.958、首屏 0.917**——这组题此时已用于定位问题，是开发集，不能当无偏数字（[判定](evaluation/heldout-after-review.json) / [折算](evaluation/heldout-after-accuracy.json)）。
+- 再建**第二份独立留出** [题目](fixtures/heldout2-questions.json) 与 [结果](evaluation/heldout2-question-results.json)：`tj/commander.js@a5a7dc08`（214 个组件、308 条边，零运行时依赖），8 道题在首次运行前写好，运行后未改题目与答案卡。参考 9/9 全命中，判定 **整卡 1.000、首屏结论 0.875**（有参考 6 题 1.000 / 0.833）。唯一失败是 `type-fest 在清单里出现了几次`——仍被答成扫描状态；“出现几次”不在列举措辞里，依据里四个版本齐全。这一题说明按措辞分流仍有边界，下一版应改为先判定问题意图再选证据。
 
-复现：`python scripts/evaluate_project_questions.py`；可用 `--split dev` 或 `--split validation`。答案准确率折算用 `python scripts/score_answer_review.py`。留出集用 `python scripts/evaluate_heldout_questions.py`，折算加 `--results evaluation/heldout-question-results.json --review evaluation/heldout-review.json --output evaluation/heldout-question-accuracy.json --splits heldout`。首页“多项目问答评测”提供完整记录。演示操作见 [DEMO_GUIDE.md](DEMO_GUIDE.md)。默认离线，本版开发验收没有新的模型费用。
+复现：`python scripts/evaluate_project_questions.py`；可用 `--split dev` 或 `--split validation`。答案准确率折算用 `python scripts/score_answer_review.py`。留出集用 `python scripts/evaluate_heldout_questions.py --fixture fixtures/heldout-questions.json`（第二份把 fixture 换成 `heldout2-questions.json`、输出换成 `heldout2-question-results.json`），折算加 `--results … --review … --output … --splits heldout`（第二份为 `heldout2`）；复算首轮用 `heldout-question-results-before-fix.json` + `heldout-review.json`。首页“多项目问答评测”提供完整记录。演示操作见 [DEMO_GUIDE.md](DEMO_GUIDE.md)。默认离线，本版开发验收没有新的模型费用。
 
 ### v0.11 答案卡与补证对照
 
@@ -340,7 +342,7 @@ scripts/verify_public_projects.py 公开固定版本锁文件结构检查
 
 测试覆盖多路径与部分修复、深路径和环、悬空依赖、版本身份冲突、未知项、OSV 分页与失败、模型虚构引用、API 文件导入与同源保护等。功能验收结果保存到 `evaluation/smoke-results.json`。
 
-v0.12 本地复跑 Python 检查 **693 项通过，31.21 秒**（Python 3.13.18、fastapi 0.162.0、pytest 9.2.0），保留 1 个既有 Starlette 弃用警告；同一提交在 v0.12 验收时为 678 项 / 61.82 秒，差的 15 项是本次新增的语义召回、答案复核、未收录组件、结论模板与留出题集测试，耗时差异来自机器。远端 CI 以对应提交的 Actions 为准，这里不宣称远端已通过。答案准确率复核 **24/24 题全部判定、无遗漏**，见 [折算报告](evaluation/project-question-accuracy.json)。
+v0.12 本地复跑 Python 检查 **698 项通过，31.86 秒**（Python 3.13.18、fastapi 0.162.0、pytest 9.2.0），保留 1 个既有 Starlette 弃用警告；同一提交在 v0.12 验收时为 678 项 / 61.82 秒，差的 20 项是本次新增的语义召回、答案复核、未收录组件、结论模板与两份留出题集测试，耗时差异来自机器。远端 CI 以对应提交的 Actions 为准，这里不宣称远端已通过。答案准确率复核 **24/24 题全部判定、无遗漏**，见 [折算报告](evaluation/project-question-accuracy.json)。
 
 v0.10 本地 Python 检查 **624 项通过，31.61 秒**，保留 1 个既有弃用警告；固定功能检查 **16/16**。Node 常规协议检查为既有案例 **18 项**、当前项目与主界面集成 **41 项**，合计 **59 项**；另以实际后端离线输出验证 **1 项**契约，本地共 **60 项**。常规 59 项纳入 CI 命令，但这不是远端 CI 已通过的声明。固定任务 16 项参考证据覆盖全部打平；两个公开项目输入均可导入并保留覆盖缺口，21 份冻结案例原始材料未变。
 
@@ -403,7 +405,7 @@ $env:LZ_DATABASE = Join-Path $env:TEMP 'lianzheng-ui-test.sqlite3'
 - 只有本机单用户模式，无登录与多租户隔离，不应直接暴露公网。默认不开启任意文档 URL 抓取，也不执行上传文件中的代码。
 - 人工复核没有独立专家身份认证；任务检查项也是使用者自填记录。任务版本与内容指纹用于防覆盖，不能替代证据真实性、实际构建或业务验收。
 - 临时推演只排除用户选择的目标安装位置，用于观察当前图与公告快照下的假设变化，不会解析新的依赖树、验证候选版本或证明升级可行。实际案例保留 optional / peer 覆盖缺口；原项目测试通过也不能证明所有漏洞消失、业务兼容或可以上线。
-- “未收录组件”判定是启发式的：只把带连字符、带作用域、带数字或紧跟 `@版本` 的小写 token 当作包名，并排除清单格式名与方法名。像 `react` 这种没有连字符的名字不会被识别成未收录，此时回到证据摘要，不误拒答。判断错了最多多给一条无关证据，不会凭空宣布组件不存在。
+- “未收录组件”判定是启发式的：包名特征（连字符、作用域、数字、`@版本`）或英文主语位置（`lodash 的…`）都会触发，并排除清单格式名、方法名与通用英文词；大写开头的不动，避免把 `React` 组件名当包名。判断错了最多多给一条无关证据，不会凭空宣布组件不存在。
 - 真实模型验收需要本机有效 API 密钥和可用余额；没有通过验收时不宣称已完成真实接入或可无条件现场演示。后续还需独立评测集、扫描任务进度与真实用户试用，再扩展持久化向量库、Neo4j、团队权限与 CI 集成。
 
 ## 公开来源
