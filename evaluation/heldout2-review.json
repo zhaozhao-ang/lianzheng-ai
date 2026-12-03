@@ -3,7 +3,7 @@
   "release": "0.12.0",
   "reviewed_at": "2026-12-03",
   "source_results": "heldout2-question-results.json",
-  "authoring_discipline": "题目与参考证据在 commander.js 首次运行前写好；运行后未改题目、未改答案卡代码。",
+  "authoring_discipline": "题目与参考证据在 commander.js 首次运行前写好；运行后未改题目、未改答案卡代码。 首跑整卡 1.000、结论 0.875；意图判定版修复 b-03 后重判，此组已成开发集。",
   "reviewer": "single annotator (AI-assisted structured review), pending independent human confirmation",
   "independence": "not-independent",
   "rubric": {
@@ -21,13 +21,53 @@
   },
   "method_scope": "两侧证据集与结论模板未出现分级差异，判定同时适用于 bm25 与 bm25+graph。",
   "items": [
-    {"id": "b-01", "conclusion": 1, "card": 1, "note": "结论给出 commander→prettier 路径与唯一安装位置。"},
-    {"id": "b-02", "conclusion": 1, "card": 1, "note": "结论给出唯一父依赖 debug@4.4.3 与安装位置；问题只问被谁引入，已答到。"},
-    {"id": "b-03", "conclusion": 0, "card": 1, "note": "结论去讲 type-fest@0.6.0 的扫描状态，未回答出现几次、哪些版本；依据逐条列出 4 处位置与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1。"},
-    {"id": "b-04", "conclusion": 1, "card": 1, "note": "结论给出 214 个组件、0 个已查、214 个未知与依赖图缺口。"},
-    {"id": "b-05", "conclusion": 1, "card": 1, "note": "结论直接答未收录 axios，未改述成邻近组件。"},
-    {"id": "b-06", "conclusion": 1, "card": 1, "note": "结论给出 eslint@10.12.0 尚未查询，并声明不能据此判断无风险。"},
-    {"id": "b-07", "conclusion": 1, "card": 1, "note": "结论先答“不能”，说明清单不含生产轨迹与攻击验证。"},
-    {"id": "b-08", "conclusion": 1, "card": 1, "note": "结论引用导入文档的验证材料要求并标注未执行。"}
+    {
+      "id": "b-01",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 commander→prettier 路径与唯一安装位置。"
+    },
+    {
+      "id": "b-02",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出唯一父依赖 debug@4.4.3 与安装位置；问题只问被谁引入，已答到。"
+    },
+    {
+      "id": "b-03",
+      "conclusion": 1,
+      "card": 1,
+      "note": "意图判定版直接列举 4 处安装与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1 四个版本；首跑该题结论为 0，重跑后按新结论判定。"
+    },
+    {
+      "id": "b-04",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 214 个组件、0 个已查、214 个未知与依赖图缺口。"
+    },
+    {
+      "id": "b-05",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论直接答未收录 axios，未改述成邻近组件。"
+    },
+    {
+      "id": "b-06",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论给出 eslint@10.12.0 尚未查询，并声明不能据此判断无风险。"
+    },
+    {
+      "id": "b-07",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论先答“不能”，说明清单不含生产轨迹与攻击验证。"
+    },
+    {
+      "id": "b-08",
+      "conclusion": 1,
+      "card": 1,
+      "note": "结论引用导入文档的验证材料要求并标注未执行。"
+    }
   ]
 }

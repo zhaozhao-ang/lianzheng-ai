@@ -33,11 +33,11 @@
       "question_count": 8,
       "referenced_questions": 6,
       "answer_accuracy": 1,
-      "conclusion_accuracy": 0.875,
+      "conclusion_accuracy": 1,
       "answer_exact_correct": 8,
-      "conclusion_exact_correct": 7,
+      "conclusion_exact_correct": 8,
       "referenced_answer_accuracy": 1,
-      "referenced_conclusion_accuracy": 0.8333
+      "referenced_conclusion_accuracy": 1
     },
     {
       "split": "heldout2",
@@ -45,11 +45,11 @@
       "question_count": 8,
       "referenced_questions": 6,
       "answer_accuracy": 1,
-      "conclusion_accuracy": 0.875,
+      "conclusion_accuracy": 1,
       "answer_exact_correct": 8,
-      "conclusion_exact_correct": 7,
+      "conclusion_exact_correct": 8,
       "referenced_answer_accuracy": 1,
-      "referenced_conclusion_accuracy": 0.8333
+      "referenced_conclusion_accuracy": 1
     }
   ],
   "rows": [
@@ -99,9 +99,9 @@
       "type": "occurrences",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论去讲 type-fest@0.6.0 的扫描状态，未回答出现几次、哪些版本；依据逐条列出 4 处位置与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1。"
+      "note": "意图判定版直接列举 4 处安装与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1 四个版本；首跑该题结论为 0，重跑后按新结论判定。"
     },
     {
       "id": "b-03",
@@ -109,9 +109,9 @@
       "type": "occurrences",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论去讲 type-fest@0.6.0 的扫描状态，未回答出现几次、哪些版本；依据逐条列出 4 处位置与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1。"
+      "note": "意图判定版直接列举 4 处安装与 0.6.0 / 0.21.3 / 0.8.1 / 0.18.1 四个版本；首跑该题结论为 0，重跑后按新结论判定。"
     },
     {
       "id": "b-04",

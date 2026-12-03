@@ -1,0 +1,161 @@
+{
+  "kind": "heldout3-project-questions",
+  "frozen_on": "2026-12-03",
+  "authoring_note": "第三份留出题集。题目在 koajs/router 首次运行前按 lockfile 事实写好；写完不按结果改措辞、参考标注或判定规则。",
+  "splits": [
+    "heldout3"
+  ],
+  "projects": [
+    {
+      "id": "project-router",
+      "split": "heldout3",
+      "source": {
+        "repository": "koajs/router",
+        "commit": "a3569f8b3bc2fe615cd05ec8e98489850d370eb6",
+        "url": "https://github.com/koajs/router/tree/a3569f8b3bc2fe615cd05ec8e98489850d370eb6",
+        "path": "fixtures/public-projects/router/package-lock.json",
+        "sha256": "98c172b1fb146333786f0fca211b602655985098fb53cf6b6726913ffd76d75d",
+        "license": "MIT",
+        "license_path": "fixtures/public-projects/router/LICENSE",
+        "license_sha256": "d1e136b1098b898ada788ca8ccc620a365037aa8cc18a9f74ce90881be4f523e"
+      },
+      "tasks": [
+        {
+          "id": "c-01",
+          "type": "occurrences",
+          "question": "emoji-regex 在锁文件里装了几处？版本分别是什么？",
+          "references": [
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/emoji-regex",
+              "locator": "/packages/node_modules~1emoji-regex"
+            },
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
+              "locator": "/packages/node_modules~1boxen~1node_modules~1emoji-regex"
+            },
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
+              "locator": "/packages/node_modules~1cliui~1node_modules~1emoji-regex"
+            },
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
+              "locator": "/packages/node_modules~1widest-line~1node_modules~1emoji-regex"
+            }
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-02",
+          "type": "occurrences",
+          "question": "ini 有几个版本？分别装在哪几个位置？",
+          "references": [
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/config-chain/node_modules/ini",
+              "locator": "/packages/node_modules~1config-chain~1node_modules~1ini"
+            },
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/is-installed-globally/node_modules/ini",
+              "locator": "/packages/node_modules~1is-installed-globally~1node_modules~1ini"
+            },
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/rc/node_modules/ini",
+              "locator": "/packages/node_modules~1rc~1node_modules~1ini"
+            }
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-03",
+          "type": "coverage",
+          "question": "这份锁文件的依赖关系完整吗？还有多少组件没有查询结论？",
+          "references": [
+            {
+              "kind": "coverage"
+            }
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-04",
+          "type": "direct-path",
+          "question": "debug 是怎么进入当前项目的？",
+          "references": [
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/debug",
+              "locator": "/packages/node_modules~1debug"
+            }
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-05",
+          "type": "indirect-path",
+          "question": "emoji-regex 是被哪个包带进来的？",
+          "references": [
+            {
+              "kind": "occurrence",
+              "ref": "npm:node_modules/emoji-regex",
+              "locator": "/packages/node_modules~1emoji-regex"
+            }
+          ],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-06",
+          "type": "absent-package",
+          "question": "vue 在这个锁文件里装了吗？",
+          "references": [],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-07",
+          "type": "runtime-boundary",
+          "question": "能不能凭这份锁文件判断项目可以上线？",
+          "references": [],
+          "supplement": null,
+          "semantic_review": "pending-independent-human-review"
+        },
+        {
+          "id": "c-08",
+          "type": "supplement",
+          "question": "升级 chalk 需要补哪些验证材料？",
+          "references": [
+            {
+              "kind": "project",
+              "source": "user-document"
+            }
+          ],
+          "supplement": {
+            "title": "评测用 chalk 升级验证材料（人工构造）",
+            "package": "chalk",
+            "version": "6.0.0",
+            "kind": "project",
+            "text": "chalk 升级验证材料：记录 ESM/CJS 入口差异、颜色检测回退与终端快照测试结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。"
+          },
+          "semantic_review": "pending-independent-human-review"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "开发者按冻结 lockfile 编写，题目写完后未按运行结果调整；仍属单作者题集，未经独立审核。",
+    "koajs/router 的 687 个组件几乎全部来自开发依赖树，不代表生产清单形态。",
+    "该导入没有扫描记录，因此本份题集不设漏洞查询状态题，扫描类只由前两份题集覆盖。",
+    "补充资料为人工构造的未执行检查要求，不是上游项目真实测试记录。",
+    "答案判定仍是单一标注者，未经第二人复核，未计算标注者间一致性。"
+  ]
+}

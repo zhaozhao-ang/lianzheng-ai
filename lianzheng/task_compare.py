@@ -13,6 +13,7 @@ from collections import Counter, deque
 from pathlib import Path
 
 from .domain import InputError
+from .question_intent import classify_all
 from .retrieval import tokens, model_explanation
 from .budget import MAX_INPUT_BYTES
 from .providers import validate_provider_endpoint
@@ -92,6 +93,12 @@ def rank_with_trace(question, documents, graph, method):
     ranked = lexical_rank(question, documents)
     trace = {'lexical_ids': ranked, 'matched_refs': [], 'priority_ids': [],
              'priority_paths': [], 'graph_status': 'text-only'}
+    # 覆盖汇总与“能否上线”必须读到全局覆盖片段；它通常不含问题里的包名，
+    # 纯词法排序会把它挤出前 K，模板就只能退回某个组件的扫描状态。
+    intents = {name for name, _ in classify_all(question)}
+    if intents & {'coverage', 'boundary'} and any(d['id'] == 'coverage' for d in documents):
+        ranked = ['coverage'] + [key for key in ranked if key != 'coverage']
+        trace['intent_priority'] = 'coverage'
     if method == 'bm25':
         return ranked, trace
     if method != 'bm25+graph':

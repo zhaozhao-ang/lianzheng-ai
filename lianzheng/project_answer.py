@@ -4,8 +4,9 @@ Cards describe what the selected material supports and what remains unknown.
 Retrieval paths are structural evidence, not proof of exploitability or a fix.
 """
 import json
-import re
+from collections import Counter
 
+from .question_intent import classify_all, missing_packages
 from .task_compare import digest
 
 
@@ -76,55 +77,6 @@ def _compact(text, limit=300):
     return text if len(text) <= limit else text[:limit] + '…'
 
 
-# 只有在这类“指向某个实体”的问题上，才允许因为查不到实体而拒答。
-ENTITY_INTENT = re.compile(r'路径|引入|依赖|位置|版本|漏洞|公告|扫描|升级|修复|组件|包')
-PACKAGE_TOKEN = re.compile(r'@[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*|[a-z0-9][a-z0-9._-]*')
-VERSION_ONLY = re.compile(r'\d+(?:\.\d+)+')
-# 清单文件、格式名和方法名不是包名，不能因为“没在清单里”而拒答。
-NON_PACKAGE = {'package-lock.json', 'package.json', 'node_modules', 'bom.json', 'sbom', 'cyclonedx',
-               'openapi.json', 'requirements.txt', 'readme.md', 'bm25', 'tfidf', 'rrf', 'graphrag',
-               'osv', 'gpt', 'llm', 'api', 'json', 'html', 'sqlite', 'npm', 'psd', 'uxp',
-               'package', 'packages', 'dependencies', 'dependency', 'version', 'versions',
-               'project', 'component', 'components', 'root', 'lock', 'file', 'files',
-               'graph', 'rag', 'ai', 'js', 'ts', 'css', 'web', 'app', 'dev', 'prod', 'test', 'main', 'node'}
-# “lodash 的依赖路径”“ms 是被哪个包带进来的”：紧跟在英文名字后的虚词说明它就是被问的对象。
-# 只靠“像不像包名”（连字符、作用域、数字）会漏掉 lodash、react 这类普通单词。
-SUBJECT = re.compile(r'([A-Za-z0-9@][A-Za-z0-9@._/-]*)\s*(?:是怎么|是什么|是|的|有哪些|装了几|通过|在)')
-
-
-def missing_entities(question, nodes):
-    """问题点名的包名中，本快照没有声明的那些。
-
-    候选来自两处：像包名的 token（带连字符、作用域、数字或紧跟 ``@版本``），
-    以及语法上处于主语位置的 token（``lodash 的依赖路径``）。格式名、方法名与
-    通用英文词在 ``NON_PACKAGE`` 里排除；大写开头的不动，避免把 React 组件名当成包名。
-    """
-    known = {(node.get('name') or '').strip().lower() for node in nodes}
-    subjects = {raw.lower() for raw in SUBJECT.findall(question)}
-    found = []
-    for raw in PACKAGE_TOKEN.findall(question):
-        if raw != raw.lower() or len(raw) < 2:
-            continue
-        token = raw.strip('.')
-        if not token or token.isdigit() or token in known or token in NON_PACKAGE or VERSION_ONLY.fullmatch(token):
-            continue
-        if token.startswith(('ghsa-', 'cve-')):
-            continue
-        looks_like_package = ('-' in token or '/' in token or any(character.isdigit() for character in token)
-                              or question.find(raw + '@') >= 0 or token in subjects)
-        if looks_like_package and token not in found:
-            found.append(token)
-    return found
-
-
-# 问题问的是“列一遍”而不是“解释一条”：列出全部位置、或汇总覆盖缺口。
-LIST_OCCURRENCE = re.compile(r'安装位置和版本|有哪些安装位置|哪些安装位置|不要合并|几处安装|装了几处|安装了几|哪几处|版本分别')
-PATH_ASK = re.compile(r'路径|引入')
-COVERAGE_ASK = re.compile(r'覆盖情况|覆盖范围|清单覆盖|缺失关系|未知查询|多少组件|没查过|未查过|依赖图.{0,4}完整|图.{0,3}完整吗')
-# 问“能不能证明可以上线”时，结论必须先给“不能”，再给证据，不能去描述某个组件。
-CANNOT_PROVE = re.compile(r'(?:能|能否|可以)证明|安全上线|可以上线|能保证')
-
-
 def install_rows(occurrences):
     """每处安装的名称、版本、位置；重复的位置只留一次，不同位置不合并。"""
     rows = []
@@ -137,7 +89,7 @@ def install_rows(occurrences):
             continue
         if any((row['name'], row['version'], row['location']) == (name, version, location) for row in rows):
             continue
-        rows.append({'name': name, 'version': version, 'location': location, 'id': doc['id']})
+        rows.append({'name': name, 'version': version, 'location': location, 'ref': ref, 'id': doc['id']})
     return rows
 
 
@@ -168,6 +120,32 @@ def question_rows(occurrences, question):
     return named or [r for r in rows if r['name'] == first]
 
 
+STATUS_LABEL = {'checked': '查询完成', 'unscanned': '尚未查询', 'failed': '查询失败',
+                'unsupported': '暂不支持此组件身份', 'demo-component': '演示组件，未执行真实查询'}
+
+
+def scan_summary(state, name):
+    """按清单里的全部安装位置汇总查询状态。
+
+    检索只带回部分 occurrence 时，用它统计会把 commander 的 15.0.0 漏掉、只报
+    7.2.0 一处。这里直接数图中的同名节点，版本与安装处才完整。
+    """
+    nodes = [node for node in state['graph']['nodes']
+             if (node.get('name') or '').strip().lower() == name.lower()]
+    if not nodes:
+        return None
+    versions = Counter((node.get('version') or '') for node in nodes if node.get('version'))
+    labels = Counter(STATUS_LABEL.get((state['scans'].get(node.get('ref') or node.get('id')) or {}).get('status'),
+                                      '未记录') for node in nodes)
+    version_text = '、'.join(f'{version} {count} 处' for version, count in versions.most_common())
+    status_text = '、'.join(f'{label} {count} 处' for label, count in labels.most_common())
+    head = f"{name} 在当前清单里有 {len(nodes)} 处安装"
+    if version_text:
+        head += f"（{version_text}）"
+    return (f"{head}，漏洞查询状态：{status_text}。"
+            '查询状态不等于修复验证结果，未取得完整结论的组件不能当作没有风险。')
+
+
 def answer_card(state, question, column):
     """Only this column's selected evidence may back a card claim.
 
@@ -186,9 +164,12 @@ def answer_card(state, question, column):
     model_claims = [f for f in column['evidence_links']['facts']
                     if f['kind'] == 'model-claim' and f.get('evidence_ids') and
                     all(identifier in lookup for identifier in f['evidence_ids'])]
-    wants_path = bool(re.search(r'路径|引入|依赖|位置|间接|直接|残留|带进|被谁|哪个包', question))
-    wants_action = bool(re.search(r'升级|修复|迁移|替换|处理|方案|兼容|测试|验证', question))
-    unresolved = missing_entities(question, state['graph']['nodes']) if ENTITY_INTENT.search(question) else []
+    matches = classify_all(question)
+    intents = {name for name, _ in matches}
+    intent = matches[0][0] if matches else 'fallback'
+    wants_path = 'path' in intents
+    wants_action = 'action' in intents
+    unresolved = missing_packages(question, state['graph']['nodes'])
 
     def ids(items):
         return list(dict.fromkeys(item['id'] for item in items))
@@ -199,17 +180,14 @@ def answer_card(state, question, column):
     path_ids = list(dict.fromkeys(identifier for path in paths for edge in path['edges']
                                  for identifier in edge['evidence_ids'] if identifier in lookup))
     rows = question_rows(occurrences, question)
-    # “有哪些安装位置和版本”问的是清单事实，不是引入路径；不能因为句子里有“位置”就改答路径。
-    lists_occurrences = bool(LIST_OCCURRENCE.search(question)) and not PATH_ASK.search(question)
-    asks_coverage = bool(COVERAGE_ASK.search(question)) and bool(coverage)
-    asks_proof = bool(CANNOT_PROVE.search(question)) and bool(coverage)
+    # 先定意图，再选模板：“有哪些安装位置和版本”问的是清单事实，不能因为句子里有“位置”就改答路径。
     if unresolved:
         # 问题点名了一个本快照没有声明的组件：给出明确的“未收录”，
         # 不要拿最近的一条证据顶上，那样会把别的组件当成被问对象。
         conclusion = row(f'当前清单中未收录组件「{unresolved[0]}」，本侧没有它的安装位置、依赖路径或漏洞查询记录。')
     elif not selected:
         conclusion = row('本侧没有检索到可引用的当前项目片段，暂时无法回答这个问题。')
-    elif lists_occurrences and rows:
+    elif intent == 'list' and rows:
         shown = rows[:4]
         parts = [f"{r['version'] or '版本未记录'} 位于 {r['location'] or '位置未记录'}" for r in shown]
         tail = f"，另有 {len(rows) - len(shown)} 处未展开" if len(rows) > len(shown) else ''
@@ -218,7 +196,7 @@ def answer_card(state, question, column):
                          '；'.join(parts) + tail +
                          f"。共 {len(versions)} 个版本，运行时以实际被加载的那个位置为准。",
                          [r['id'] for r in shown])
-    elif asks_coverage:
+    elif intent == 'coverage' and coverage:
         numbers = state['coverage']
         codes = list(dict.fromkeys(i['code'] for i in numbers['issues']))
         detail = (f"，另有 {len(numbers['issues'])} 条清单问题（{'、'.join(codes[:3])}）" if codes else '')
@@ -227,13 +205,22 @@ def answer_card(state, question, column):
                          f"{numbers['unknown_components']} 个仍未确定；"
                          f"依赖图{'完整' if numbers['graph_complete'] else '有缺口'}{detail}。"
                          '未知查询不能当作没有风险。', ids(coverage))
-    elif asks_proof:
+    elif intent == 'boundary' and coverage:
         conclusion = row('不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，'
                          '因此不能证明已通过业务测试，也不能据此判断可以安全上线。', ids(coverage))
     elif wants_action and documents:
         first = documents[0]
         conclusion = row('导入文档提供了处理线索：“' + _compact(first['text'], 180) +
                          '”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。', [first['id']])
+    elif intent == 'scan' and (scans or rows):
+        # 多版本、多安装位置时不能只描述第一条；状态按清单全部安装位置汇总，结论才经得起追问。
+        target = ((scans[0].get('title') or '').split(' 漏洞')[0].strip() if scans else '')
+        target = target or (rows[0]['name'] if rows else '')
+        summary = scan_summary(state, target) if target else None
+        if summary:
+            conclusion = row(summary, [r['id'] for r in rows[:4]] + ids(scans[:4]))
+        else:
+            conclusion = row(_compact(scans[0]['text']) + ' 查询状态不等于修复验证结果。', ids(scans[:1]))
     elif wants_path and paths:
         located = ''
         if rows:

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = [
     ('fixtures/heldout-questions.json', 'evaluation/heldout-review.json'),
     ('fixtures/heldout2-questions.json', 'evaluation/heldout2-review.json'),
+    ('fixtures/heldout3-questions.json', 'evaluation/heldout3-review.json'),
 ]
 
 

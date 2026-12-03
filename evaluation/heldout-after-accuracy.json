@@ -33,11 +33,11 @@
       "question_count": 12,
       "referenced_questions": 10,
       "answer_accuracy": 0.9583,
-      "conclusion_accuracy": 0.9167,
+      "conclusion_accuracy": 0.9583,
       "answer_exact_correct": 11,
-      "conclusion_exact_correct": 10,
+      "conclusion_exact_correct": 11,
       "referenced_answer_accuracy": 0.95,
-      "referenced_conclusion_accuracy": 0.9
+      "referenced_conclusion_accuracy": 0.95
     },
     {
       "split": "heldout",
@@ -45,11 +45,11 @@
       "question_count": 12,
       "referenced_questions": 10,
       "answer_accuracy": 0.9583,
-      "conclusion_accuracy": 0.9167,
+      "conclusion_accuracy": 0.9583,
       "answer_exact_correct": 11,
-      "conclusion_exact_correct": 10,
+      "conclusion_exact_correct": 11,
       "referenced_answer_accuracy": 0.95,
-      "referenced_conclusion_accuracy": 0.9
+      "referenced_conclusion_accuracy": 0.95
     }
   ],
   "rows": [
@@ -219,9 +219,9 @@
       "type": "scan-boundary",
       "method": "bm25",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论仍只报 debug@4.4.1 一处状态；依据列出四处均为尚未查询。"
+      "note": "意图判定版按清单全部安装位置汇总：debug 共 4 处（3.2.7 三处、4.4.1 一处），均为尚未查询；原判定只报一处，已按新结论重判。"
     },
     {
       "id": "h-09",
@@ -229,9 +229,9 @@
       "type": "scan-boundary",
       "method": "bm25+graph",
       "scored_reference": true,
-      "conclusion_score": 0.5,
+      "conclusion_score": 1,
       "card_score": 1,
-      "note": "结论仍只报 debug@4.4.1 一处状态；依据列出四处均为尚未查询。"
+      "note": "意图判定版按清单全部安装位置汇总：debug 共 4 处（3.2.7 三处、4.4.1 一处），均为尚未查询；原判定只报一处，已按新结论重判。"
     },
     {
       "id": "h-10",
