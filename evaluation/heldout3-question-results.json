@@ -1,6 +1,6 @@
 {
   "release": "0.12.0",
-  "generated_at": "2026-12-03T07:02:35.374752+00:00",
+  "generated_at": "2026-12-03T07:04:54.181252+00:00",
   "kind": "heldout3-project-offline-retrieval-evaluation",
   "question_count": 8,
   "project_count": 1,
@@ -182,8 +182,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -220,11 +220,11 @@
             "missing": []
           },
           "evidence_bytes": 14267,
-          "retrieval_ms": 49.136,
+          "retrieval_ms": 32.4,
           "selected": [
             {
-              "id": "ev-5c46d718393bea46b033459e3f2cf548",
-              "stable_key": "item-bb95134d8c78b0a9fc1c03a2271e6e66",
+              "id": "ev-5937cf30ac7fd8f713babfca9e7c7481",
+              "stable_key": "item-a5b0423b9a34e6ac942cf830359e7cc5",
               "kind": "occurrence",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -237,8 +237,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e0eaa5bfd234d91060eadce75f5645ed",
-              "stable_key": "item-6371b80f3acb1f64bb868a19fda8bf2b",
+              "id": "ev-4e1512030ee20989231b815c4dcedc38",
+              "stable_key": "item-67be60752ff67ed1557d7ac83079b0b6",
               "kind": "occurrence",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -251,8 +251,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-6d816db461a70ccf3866114b861e78a8",
-              "stable_key": "item-94094653dbf43fe8563d309e010dbf00",
+              "id": "ev-215cfe64f42421ed1f781ad06ca90c2d",
+              "stable_key": "item-233ebd3fb0a2a9bd87e9fecb5028cc72",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -265,8 +265,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-843d10466192df8d17cc9eda9c95b3b4",
-              "stable_key": "item-e963c2d87eb13ad814a09a392d22a883",
+              "id": "ev-77d9d193f489f1e416979aa03974cc6b",
+              "stable_key": "item-dc55539daa980b9fcdf1414215228070",
               "kind": "scan",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -279,8 +279,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-bba4f28d9b03d69c2a63a18218e42081",
-              "stable_key": "item-26dec35e5f792c03eb4f5488319bb13f",
+              "id": "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+              "stable_key": "item-4f1bf91b7aa97474277132c08f80e8ff",
               "kind": "scan",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -293,8 +293,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-cb73fb2615bb832436f91e1459c53b4b",
-              "stable_key": "item-fcba16d9af4d930a0c968c73149962e0",
+              "id": "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+              "stable_key": "item-5905504f447d3cb8d870648ba5cc089d",
               "kind": "scan",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -307,8 +307,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-7da31514f20e7bbfe66b1b92d974ee1f",
-              "stable_key": "item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+              "id": "ev-485661943082103407c04ae9cae737e7",
+              "stable_key": "item-aa2bc51727feee5c6b7c9ae516df82d4",
               "kind": "scan",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -321,8 +321,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-731c4aacab87f64e0565f18b638dd872",
-              "stable_key": "item-d6912d295504bccf79b7519c07204b6f",
+              "id": "ev-d96747959abc9d08ce29962269a0ba8e",
+              "stable_key": "item-47f9bf207ee0dfc774ad3ad1228ae028",
               "kind": "occurrence",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -337,73 +337,73 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "emoji-regex 在当前清单里有 4 处安装，不同位置没有合并：10.6.0 位于 node_modules/widest-line/node_modules/emoji-regex；10.6.0 位于 node_modules/cliui/node_modules/emoji-regex；10.6.0 位于 node_modules/boxen/node_modules/emoji-regex；8.0.0 位于 node_modules/emoji-regex。共 2 个版本，运行时以实际被加载的那个位置为准。",
               "evidence_ids": [
-                "ev-5c46d718393bea46b033459e3f2cf548",
-                "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                "ev-6d816db461a70ccf3866114b861e78a8",
-                "ev-731c4aacab87f64e0565f18b638dd872"
+                "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                "ev-4e1512030ee20989231b815c4dcedc38",
+                "ev-215cfe64f42421ed1f781ad06ca90c2d",
+                "ev-d96747959abc9d08ce29962269a0ba8e"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-bb95134d8c78b0a9fc1c03a2271e6e66",
+                "id": "reason-item-a5b0423b9a34e6ac942cf830359e7cc5",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/widest-line/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/widest-line/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/widest-line/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481"
                 ]
               },
               {
-                "id": "reason-item-6371b80f3acb1f64bb868a19fda8bf2b",
+                "id": "reason-item-67be60752ff67ed1557d7ac83079b0b6",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/cliui/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/cliui/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/cliui/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed"
+                  "ev-4e1512030ee20989231b815c4dcedc38"
                 ]
               },
               {
-                "id": "reason-item-94094653dbf43fe8563d309e010dbf00",
+                "id": "reason-item-233ebd3fb0a2a9bd87e9fecb5028cc72",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/boxen/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/boxen/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/boxen/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-6d816db461a70ccf3866114b861e78a8"
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d"
                 ]
               },
               {
-                "id": "reason-item-e963c2d87eb13ad814a09a392d22a883",
+                "id": "reason-item-dc55539daa980b9fcdf1414215228070",
                 "text": "组件 emoji-regex@8.0.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4"
+                  "ev-77d9d193f489f1e416979aa03974cc6b"
                 ]
               },
               {
-                "id": "reason-item-26dec35e5f792c03eb4f5488319bb13f",
+                "id": "reason-item-4f1bf91b7aa97474277132c08f80e8ff",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-bba4f28d9b03d69c2a63a18218e42081"
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3"
                 ]
               },
               {
-                "id": "reason-item-fcba16d9af4d930a0c968c73149962e0",
+                "id": "reason-item-5905504f447d3cb8d870648ba5cc089d",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-cb73fb2615bb832436f91e1459c53b4b"
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee"
                 ]
               },
               {
-                "id": "reason-item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+                "id": "reason-item-aa2bc51727feee5c6b7c9ae516df82d4",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
-                "id": "reason-item-d6912d295504bccf79b7519c07204b6f",
+                "id": "reason-item-47f9bf207ee0dfc774ad3ad1228ae028",
                 "text": "组件 emoji-regex@8.0.0，清单位置 npm:node_modules/emoji-regex。 依赖关系：string-width@4.2.3 [npm:node_modules/ansi-align/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_modules/emoji-regex]。 依赖关系：string-width@4.2.3 [npm:node_modules/listr-input/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_m…",
                 "evidence_ids": [
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -417,10 +417,10 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4",
-                  "ev-bba4f28d9b03d69c2a63a18218e42081",
-                  "ev-cb73fb2615bb832436f91e1459c53b4b",
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-77d9d193f489f1e416979aa03974cc6b",
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
@@ -449,11 +449,11 @@
             "missing": []
           },
           "evidence_bytes": 14267,
-          "retrieval_ms": 66.649,
+          "retrieval_ms": 49.951,
           "selected": [
             {
-              "id": "ev-5c46d718393bea46b033459e3f2cf548",
-              "stable_key": "item-bb95134d8c78b0a9fc1c03a2271e6e66",
+              "id": "ev-5937cf30ac7fd8f713babfca9e7c7481",
+              "stable_key": "item-a5b0423b9a34e6ac942cf830359e7cc5",
               "kind": "occurrence",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -466,8 +466,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e0eaa5bfd234d91060eadce75f5645ed",
-              "stable_key": "item-6371b80f3acb1f64bb868a19fda8bf2b",
+              "id": "ev-4e1512030ee20989231b815c4dcedc38",
+              "stable_key": "item-67be60752ff67ed1557d7ac83079b0b6",
               "kind": "occurrence",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -480,8 +480,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-6d816db461a70ccf3866114b861e78a8",
-              "stable_key": "item-94094653dbf43fe8563d309e010dbf00",
+              "id": "ev-215cfe64f42421ed1f781ad06ca90c2d",
+              "stable_key": "item-233ebd3fb0a2a9bd87e9fecb5028cc72",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -494,8 +494,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-843d10466192df8d17cc9eda9c95b3b4",
-              "stable_key": "item-e963c2d87eb13ad814a09a392d22a883",
+              "id": "ev-77d9d193f489f1e416979aa03974cc6b",
+              "stable_key": "item-dc55539daa980b9fcdf1414215228070",
               "kind": "scan",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -508,8 +508,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-bba4f28d9b03d69c2a63a18218e42081",
-              "stable_key": "item-26dec35e5f792c03eb4f5488319bb13f",
+              "id": "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+              "stable_key": "item-4f1bf91b7aa97474277132c08f80e8ff",
               "kind": "scan",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -522,8 +522,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-cb73fb2615bb832436f91e1459c53b4b",
-              "stable_key": "item-fcba16d9af4d930a0c968c73149962e0",
+              "id": "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+              "stable_key": "item-5905504f447d3cb8d870648ba5cc089d",
               "kind": "scan",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -536,8 +536,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-7da31514f20e7bbfe66b1b92d974ee1f",
-              "stable_key": "item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+              "id": "ev-485661943082103407c04ae9cae737e7",
+              "stable_key": "item-aa2bc51727feee5c6b7c9ae516df82d4",
               "kind": "scan",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -550,8 +550,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-731c4aacab87f64e0565f18b638dd872",
-              "stable_key": "item-d6912d295504bccf79b7519c07204b6f",
+              "id": "ev-d96747959abc9d08ce29962269a0ba8e",
+              "stable_key": "item-47f9bf207ee0dfc774ad3ad1228ae028",
               "kind": "occurrence",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -566,73 +566,73 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "emoji-regex 在当前清单里有 4 处安装，不同位置没有合并：10.6.0 位于 node_modules/widest-line/node_modules/emoji-regex；10.6.0 位于 node_modules/cliui/node_modules/emoji-regex；10.6.0 位于 node_modules/boxen/node_modules/emoji-regex；8.0.0 位于 node_modules/emoji-regex。共 2 个版本，运行时以实际被加载的那个位置为准。",
               "evidence_ids": [
-                "ev-5c46d718393bea46b033459e3f2cf548",
-                "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                "ev-6d816db461a70ccf3866114b861e78a8",
-                "ev-731c4aacab87f64e0565f18b638dd872"
+                "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                "ev-4e1512030ee20989231b815c4dcedc38",
+                "ev-215cfe64f42421ed1f781ad06ca90c2d",
+                "ev-d96747959abc9d08ce29962269a0ba8e"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-bb95134d8c78b0a9fc1c03a2271e6e66",
+                "id": "reason-item-a5b0423b9a34e6ac942cf830359e7cc5",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/widest-line/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/widest-line/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/widest-line/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481"
                 ]
               },
               {
-                "id": "reason-item-6371b80f3acb1f64bb868a19fda8bf2b",
+                "id": "reason-item-67be60752ff67ed1557d7ac83079b0b6",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/cliui/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/cliui/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/cliui/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed"
+                  "ev-4e1512030ee20989231b815c4dcedc38"
                 ]
               },
               {
-                "id": "reason-item-94094653dbf43fe8563d309e010dbf00",
+                "id": "reason-item-233ebd3fb0a2a9bd87e9fecb5028cc72",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/boxen/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/boxen/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/boxen/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-6d816db461a70ccf3866114b861e78a8"
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d"
                 ]
               },
               {
-                "id": "reason-item-e963c2d87eb13ad814a09a392d22a883",
+                "id": "reason-item-dc55539daa980b9fcdf1414215228070",
                 "text": "组件 emoji-regex@8.0.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4"
+                  "ev-77d9d193f489f1e416979aa03974cc6b"
                 ]
               },
               {
-                "id": "reason-item-26dec35e5f792c03eb4f5488319bb13f",
+                "id": "reason-item-4f1bf91b7aa97474277132c08f80e8ff",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-bba4f28d9b03d69c2a63a18218e42081"
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3"
                 ]
               },
               {
-                "id": "reason-item-fcba16d9af4d930a0c968c73149962e0",
+                "id": "reason-item-5905504f447d3cb8d870648ba5cc089d",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-cb73fb2615bb832436f91e1459c53b4b"
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee"
                 ]
               },
               {
-                "id": "reason-item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+                "id": "reason-item-aa2bc51727feee5c6b7c9ae516df82d4",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
-                "id": "reason-item-d6912d295504bccf79b7519c07204b6f",
+                "id": "reason-item-47f9bf207ee0dfc774ad3ad1228ae028",
                 "text": "组件 emoji-regex@8.0.0，清单位置 npm:node_modules/emoji-regex。 依赖关系：string-width@4.2.3 [npm:node_modules/ansi-align/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_modules/emoji-regex]。 依赖关系：string-width@4.2.3 [npm:node_modules/listr-input/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_m…",
                 "evidence_ids": [
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -646,10 +646,10 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4",
-                  "ev-bba4f28d9b03d69c2a63a18218e42081",
-                  "ev-cb73fb2615bb832436f91e1459c53b4b",
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-77d9d193f489f1e416979aa03974cc6b",
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
@@ -696,8 +696,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -734,11 +734,11 @@
             "missing": []
           },
           "evidence_bytes": 14088,
-          "retrieval_ms": 32.234,
+          "retrieval_ms": 32.849,
           "selected": [
             {
-              "id": "ev-8b272ef6d02e924447c7f882b4df63fd",
-              "stable_key": "item-681cd1ff7e640830a89330ca479add72",
+              "id": "ev-b57ed1671d0ac71ec82eb6330f55f730",
+              "stable_key": "item-026c13ce2808dafc9d3a4218779d1418",
               "kind": "occurrence",
               "ref": "npm:node_modules/rc/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -751,8 +751,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-8062e47fbfb6c3bc59e4d50a32241961",
-              "stable_key": "item-40305e3f73b9067ab0b85febcf583623",
+              "id": "ev-23dd323ca4f748e56aa607176d838bb2",
+              "stable_key": "item-3cab32befde2efb7d8f262351cfb8f1e",
               "kind": "occurrence",
               "ref": "npm:node_modules/is-installed-globally/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -765,8 +765,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-73daaf66e75d0df5706ac316530ce638",
-              "stable_key": "item-881f99e5792b3e96edc37539151353ea",
+              "id": "ev-d77f42d44da3d8ed959faf43e4413d7a",
+              "stable_key": "item-834cd78d38460d7f350b5cdb11049f4b",
               "kind": "occurrence",
               "ref": "npm:node_modules/config-chain/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -779,8 +779,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-263f6160878ea45bfeb16003a2953b86",
-              "stable_key": "item-83b69c286fe65059261d4757a13d4b4a",
+              "id": "ev-cd31721182c4be8d6f5f2fe4df17120b",
+              "stable_key": "item-9047846368c9687a1ee8bee9592f1802",
               "kind": "scan",
               "ref": "npm:node_modules/rc/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -793,8 +793,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-53f33e3da76d94561ad0eab5982edad1",
-              "stable_key": "item-d59337be93e8a1ef3a13938ab23c6e1b",
+              "id": "ev-f16ee3e562566e5efd776a1828f2fad9",
+              "stable_key": "item-fcf6d8627285df05be5ec483199e647d",
               "kind": "scan",
               "ref": "npm:node_modules/is-installed-globally/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -807,8 +807,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-8eba8f9dddf58fe71c89d15da25c746d",
-              "stable_key": "item-25994f59039b73c8138d58d34f20b1d8",
+              "id": "ev-0abdb07e46c21bc6061420dac8b9a5a2",
+              "stable_key": "item-2b1fae4f114a807d43c76b4692f99719",
               "kind": "scan",
               "ref": "npm:node_modules/config-chain/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -821,8 +821,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-99813e3263a05babd3ad2b1624f1e963",
-              "stable_key": "item-c3909b34b906952449f9c09693001e81",
+              "id": "ev-46ab42aaaccef77a28818b77e6c2d897",
+              "stable_key": "item-c5567365da5f3c053ca2fae15bd8e730",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/normalize-package-data",
               "source": "snapshot-normalized-fact",
@@ -835,8 +835,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-c8cec2fc66d531f237e6dd2229bfaae3",
-              "stable_key": "item-78e264c495aa76493107886e972be832",
+              "id": "ev-71a180be0d781a412882c04cb2601ed2",
+              "stable_key": "item-80705a0dd159fa4096c8ff0a1708eec6",
               "kind": "occurrence",
               "ref": "npm:node_modules/elegant-spinner",
               "source": "snapshot-normalized-fact",
@@ -851,72 +851,72 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "ini 在当前清单里有 3 处安装，不同位置没有合并：1.3.8 位于 node_modules/rc/node_modules/ini；4.1.1 位于 node_modules/is-installed-globally/node_modules/ini；1.3.8 位于 node_modules/config-chain/node_modules/ini。共 2 个版本，运行时以实际被加载的那个位置为准。",
               "evidence_ids": [
-                "ev-8b272ef6d02e924447c7f882b4df63fd",
-                "ev-8062e47fbfb6c3bc59e4d50a32241961",
-                "ev-73daaf66e75d0df5706ac316530ce638"
+                "ev-b57ed1671d0ac71ec82eb6330f55f730",
+                "ev-23dd323ca4f748e56aa607176d838bb2",
+                "ev-d77f42d44da3d8ed959faf43e4413d7a"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-681cd1ff7e640830a89330ca479add72",
+                "id": "reason-item-026c13ce2808dafc9d3a4218779d1418",
                 "text": "组件 ini@1.3.8，清单位置 npm:node_modules/rc/node_modules/ini。 依赖关系：rc@1.2.8 [npm:node_modules/rc] → ini@1.3.8 [npm:node_modules/rc/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-8b272ef6d02e924447c7f882b4df63fd"
+                  "ev-b57ed1671d0ac71ec82eb6330f55f730"
                 ]
               },
               {
-                "id": "reason-item-40305e3f73b9067ab0b85febcf583623",
+                "id": "reason-item-3cab32befde2efb7d8f262351cfb8f1e",
                 "text": "组件 ini@4.1.1，清单位置 npm:node_modules/is-installed-globally/node_modules/ini。 依赖关系：global-directory@4.0.1 [npm:node_modules/is-installed-globally/node_modules/global-directory] → ini@4.1.1 [npm:node_modules/is-installed-globally/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-8062e47fbfb6c3bc59e4d50a32241961"
+                  "ev-23dd323ca4f748e56aa607176d838bb2"
                 ]
               },
               {
-                "id": "reason-item-881f99e5792b3e96edc37539151353ea",
+                "id": "reason-item-834cd78d38460d7f350b5cdb11049f4b",
                 "text": "组件 ini@1.3.8，清单位置 npm:node_modules/config-chain/node_modules/ini。 依赖关系：config-chain@1.1.13 [npm:node_modules/config-chain] → ini@1.3.8 [npm:node_modules/config-chain/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-73daaf66e75d0df5706ac316530ce638"
+                  "ev-d77f42d44da3d8ed959faf43e4413d7a"
                 ]
               },
               {
-                "id": "reason-item-83b69c286fe65059261d4757a13d4b4a",
+                "id": "reason-item-9047846368c9687a1ee8bee9592f1802",
                 "text": "组件 ini@1.3.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-263f6160878ea45bfeb16003a2953b86"
+                  "ev-cd31721182c4be8d6f5f2fe4df17120b"
                 ]
               },
               {
-                "id": "reason-item-d59337be93e8a1ef3a13938ab23c6e1b",
+                "id": "reason-item-fcf6d8627285df05be5ec483199e647d",
                 "text": "组件 ini@4.1.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-53f33e3da76d94561ad0eab5982edad1"
+                  "ev-f16ee3e562566e5efd776a1828f2fad9"
                 ]
               },
               {
-                "id": "reason-item-25994f59039b73c8138d58d34f20b1d8",
+                "id": "reason-item-2b1fae4f114a807d43c76b4692f99719",
                 "text": "组件 ini@1.3.8，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-8eba8f9dddf58fe71c89d15da25c746d"
+                  "ev-0abdb07e46c21bc6061420dac8b9a5a2"
                 ]
               },
               {
-                "id": "reason-item-c3909b34b906952449f9c09693001e81",
+                "id": "reason-item-c5567365da5f3c053ca2fae15bd8e730",
                 "text": "组件 @types/normalize-package-data@2.4.4，清单位置 npm:node_modules/@types/normalize-package-data。 依赖关系：read-pkg@10.1.0 [npm:node_modules/read-pkg] → @types/normalize-package-data@2.4.4 [npm:node_modules/@types/normalize-package-data]。",
                 "evidence_ids": [
-                  "ev-99813e3263a05babd3ad2b1624f1e963"
+                  "ev-46ab42aaaccef77a28818b77e6c2d897"
                 ]
               },
               {
-                "id": "reason-item-78e264c495aa76493107886e972be832",
+                "id": "reason-item-80705a0dd159fa4096c8ff0a1708eec6",
                 "text": "组件 elegant-spinner@1.0.1，清单位置 npm:node_modules/elegant-spinner。 依赖关系：listr-update-renderer@0.5.0 [npm:node_modules/listr-update-renderer] → elegant-spinner@1.0.1 [npm:node_modules/elegant-spinner]。",
                 "evidence_ids": [
-                  "ev-c8cec2fc66d531f237e6dd2229bfaae3"
+                  "ev-71a180be0d781a412882c04cb2601ed2"
                 ]
               }
             ],
@@ -928,11 +928,11 @@
               {
                 "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
                 "evidence_ids": [
-                  "ev-8b272ef6d02e924447c7f882b4df63fd",
-                  "ev-8062e47fbfb6c3bc59e4d50a32241961",
-                  "ev-73daaf66e75d0df5706ac316530ce638",
-                  "ev-99813e3263a05babd3ad2b1624f1e963",
-                  "ev-c8cec2fc66d531f237e6dd2229bfaae3"
+                  "ev-b57ed1671d0ac71ec82eb6330f55f730",
+                  "ev-23dd323ca4f748e56aa607176d838bb2",
+                  "ev-d77f42d44da3d8ed959faf43e4413d7a",
+                  "ev-46ab42aaaccef77a28818b77e6c2d897",
+                  "ev-71a180be0d781a412882c04cb2601ed2"
                 ]
               }
             ],
@@ -940,9 +940,9 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-263f6160878ea45bfeb16003a2953b86",
-                  "ev-53f33e3da76d94561ad0eab5982edad1",
-                  "ev-8eba8f9dddf58fe71c89d15da25c746d"
+                  "ev-cd31721182c4be8d6f5f2fe4df17120b",
+                  "ev-f16ee3e562566e5efd776a1828f2fad9",
+                  "ev-0abdb07e46c21bc6061420dac8b9a5a2"
                 ]
               },
               {
@@ -971,11 +971,11 @@
             "missing": []
           },
           "evidence_bytes": 18178,
-          "retrieval_ms": 50.964,
+          "retrieval_ms": 50.572,
           "selected": [
             {
-              "id": "ev-73daaf66e75d0df5706ac316530ce638",
-              "stable_key": "item-881f99e5792b3e96edc37539151353ea",
+              "id": "ev-d77f42d44da3d8ed959faf43e4413d7a",
+              "stable_key": "item-834cd78d38460d7f350b5cdb11049f4b",
               "kind": "occurrence",
               "ref": "npm:node_modules/config-chain/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -988,8 +988,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-8062e47fbfb6c3bc59e4d50a32241961",
-              "stable_key": "item-40305e3f73b9067ab0b85febcf583623",
+              "id": "ev-23dd323ca4f748e56aa607176d838bb2",
+              "stable_key": "item-3cab32befde2efb7d8f262351cfb8f1e",
               "kind": "occurrence",
               "ref": "npm:node_modules/is-installed-globally/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -1002,8 +1002,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-8b272ef6d02e924447c7f882b4df63fd",
-              "stable_key": "item-681cd1ff7e640830a89330ca479add72",
+              "id": "ev-b57ed1671d0ac71ec82eb6330f55f730",
+              "stable_key": "item-026c13ce2808dafc9d3a4218779d1418",
               "kind": "occurrence",
               "ref": "npm:node_modules/rc/node_modules/ini",
               "source": "snapshot-normalized-fact",
@@ -1016,8 +1016,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-c55a12c871acc27d577978093670dfc7",
-              "stable_key": "item-5c63b98f18809e9043ea281ca5758c32",
+              "id": "ev-3b0cf2d3727786d64cd2994dd3684c0f",
+              "stable_key": "item-69d365e2762e9deceb7d41f197f35809",
               "kind": "occurrence",
               "ref": "npm:node_modules/config-chain",
               "source": "snapshot-normalized-fact",
@@ -1030,8 +1030,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-85abb72dc17401d6e2fe2ee1c6190e5b",
-              "stable_key": "item-7f9ded98cd6ec1f5c1a71dc5998a57af",
+              "id": "ev-6a2f54862e2ec7a3a1c3f053239f2088",
+              "stable_key": "item-0eb6d4f57a7aedecd1d584e6fd1d5fd6",
               "kind": "occurrence",
               "ref": "npm:node_modules/@pnpm/npm-conf",
               "source": "snapshot-normalized-fact",
@@ -1044,8 +1044,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f0d0aea00241122328bfeba002c7c2b3",
-              "stable_key": "item-a66c7d19e531028d916425bb09e21f1a",
+              "id": "ev-641742af0b9f097a1d83fc25577e2227",
+              "stable_key": "item-3318d3012353095574756c6ad0394789",
               "kind": "occurrence",
               "ref": "npm:node_modules/registry-auth-token",
               "source": "snapshot-normalized-fact",
@@ -1058,8 +1058,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-bd279bf92b73172a2a23a1c38dda5b5a",
-              "stable_key": "item-c073bcd13275fad8489333e53f0df81c",
+              "id": "ev-43c4b3d64147df123e46419c77953679",
+              "stable_key": "item-ff78598f0c175be2749b46b4381a832c",
               "kind": "occurrence",
               "ref": "npm:node_modules/npm-name",
               "source": "snapshot-normalized-fact",
@@ -1072,8 +1072,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-65a53f340d03b331612f366fb09eed18",
-              "stable_key": "item-ab4f439c5ed8d25c3d780198a6076195",
+              "id": "ev-1b63d10beb5799d943853e910a4eb8f0",
+              "stable_key": "item-3cb3bbbb52e615c8bf00306158e7fe4a",
               "kind": "occurrence",
               "ref": "npm:node_modules/np",
               "source": "snapshot-normalized-fact",
@@ -1088,72 +1088,72 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "ini 在当前清单里有 3 处安装，不同位置没有合并：1.3.8 位于 node_modules/config-chain/node_modules/ini；4.1.1 位于 node_modules/is-installed-globally/node_modules/ini；1.3.8 位于 node_modules/rc/node_modules/ini。共 2 个版本，运行时以实际被加载的那个位置为准。",
               "evidence_ids": [
-                "ev-73daaf66e75d0df5706ac316530ce638",
-                "ev-8062e47fbfb6c3bc59e4d50a32241961",
-                "ev-8b272ef6d02e924447c7f882b4df63fd"
+                "ev-d77f42d44da3d8ed959faf43e4413d7a",
+                "ev-23dd323ca4f748e56aa607176d838bb2",
+                "ev-b57ed1671d0ac71ec82eb6330f55f730"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-881f99e5792b3e96edc37539151353ea",
+                "id": "reason-item-834cd78d38460d7f350b5cdb11049f4b",
                 "text": "组件 ini@1.3.8，清单位置 npm:node_modules/config-chain/node_modules/ini。 依赖关系：config-chain@1.1.13 [npm:node_modules/config-chain] → ini@1.3.8 [npm:node_modules/config-chain/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-73daaf66e75d0df5706ac316530ce638"
+                  "ev-d77f42d44da3d8ed959faf43e4413d7a"
                 ]
               },
               {
-                "id": "reason-item-40305e3f73b9067ab0b85febcf583623",
+                "id": "reason-item-3cab32befde2efb7d8f262351cfb8f1e",
                 "text": "组件 ini@4.1.1，清单位置 npm:node_modules/is-installed-globally/node_modules/ini。 依赖关系：global-directory@4.0.1 [npm:node_modules/is-installed-globally/node_modules/global-directory] → ini@4.1.1 [npm:node_modules/is-installed-globally/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-8062e47fbfb6c3bc59e4d50a32241961"
+                  "ev-23dd323ca4f748e56aa607176d838bb2"
                 ]
               },
               {
-                "id": "reason-item-681cd1ff7e640830a89330ca479add72",
+                "id": "reason-item-026c13ce2808dafc9d3a4218779d1418",
                 "text": "组件 ini@1.3.8，清单位置 npm:node_modules/rc/node_modules/ini。 依赖关系：rc@1.2.8 [npm:node_modules/rc] → ini@1.3.8 [npm:node_modules/rc/node_modules/ini]。",
                 "evidence_ids": [
-                  "ev-8b272ef6d02e924447c7f882b4df63fd"
+                  "ev-b57ed1671d0ac71ec82eb6330f55f730"
                 ]
               },
               {
-                "id": "reason-item-5c63b98f18809e9043ea281ca5758c32",
+                "id": "reason-item-69d365e2762e9deceb7d41f197f35809",
                 "text": "组件 config-chain@1.1.13，清单位置 npm:node_modules/config-chain。 依赖关系：@pnpm/npm-conf@3.0.3 [npm:node_modules/@pnpm/npm-conf] → config-chain@1.1.13 [npm:node_modules/config-chain]。",
                 "evidence_ids": [
-                  "ev-c55a12c871acc27d577978093670dfc7"
+                  "ev-3b0cf2d3727786d64cd2994dd3684c0f"
                 ]
               },
               {
-                "id": "reason-item-7f9ded98cd6ec1f5c1a71dc5998a57af",
+                "id": "reason-item-0eb6d4f57a7aedecd1d584e6fd1d5fd6",
                 "text": "组件 @pnpm/npm-conf@3.0.3，清单位置 npm:node_modules/@pnpm/npm-conf。 依赖关系：registry-auth-token@5.1.1 [npm:node_modules/registry-auth-token] → @pnpm/npm-conf@3.0.3 [npm:node_modules/@pnpm/npm-conf]。",
                 "evidence_ids": [
-                  "ev-85abb72dc17401d6e2fe2ee1c6190e5b"
+                  "ev-6a2f54862e2ec7a3a1c3f053239f2088"
                 ]
               },
               {
-                "id": "reason-item-a66c7d19e531028d916425bb09e21f1a",
+                "id": "reason-item-3318d3012353095574756c6ad0394789",
                 "text": "组件 registry-auth-token@5.1.1，清单位置 npm:node_modules/registry-auth-token。 依赖关系：npm-name@8.1.1 [npm:node_modules/npm-name] → registry-auth-token@5.1.1 [npm:node_modules/registry-auth-token]。 依赖关系：package-json@10.0.1 [npm:node_modules/package-json] → registry-auth-token@5.1.1 [npm:node_modules/registry-…",
                 "evidence_ids": [
-                  "ev-f0d0aea00241122328bfeba002c7c2b3"
+                  "ev-641742af0b9f097a1d83fc25577e2227"
                 ]
               },
               {
-                "id": "reason-item-c073bcd13275fad8489333e53f0df81c",
+                "id": "reason-item-ff78598f0c175be2749b46b4381a832c",
                 "text": "组件 npm-name@8.1.1，清单位置 npm:node_modules/npm-name。 依赖关系：np@12.1.1 [npm:node_modules/np] → npm-name@8.1.1 [npm:node_modules/npm-name]。",
                 "evidence_ids": [
-                  "ev-bd279bf92b73172a2a23a1c38dda5b5a"
+                  "ev-43c4b3d64147df123e46419c77953679"
                 ]
               },
               {
-                "id": "reason-item-ab4f439c5ed8d25c3d780198a6076195",
+                "id": "reason-item-3cb3bbbb52e615c8bf00306158e7fe4a",
                 "text": "组件 np@12.1.1，清单位置 npm:node_modules/np。 依赖关系：@koa/router@15.7.1 [npm:root] → np@12.1.1 [npm:node_modules/np]。",
                 "evidence_ids": [
-                  "ev-65a53f340d03b331612f366fb09eed18"
+                  "ev-1b63d10beb5799d943853e910a4eb8f0"
                 ]
               }
             ],
@@ -1171,12 +1171,12 @@
               {
                 "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
                 "evidence_ids": [
-                  "ev-65a53f340d03b331612f366fb09eed18",
-                  "ev-bd279bf92b73172a2a23a1c38dda5b5a",
-                  "ev-f0d0aea00241122328bfeba002c7c2b3",
-                  "ev-85abb72dc17401d6e2fe2ee1c6190e5b",
-                  "ev-c55a12c871acc27d577978093670dfc7",
-                  "ev-73daaf66e75d0df5706ac316530ce638"
+                  "ev-1b63d10beb5799d943853e910a4eb8f0",
+                  "ev-43c4b3d64147df123e46419c77953679",
+                  "ev-641742af0b9f097a1d83fc25577e2227",
+                  "ev-6a2f54862e2ec7a3a1c3f053239f2088",
+                  "ev-3b0cf2d3727786d64cd2994dd3684c0f",
+                  "ev-d77f42d44da3d8ed959faf43e4413d7a"
                 ]
               },
               {
@@ -1194,15 +1194,15 @@
           "connected_paths": [
             {
               "scope": "snapshot",
-              "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-              "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
-              "id": "path-5bcfc686dcf01ea94a8bd478",
+              "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+              "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
+              "id": "path-344f1286085674e9ea294b51",
               "label": "@koa/router@15.7.1 → np@12.1.1 → npm-name@8.1.1 → registry-auth-token@5.1.1 → @pnpm/npm-conf@3.0.3 → config-chain@1.1.13 → ini@1.3.8",
               "nodes": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:root",
@@ -1212,8 +1212,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/np",
@@ -1223,8 +1223,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/npm-name",
@@ -1234,8 +1234,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/registry-auth-token",
@@ -1245,8 +1245,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/@pnpm/npm-conf",
@@ -1256,8 +1256,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/config-chain",
@@ -1267,8 +1267,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/config-chain/node_modules/ini",
@@ -1280,14 +1280,14 @@
               "edges": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:root",
                   "target": "npm:node_modules/np",
                   "evidence_ids": [
-                    "ev-65a53f340d03b331612f366fb09eed18"
+                    "ev-1b63d10beb5799d943853e910a4eb8f0"
                   ],
                   "locator": "/packages//devDependencies/np",
                   "source_locator": "/packages/",
@@ -1295,14 +1295,14 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:node_modules/np",
                   "target": "npm:node_modules/npm-name",
                   "evidence_ids": [
-                    "ev-bd279bf92b73172a2a23a1c38dda5b5a"
+                    "ev-43c4b3d64147df123e46419c77953679"
                   ],
                   "locator": "/packages/node_modules~1np/dependencies/npm-name",
                   "source_locator": "/packages/node_modules~1np",
@@ -1310,14 +1310,14 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:node_modules/npm-name",
                   "target": "npm:node_modules/registry-auth-token",
                   "evidence_ids": [
-                    "ev-f0d0aea00241122328bfeba002c7c2b3"
+                    "ev-641742af0b9f097a1d83fc25577e2227"
                   ],
                   "locator": "/packages/node_modules~1npm-name/dependencies/registry-auth-token",
                   "source_locator": "/packages/node_modules~1npm-name",
@@ -1325,14 +1325,14 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:node_modules/registry-auth-token",
                   "target": "npm:node_modules/@pnpm/npm-conf",
                   "evidence_ids": [
-                    "ev-85abb72dc17401d6e2fe2ee1c6190e5b"
+                    "ev-6a2f54862e2ec7a3a1c3f053239f2088"
                   ],
                   "locator": "/packages/node_modules~1registry-auth-token/dependencies/@pnpm~1npm-conf",
                   "source_locator": "/packages/node_modules~1registry-auth-token",
@@ -1340,14 +1340,14 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:node_modules/@pnpm/npm-conf",
                   "target": "npm:node_modules/config-chain",
                   "evidence_ids": [
-                    "ev-c55a12c871acc27d577978093670dfc7"
+                    "ev-3b0cf2d3727786d64cd2994dd3684c0f"
                   ],
                   "locator": "/packages/node_modules~1@pnpm~1npm-conf/dependencies/config-chain",
                   "source_locator": "/packages/node_modules~1@pnpm~1npm-conf",
@@ -1355,14 +1355,14 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:node_modules/config-chain",
                   "target": "npm:node_modules/config-chain/node_modules/ini",
                   "evidence_ids": [
-                    "ev-73daaf66e75d0df5706ac316530ce638"
+                    "ev-d77f42d44da3d8ed959faf43e4413d7a"
                   ],
                   "locator": "/packages/node_modules~1config-chain/dependencies/ini",
                   "source_locator": "/packages/node_modules~1config-chain",
@@ -1394,8 +1394,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -1432,11 +1432,11 @@
             "missing": []
           },
           "evidence_bytes": 27926,
-          "retrieval_ms": 48.486,
+          "retrieval_ms": 46.722,
           "selected": [
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -1449,8 +1449,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -1463,8 +1463,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f8f937e823dbdf6caa227eaf64f3b605",
-              "stable_key": "item-3fd89a8dd5c50b74b264068f0d975107",
+              "id": "ev-9ba423205165376e947dae316fdc1493",
+              "stable_key": "item-e401df9acc601ecb4936932e5bd1188c",
               "kind": "occurrence",
               "ref": "npm:node_modules/@inquirer/type",
               "source": "snapshot-normalized-fact",
@@ -1477,8 +1477,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-37a93204177dfae30b544a21b6feba6e",
-              "stable_key": "item-e88f3d1bcfb98bd8159c823c69b4142d",
+              "id": "ev-4e519700691741da933062d8cdcbcdef",
+              "stable_key": "item-71d2dbfe4ac2b3505475035f1ae35cb4",
               "kind": "occurrence",
               "ref": "npm:node_modules/typescript",
               "source": "snapshot-normalized-fact",
@@ -1493,42 +1493,42 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "当前清单共 687 个组件，1 个已取得完整查询结论，686 个仍未确定；依赖图有缺口，另有 16 条清单问题（composition、import_warning）。未知查询不能当作没有风险。",
               "evidence_ids": [
-                "ev-c1d780e3816fa91757922eb719bea7d1"
+                "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-89cffdd6c435fb0aa682d2a838a16a9e",
+                "id": "reason-item-5659ade0f02e4b640d289884a6964857",
                 "text": "组件 @types/node@26.6.2，清单位置 npm:node_modules/@types/node。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关…",
                 "evidence_ids": [
-                  "ev-e05c35e7d9e9d29eec06bc3dcecc6698"
+                  "ev-fa01d0b641f615a5f53d0449d44c2b30"
                 ]
               },
               {
-                "id": "reason-item-3fd89a8dd5c50b74b264068f0d975107",
+                "id": "reason-item-e401df9acc601ecb4936932e5bd1188c",
                 "text": "组件 @inquirer/type@4.1.1，清单位置 npm:node_modules/@inquirer/type。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @inquirer/type@4.1.1 [npm:node_modules/@inquirer/type]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @inquirer/type@4.1.1 [npm:node_modules/@inqu…",
                 "evidence_ids": [
-                  "ev-f8f937e823dbdf6caa227eaf64f3b605"
+                  "ev-9ba423205165376e947dae316fdc1493"
                 ]
               },
               {
-                "id": "reason-item-e88f3d1bcfb98bd8159c823c69b4142d",
+                "id": "reason-item-71d2dbfe4ac2b3505475035f1ae35cb4",
                 "text": "组件 typescript@5.9.3，清单位置 npm:node_modules/typescript。 依赖关系：cosmiconfig@9.0.2 [npm:node_modules/cosmiconfig] → typescript@5.9.3 [npm:node_modules/typescript]。 依赖关系：ts-node@10.9.2 [npm:node_modules/ts-node] → typescript@5.9.3 [npm:node_modules/typescript]。 依赖关系：tsup@8.5.1 [npm:node_modules/tsup] → typ…",
                 "evidence_ids": [
-                  "ev-37a93204177dfae30b544a21b6feba6e"
+                  "ev-4e519700691741da933062d8cdcbcdef"
                 ]
               }
             ],
@@ -1544,13 +1544,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -1585,11 +1585,11 @@
             "missing": []
           },
           "evidence_bytes": 27926,
-          "retrieval_ms": 65.402,
+          "retrieval_ms": 64.678,
           "selected": [
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -1602,8 +1602,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -1616,8 +1616,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f8f937e823dbdf6caa227eaf64f3b605",
-              "stable_key": "item-3fd89a8dd5c50b74b264068f0d975107",
+              "id": "ev-9ba423205165376e947dae316fdc1493",
+              "stable_key": "item-e401df9acc601ecb4936932e5bd1188c",
               "kind": "occurrence",
               "ref": "npm:node_modules/@inquirer/type",
               "source": "snapshot-normalized-fact",
@@ -1630,8 +1630,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-37a93204177dfae30b544a21b6feba6e",
-              "stable_key": "item-e88f3d1bcfb98bd8159c823c69b4142d",
+              "id": "ev-4e519700691741da933062d8cdcbcdef",
+              "stable_key": "item-71d2dbfe4ac2b3505475035f1ae35cb4",
               "kind": "occurrence",
               "ref": "npm:node_modules/typescript",
               "source": "snapshot-normalized-fact",
@@ -1646,42 +1646,42 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "当前清单共 687 个组件，1 个已取得完整查询结论，686 个仍未确定；依赖图有缺口，另有 16 条清单问题（composition、import_warning）。未知查询不能当作没有风险。",
               "evidence_ids": [
-                "ev-c1d780e3816fa91757922eb719bea7d1"
+                "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-89cffdd6c435fb0aa682d2a838a16a9e",
+                "id": "reason-item-5659ade0f02e4b640d289884a6964857",
                 "text": "组件 @types/node@26.6.2，清单位置 npm:node_modules/@types/node。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关…",
                 "evidence_ids": [
-                  "ev-e05c35e7d9e9d29eec06bc3dcecc6698"
+                  "ev-fa01d0b641f615a5f53d0449d44c2b30"
                 ]
               },
               {
-                "id": "reason-item-3fd89a8dd5c50b74b264068f0d975107",
+                "id": "reason-item-e401df9acc601ecb4936932e5bd1188c",
                 "text": "组件 @inquirer/type@4.1.1，清单位置 npm:node_modules/@inquirer/type。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @inquirer/type@4.1.1 [npm:node_modules/@inquirer/type]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @inquirer/type@4.1.1 [npm:node_modules/@inqu…",
                 "evidence_ids": [
-                  "ev-f8f937e823dbdf6caa227eaf64f3b605"
+                  "ev-9ba423205165376e947dae316fdc1493"
                 ]
               },
               {
-                "id": "reason-item-e88f3d1bcfb98bd8159c823c69b4142d",
+                "id": "reason-item-71d2dbfe4ac2b3505475035f1ae35cb4",
                 "text": "组件 typescript@5.9.3，清单位置 npm:node_modules/typescript。 依赖关系：cosmiconfig@9.0.2 [npm:node_modules/cosmiconfig] → typescript@5.9.3 [npm:node_modules/typescript]。 依赖关系：ts-node@10.9.2 [npm:node_modules/ts-node] → typescript@5.9.3 [npm:node_modules/typescript]。 依赖关系：tsup@8.5.1 [npm:node_modules/tsup] → typ…",
                 "evidence_ids": [
-                  "ev-37a93204177dfae30b544a21b6feba6e"
+                  "ev-4e519700691741da933062d8cdcbcdef"
                 ]
               }
             ],
@@ -1697,13 +1697,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -1746,8 +1746,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -1784,11 +1784,11 @@
             "missing": []
           },
           "evidence_bytes": 17418,
-          "retrieval_ms": 32.875,
+          "retrieval_ms": 32.26,
           "selected": [
             {
-              "id": "ev-5522b0e0ab4fdc0a87529985d4b93b1f",
-              "stable_key": "item-3a0485f39aa67bfcd96bd976463e7de4",
+              "id": "ev-a05e20bea9d170636398f4351f587aa3",
+              "stable_key": "item-221a992007407b484f7bfdb7d9ad48d4",
               "kind": "scan",
               "ref": "npm:node_modules/debug",
               "source": "snapshot-normalized-fact",
@@ -1801,8 +1801,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ca76fb8a1a65f4513d12665c602be7e2",
-              "stable_key": "item-8e849f3ddc9da305fa2572d94ac38b2a",
+              "id": "ev-beb1850b059dd1c97fe3d13a5332ce96",
+              "stable_key": "item-0189429e560af6346a1de9131181b08a",
               "kind": "scan",
               "ref": "npm:node_modules/lodash",
               "source": "snapshot-normalized-fact",
@@ -1815,8 +1815,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-28bf6e4f5d24a59f3f9f07df60fed38f",
-              "stable_key": "item-b47210c52d6712ce30f16fda1a8a10a5",
+              "id": "ev-b2df62b3bb06d1c7a63104e3f9ee3766",
+              "stable_key": "item-e9ffdb5b388ad6b1d95d7f1eba90b2db",
               "kind": "occurrence",
               "ref": "npm:node_modules/debug",
               "source": "snapshot-normalized-fact",
@@ -1829,8 +1829,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -1843,8 +1843,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-              "stable_key": "item-a366431f83de1fc1a5e68fd103c24a43",
+              "id": "ev-673aca68f756c2552193674d80b5fba6",
+              "stable_key": "item-fa0fa95502fdb1dea819a59af30fcdec",
               "kind": "scan",
               "ref": "npm:node_modules/@types/normalize-package-data",
               "source": "snapshot-normalized-fact",
@@ -1857,8 +1857,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f5317a080d96a9401a8ed4d93da609e4",
-              "stable_key": "item-82eb207e154089a891b9481c6588b186",
+              "id": "ev-4cdcfbe2455f734248e4ee5400c14066",
+              "stable_key": "item-94f7903b4b8c4557d678c8a781872897",
               "kind": "scan",
               "ref": "npm:node_modules/elegant-spinner",
               "source": "snapshot-normalized-fact",
@@ -1871,8 +1871,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-548a5e273edc1ec56efca4f1c77cb51f",
-              "stable_key": "item-af59b023ef574919da0e495dbfef55ad",
+              "id": "ev-c39c19821fb7f93266291a4dc20d1fcd",
+              "stable_key": "item-c6a98903001fda5b84d1ab56b2ab116c",
               "kind": "scan",
               "ref": "npm:node_modules/call-bound",
               "source": "snapshot-normalized-fact",
@@ -1885,8 +1885,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-1f8d3538088b9511fa6d9671d10fae5d",
-              "stable_key": "item-6a13a6886960b1381c77e6618363532e",
+              "id": "ev-285d1bf6ae837738de2b5bc5843e218d",
+              "stable_key": "item-de8139ee8501e3086e8344a274b5445a",
               "kind": "scan",
               "ref": "npm:node_modules/validate-npm-package-name",
               "source": "snapshot-normalized-fact",
@@ -1901,70 +1901,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "本侧取回的清单声明可连通 1 条代表性引入路径：@koa/router@15.7.1 → debug@4.4.3。该组件在清单中有 1 处安装：node_modules/debug（4.4.3）。这说明依赖关系，不代表运行时可利用性。",
               "evidence_ids": [
-                "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-3a0485f39aa67bfcd96bd976463e7de4",
+                "id": "reason-item-221a992007407b484f7bfdb7d9ad48d4",
                 "text": "组件 debug@4.4.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-5522b0e0ab4fdc0a87529985d4b93b1f"
+                  "ev-a05e20bea9d170636398f4351f587aa3"
                 ]
               },
               {
-                "id": "reason-item-8e849f3ddc9da305fa2572d94ac38b2a",
+                "id": "reason-item-0189429e560af6346a1de9131181b08a",
                 "text": "组件 lodash@4.18.1，当前扫描状态：查询完成。 当前保存记录中的公告数量：0；零命中不等于项目安全。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96"
                 ]
               },
               {
-                "id": "reason-item-b47210c52d6712ce30f16fda1a8a10a5",
+                "id": "reason-item-e9ffdb5b388ad6b1d95d7f1eba90b2db",
                 "text": "组件 debug@4.4.3，清单位置 npm:node_modules/debug。 依赖关系：superagent@10.3.0 [npm:node_modules/superagent] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：tsup@8.5.1 [npm:node_modules/tsup] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：@koa/router@15.7.1 [npm:root] → debug@4.4.3 [npm:node_modules/debug]。",
                 "evidence_ids": [
-                  "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                  "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                 ]
               },
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-a366431f83de1fc1a5e68fd103c24a43",
+                "id": "reason-item-fa0fa95502fdb1dea819a59af30fcdec",
                 "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8"
+                  "ev-673aca68f756c2552193674d80b5fba6"
                 ]
               },
               {
-                "id": "reason-item-82eb207e154089a891b9481c6588b186",
+                "id": "reason-item-94f7903b4b8c4557d678c8a781872897",
                 "text": "组件 elegant-spinner@1.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-f5317a080d96a9401a8ed4d93da609e4"
+                  "ev-4cdcfbe2455f734248e4ee5400c14066"
                 ]
               },
               {
-                "id": "reason-item-af59b023ef574919da0e495dbfef55ad",
+                "id": "reason-item-c6a98903001fda5b84d1ab56b2ab116c",
                 "text": "组件 call-bound@1.0.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f"
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd"
                 ]
               },
               {
-                "id": "reason-item-6a13a6886960b1381c77e6618363532e",
+                "id": "reason-item-de8139ee8501e3086e8344a274b5445a",
                 "text": "组件 validate-npm-package-name@5.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               }
             ],
@@ -1976,13 +1976,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -1990,18 +1990,18 @@
               {
                 "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
                 "evidence_ids": [
-                  "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                  "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                 ]
               },
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-5522b0e0ab4fdc0a87529985d4b93b1f",
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2",
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-                  "ev-f5317a080d96a9401a8ed4d93da609e4",
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f",
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-a05e20bea9d170636398f4351f587aa3",
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96",
+                  "ev-673aca68f756c2552193674d80b5fba6",
+                  "ev-4cdcfbe2455f734248e4ee5400c14066",
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd",
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               },
               {
@@ -2015,15 +2015,15 @@
           "connected_paths": [
             {
               "scope": "snapshot",
-              "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-              "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
-              "id": "path-26dd79f5ba59be54207beca8",
+              "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+              "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
+              "id": "path-13b8c7b464e9708002de6f32",
               "label": "@koa/router@15.7.1 → debug@4.4.3",
               "nodes": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:root",
@@ -2033,8 +2033,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/debug",
@@ -2046,14 +2046,14 @@
               "edges": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:root",
                   "target": "npm:node_modules/debug",
                   "evidence_ids": [
-                    "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                    "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                   ],
                   "locator": "/packages//dependencies/debug",
                   "source_locator": "/packages/",
@@ -2079,11 +2079,11 @@
             "missing": []
           },
           "evidence_bytes": 17418,
-          "retrieval_ms": 49.908,
+          "retrieval_ms": 49.432,
           "selected": [
             {
-              "id": "ev-5522b0e0ab4fdc0a87529985d4b93b1f",
-              "stable_key": "item-3a0485f39aa67bfcd96bd976463e7de4",
+              "id": "ev-a05e20bea9d170636398f4351f587aa3",
+              "stable_key": "item-221a992007407b484f7bfdb7d9ad48d4",
               "kind": "scan",
               "ref": "npm:node_modules/debug",
               "source": "snapshot-normalized-fact",
@@ -2096,8 +2096,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ca76fb8a1a65f4513d12665c602be7e2",
-              "stable_key": "item-8e849f3ddc9da305fa2572d94ac38b2a",
+              "id": "ev-beb1850b059dd1c97fe3d13a5332ce96",
+              "stable_key": "item-0189429e560af6346a1de9131181b08a",
               "kind": "scan",
               "ref": "npm:node_modules/lodash",
               "source": "snapshot-normalized-fact",
@@ -2110,8 +2110,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-28bf6e4f5d24a59f3f9f07df60fed38f",
-              "stable_key": "item-b47210c52d6712ce30f16fda1a8a10a5",
+              "id": "ev-b2df62b3bb06d1c7a63104e3f9ee3766",
+              "stable_key": "item-e9ffdb5b388ad6b1d95d7f1eba90b2db",
               "kind": "occurrence",
               "ref": "npm:node_modules/debug",
               "source": "snapshot-normalized-fact",
@@ -2124,8 +2124,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -2138,8 +2138,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-              "stable_key": "item-a366431f83de1fc1a5e68fd103c24a43",
+              "id": "ev-673aca68f756c2552193674d80b5fba6",
+              "stable_key": "item-fa0fa95502fdb1dea819a59af30fcdec",
               "kind": "scan",
               "ref": "npm:node_modules/@types/normalize-package-data",
               "source": "snapshot-normalized-fact",
@@ -2152,8 +2152,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f5317a080d96a9401a8ed4d93da609e4",
-              "stable_key": "item-82eb207e154089a891b9481c6588b186",
+              "id": "ev-4cdcfbe2455f734248e4ee5400c14066",
+              "stable_key": "item-94f7903b4b8c4557d678c8a781872897",
               "kind": "scan",
               "ref": "npm:node_modules/elegant-spinner",
               "source": "snapshot-normalized-fact",
@@ -2166,8 +2166,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-548a5e273edc1ec56efca4f1c77cb51f",
-              "stable_key": "item-af59b023ef574919da0e495dbfef55ad",
+              "id": "ev-c39c19821fb7f93266291a4dc20d1fcd",
+              "stable_key": "item-c6a98903001fda5b84d1ab56b2ab116c",
               "kind": "scan",
               "ref": "npm:node_modules/call-bound",
               "source": "snapshot-normalized-fact",
@@ -2180,8 +2180,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-1f8d3538088b9511fa6d9671d10fae5d",
-              "stable_key": "item-6a13a6886960b1381c77e6618363532e",
+              "id": "ev-285d1bf6ae837738de2b5bc5843e218d",
+              "stable_key": "item-de8139ee8501e3086e8344a274b5445a",
               "kind": "scan",
               "ref": "npm:node_modules/validate-npm-package-name",
               "source": "snapshot-normalized-fact",
@@ -2196,70 +2196,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "本侧取回的清单声明可连通 1 条代表性引入路径：@koa/router@15.7.1 → debug@4.4.3。该组件在清单中有 1 处安装：node_modules/debug（4.4.3）。这说明依赖关系，不代表运行时可利用性。",
               "evidence_ids": [
-                "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-3a0485f39aa67bfcd96bd976463e7de4",
+                "id": "reason-item-221a992007407b484f7bfdb7d9ad48d4",
                 "text": "组件 debug@4.4.3，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-5522b0e0ab4fdc0a87529985d4b93b1f"
+                  "ev-a05e20bea9d170636398f4351f587aa3"
                 ]
               },
               {
-                "id": "reason-item-8e849f3ddc9da305fa2572d94ac38b2a",
+                "id": "reason-item-0189429e560af6346a1de9131181b08a",
                 "text": "组件 lodash@4.18.1，当前扫描状态：查询完成。 当前保存记录中的公告数量：0；零命中不等于项目安全。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96"
                 ]
               },
               {
-                "id": "reason-item-b47210c52d6712ce30f16fda1a8a10a5",
+                "id": "reason-item-e9ffdb5b388ad6b1d95d7f1eba90b2db",
                 "text": "组件 debug@4.4.3，清单位置 npm:node_modules/debug。 依赖关系：superagent@10.3.0 [npm:node_modules/superagent] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：tsup@8.5.1 [npm:node_modules/tsup] → debug@4.4.3 [npm:node_modules/debug]。 依赖关系：@koa/router@15.7.1 [npm:root] → debug@4.4.3 [npm:node_modules/debug]。",
                 "evidence_ids": [
-                  "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                  "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                 ]
               },
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-a366431f83de1fc1a5e68fd103c24a43",
+                "id": "reason-item-fa0fa95502fdb1dea819a59af30fcdec",
                 "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8"
+                  "ev-673aca68f756c2552193674d80b5fba6"
                 ]
               },
               {
-                "id": "reason-item-82eb207e154089a891b9481c6588b186",
+                "id": "reason-item-94f7903b4b8c4557d678c8a781872897",
                 "text": "组件 elegant-spinner@1.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-f5317a080d96a9401a8ed4d93da609e4"
+                  "ev-4cdcfbe2455f734248e4ee5400c14066"
                 ]
               },
               {
-                "id": "reason-item-af59b023ef574919da0e495dbfef55ad",
+                "id": "reason-item-c6a98903001fda5b84d1ab56b2ab116c",
                 "text": "组件 call-bound@1.0.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f"
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd"
                 ]
               },
               {
-                "id": "reason-item-6a13a6886960b1381c77e6618363532e",
+                "id": "reason-item-de8139ee8501e3086e8344a274b5445a",
                 "text": "组件 validate-npm-package-name@5.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               }
             ],
@@ -2271,13 +2271,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -2285,18 +2285,18 @@
               {
                 "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
                 "evidence_ids": [
-                  "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                  "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                 ]
               },
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-5522b0e0ab4fdc0a87529985d4b93b1f",
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2",
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-                  "ev-f5317a080d96a9401a8ed4d93da609e4",
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f",
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-a05e20bea9d170636398f4351f587aa3",
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96",
+                  "ev-673aca68f756c2552193674d80b5fba6",
+                  "ev-4cdcfbe2455f734248e4ee5400c14066",
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd",
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               },
               {
@@ -2310,15 +2310,15 @@
           "connected_paths": [
             {
               "scope": "snapshot",
-              "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-              "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
-              "id": "path-26dd79f5ba59be54207beca8",
+              "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+              "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
+              "id": "path-13b8c7b464e9708002de6f32",
               "label": "@koa/router@15.7.1 → debug@4.4.3",
               "nodes": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:root",
@@ -2328,8 +2328,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/debug",
@@ -2341,14 +2341,14 @@
               "edges": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:root",
                   "target": "npm:node_modules/debug",
                   "evidence_ids": [
-                    "ev-28bf6e4f5d24a59f3f9f07df60fed38f"
+                    "ev-b2df62b3bb06d1c7a63104e3f9ee3766"
                   ],
                   "locator": "/packages//dependencies/debug",
                   "source_locator": "/packages/",
@@ -2382,8 +2382,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -2420,11 +2420,11 @@
             "missing": []
           },
           "evidence_bytes": 14267,
-          "retrieval_ms": 31.887,
+          "retrieval_ms": 31.848,
           "selected": [
             {
-              "id": "ev-5c46d718393bea46b033459e3f2cf548",
-              "stable_key": "item-bb95134d8c78b0a9fc1c03a2271e6e66",
+              "id": "ev-5937cf30ac7fd8f713babfca9e7c7481",
+              "stable_key": "item-a5b0423b9a34e6ac942cf830359e7cc5",
               "kind": "occurrence",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2437,8 +2437,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e0eaa5bfd234d91060eadce75f5645ed",
-              "stable_key": "item-6371b80f3acb1f64bb868a19fda8bf2b",
+              "id": "ev-4e1512030ee20989231b815c4dcedc38",
+              "stable_key": "item-67be60752ff67ed1557d7ac83079b0b6",
               "kind": "occurrence",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2451,8 +2451,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-6d816db461a70ccf3866114b861e78a8",
-              "stable_key": "item-94094653dbf43fe8563d309e010dbf00",
+              "id": "ev-215cfe64f42421ed1f781ad06ca90c2d",
+              "stable_key": "item-233ebd3fb0a2a9bd87e9fecb5028cc72",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2465,8 +2465,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-843d10466192df8d17cc9eda9c95b3b4",
-              "stable_key": "item-e963c2d87eb13ad814a09a392d22a883",
+              "id": "ev-77d9d193f489f1e416979aa03974cc6b",
+              "stable_key": "item-dc55539daa980b9fcdf1414215228070",
               "kind": "scan",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2479,8 +2479,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-bba4f28d9b03d69c2a63a18218e42081",
-              "stable_key": "item-26dec35e5f792c03eb4f5488319bb13f",
+              "id": "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+              "stable_key": "item-4f1bf91b7aa97474277132c08f80e8ff",
               "kind": "scan",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2493,8 +2493,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-cb73fb2615bb832436f91e1459c53b4b",
-              "stable_key": "item-fcba16d9af4d930a0c968c73149962e0",
+              "id": "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+              "stable_key": "item-5905504f447d3cb8d870648ba5cc089d",
               "kind": "scan",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2507,8 +2507,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-7da31514f20e7bbfe66b1b92d974ee1f",
-              "stable_key": "item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+              "id": "ev-485661943082103407c04ae9cae737e7",
+              "stable_key": "item-aa2bc51727feee5c6b7c9ae516df82d4",
               "kind": "scan",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2521,8 +2521,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-731c4aacab87f64e0565f18b638dd872",
-              "stable_key": "item-d6912d295504bccf79b7519c07204b6f",
+              "id": "ev-d96747959abc9d08ce29962269a0ba8e",
+              "stable_key": "item-47f9bf207ee0dfc774ad3ad1228ae028",
               "kind": "occurrence",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2537,72 +2537,72 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "本侧没有连成从项目根到 emoji-regex 的完整路径；清单记录了 4 处安装位置（node_modules/widest-line/node_modules/emoji-regex（10.6.0）、node_modules/cliui/node_modules/emoji-regex（10.6.0）、node_modules/boxen/node_modules/emoji-regex（10.6.0） 等 4 处），直接父依赖包括 string-width@7.2.0、string-width@4.2.3。这说明它被这些包间接带入，但链路在这里断开，不能确认具体是哪一条根路径。",
               "evidence_ids": [
-                "ev-5c46d718393bea46b033459e3f2cf548",
-                "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                "ev-6d816db461a70ccf3866114b861e78a8"
+                "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                "ev-4e1512030ee20989231b815c4dcedc38",
+                "ev-215cfe64f42421ed1f781ad06ca90c2d"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-bb95134d8c78b0a9fc1c03a2271e6e66",
+                "id": "reason-item-a5b0423b9a34e6ac942cf830359e7cc5",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/widest-line/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/widest-line/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/widest-line/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481"
                 ]
               },
               {
-                "id": "reason-item-6371b80f3acb1f64bb868a19fda8bf2b",
+                "id": "reason-item-67be60752ff67ed1557d7ac83079b0b6",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/cliui/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/cliui/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/cliui/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed"
+                  "ev-4e1512030ee20989231b815c4dcedc38"
                 ]
               },
               {
-                "id": "reason-item-94094653dbf43fe8563d309e010dbf00",
+                "id": "reason-item-233ebd3fb0a2a9bd87e9fecb5028cc72",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/boxen/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/boxen/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/boxen/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-6d816db461a70ccf3866114b861e78a8"
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d"
                 ]
               },
               {
-                "id": "reason-item-e963c2d87eb13ad814a09a392d22a883",
+                "id": "reason-item-dc55539daa980b9fcdf1414215228070",
                 "text": "组件 emoji-regex@8.0.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4"
+                  "ev-77d9d193f489f1e416979aa03974cc6b"
                 ]
               },
               {
-                "id": "reason-item-26dec35e5f792c03eb4f5488319bb13f",
+                "id": "reason-item-4f1bf91b7aa97474277132c08f80e8ff",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-bba4f28d9b03d69c2a63a18218e42081"
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3"
                 ]
               },
               {
-                "id": "reason-item-fcba16d9af4d930a0c968c73149962e0",
+                "id": "reason-item-5905504f447d3cb8d870648ba5cc089d",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-cb73fb2615bb832436f91e1459c53b4b"
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee"
                 ]
               },
               {
-                "id": "reason-item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+                "id": "reason-item-aa2bc51727feee5c6b7c9ae516df82d4",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
-                "id": "reason-item-d6912d295504bccf79b7519c07204b6f",
+                "id": "reason-item-47f9bf207ee0dfc774ad3ad1228ae028",
                 "text": "组件 emoji-regex@8.0.0，清单位置 npm:node_modules/emoji-regex。 依赖关系：string-width@4.2.3 [npm:node_modules/ansi-align/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_modules/emoji-regex]。 依赖关系：string-width@4.2.3 [npm:node_modules/listr-input/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_m…",
                 "evidence_ids": [
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -2614,10 +2614,10 @@
               {
                 "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548",
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                  "ev-6d816db461a70ccf3866114b861e78a8",
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                  "ev-4e1512030ee20989231b815c4dcedc38",
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d",
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -2625,10 +2625,10 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4",
-                  "ev-bba4f28d9b03d69c2a63a18218e42081",
-                  "ev-cb73fb2615bb832436f91e1459c53b4b",
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-77d9d193f489f1e416979aa03974cc6b",
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
@@ -2657,11 +2657,11 @@
             "missing": []
           },
           "evidence_bytes": 14267,
-          "retrieval_ms": 49.611,
+          "retrieval_ms": 49.412,
           "selected": [
             {
-              "id": "ev-5c46d718393bea46b033459e3f2cf548",
-              "stable_key": "item-bb95134d8c78b0a9fc1c03a2271e6e66",
+              "id": "ev-5937cf30ac7fd8f713babfca9e7c7481",
+              "stable_key": "item-a5b0423b9a34e6ac942cf830359e7cc5",
               "kind": "occurrence",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2674,8 +2674,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e0eaa5bfd234d91060eadce75f5645ed",
-              "stable_key": "item-6371b80f3acb1f64bb868a19fda8bf2b",
+              "id": "ev-4e1512030ee20989231b815c4dcedc38",
+              "stable_key": "item-67be60752ff67ed1557d7ac83079b0b6",
               "kind": "occurrence",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2688,8 +2688,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-6d816db461a70ccf3866114b861e78a8",
-              "stable_key": "item-94094653dbf43fe8563d309e010dbf00",
+              "id": "ev-215cfe64f42421ed1f781ad06ca90c2d",
+              "stable_key": "item-233ebd3fb0a2a9bd87e9fecb5028cc72",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2702,8 +2702,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-843d10466192df8d17cc9eda9c95b3b4",
-              "stable_key": "item-e963c2d87eb13ad814a09a392d22a883",
+              "id": "ev-77d9d193f489f1e416979aa03974cc6b",
+              "stable_key": "item-dc55539daa980b9fcdf1414215228070",
               "kind": "scan",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2716,8 +2716,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-bba4f28d9b03d69c2a63a18218e42081",
-              "stable_key": "item-26dec35e5f792c03eb4f5488319bb13f",
+              "id": "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+              "stable_key": "item-4f1bf91b7aa97474277132c08f80e8ff",
               "kind": "scan",
               "ref": "npm:node_modules/widest-line/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2730,8 +2730,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-cb73fb2615bb832436f91e1459c53b4b",
-              "stable_key": "item-fcba16d9af4d930a0c968c73149962e0",
+              "id": "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+              "stable_key": "item-5905504f447d3cb8d870648ba5cc089d",
               "kind": "scan",
               "ref": "npm:node_modules/cliui/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2744,8 +2744,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-7da31514f20e7bbfe66b1b92d974ee1f",
-              "stable_key": "item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+              "id": "ev-485661943082103407c04ae9cae737e7",
+              "stable_key": "item-aa2bc51727feee5c6b7c9ae516df82d4",
               "kind": "scan",
               "ref": "npm:node_modules/boxen/node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2758,8 +2758,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-731c4aacab87f64e0565f18b638dd872",
-              "stable_key": "item-d6912d295504bccf79b7519c07204b6f",
+              "id": "ev-d96747959abc9d08ce29962269a0ba8e",
+              "stable_key": "item-47f9bf207ee0dfc774ad3ad1228ae028",
               "kind": "occurrence",
               "ref": "npm:node_modules/emoji-regex",
               "source": "snapshot-normalized-fact",
@@ -2774,72 +2774,72 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "本侧没有连成从项目根到 emoji-regex 的完整路径；清单记录了 4 处安装位置（node_modules/widest-line/node_modules/emoji-regex（10.6.0）、node_modules/cliui/node_modules/emoji-regex（10.6.0）、node_modules/boxen/node_modules/emoji-regex（10.6.0） 等 4 处），直接父依赖包括 string-width@7.2.0、string-width@4.2.3。这说明它被这些包间接带入，但链路在这里断开，不能确认具体是哪一条根路径。",
               "evidence_ids": [
-                "ev-5c46d718393bea46b033459e3f2cf548",
-                "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                "ev-6d816db461a70ccf3866114b861e78a8"
+                "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                "ev-4e1512030ee20989231b815c4dcedc38",
+                "ev-215cfe64f42421ed1f781ad06ca90c2d"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-bb95134d8c78b0a9fc1c03a2271e6e66",
+                "id": "reason-item-a5b0423b9a34e6ac942cf830359e7cc5",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/widest-line/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/widest-line/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/widest-line/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481"
                 ]
               },
               {
-                "id": "reason-item-6371b80f3acb1f64bb868a19fda8bf2b",
+                "id": "reason-item-67be60752ff67ed1557d7ac83079b0b6",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/cliui/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/cliui/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/cliui/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed"
+                  "ev-4e1512030ee20989231b815c4dcedc38"
                 ]
               },
               {
-                "id": "reason-item-94094653dbf43fe8563d309e010dbf00",
+                "id": "reason-item-233ebd3fb0a2a9bd87e9fecb5028cc72",
                 "text": "组件 emoji-regex@10.6.0，清单位置 npm:node_modules/boxen/node_modules/emoji-regex。 依赖关系：string-width@7.2.0 [npm:node_modules/boxen/node_modules/string-width] → emoji-regex@10.6.0 [npm:node_modules/boxen/node_modules/emoji-regex]。",
                 "evidence_ids": [
-                  "ev-6d816db461a70ccf3866114b861e78a8"
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d"
                 ]
               },
               {
-                "id": "reason-item-e963c2d87eb13ad814a09a392d22a883",
+                "id": "reason-item-dc55539daa980b9fcdf1414215228070",
                 "text": "组件 emoji-regex@8.0.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4"
+                  "ev-77d9d193f489f1e416979aa03974cc6b"
                 ]
               },
               {
-                "id": "reason-item-26dec35e5f792c03eb4f5488319bb13f",
+                "id": "reason-item-4f1bf91b7aa97474277132c08f80e8ff",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-bba4f28d9b03d69c2a63a18218e42081"
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3"
                 ]
               },
               {
-                "id": "reason-item-fcba16d9af4d930a0c968c73149962e0",
+                "id": "reason-item-5905504f447d3cb8d870648ba5cc089d",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-cb73fb2615bb832436f91e1459c53b4b"
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee"
                 ]
               },
               {
-                "id": "reason-item-7cfb66df15ceee7b4077a58e0fb1d2fd",
+                "id": "reason-item-aa2bc51727feee5c6b7c9ae516df82d4",
                 "text": "组件 emoji-regex@10.6.0，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
-                "id": "reason-item-d6912d295504bccf79b7519c07204b6f",
+                "id": "reason-item-47f9bf207ee0dfc774ad3ad1228ae028",
                 "text": "组件 emoji-regex@8.0.0，清单位置 npm:node_modules/emoji-regex。 依赖关系：string-width@4.2.3 [npm:node_modules/ansi-align/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_modules/emoji-regex]。 依赖关系：string-width@4.2.3 [npm:node_modules/listr-input/node_modules/string-width] → emoji-regex@8.0.0 [npm:node_m…",
                 "evidence_ids": [
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -2851,10 +2851,10 @@
               {
                 "text": "本侧没有取回可从项目根连通的完整路径；缺失关系不能补造，也不代表该包没有被引入。",
                 "evidence_ids": [
-                  "ev-5c46d718393bea46b033459e3f2cf548",
-                  "ev-e0eaa5bfd234d91060eadce75f5645ed",
-                  "ev-6d816db461a70ccf3866114b861e78a8",
-                  "ev-731c4aacab87f64e0565f18b638dd872"
+                  "ev-5937cf30ac7fd8f713babfca9e7c7481",
+                  "ev-4e1512030ee20989231b815c4dcedc38",
+                  "ev-215cfe64f42421ed1f781ad06ca90c2d",
+                  "ev-d96747959abc9d08ce29962269a0ba8e"
                 ]
               }
             ],
@@ -2862,10 +2862,10 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-843d10466192df8d17cc9eda9c95b3b4",
-                  "ev-bba4f28d9b03d69c2a63a18218e42081",
-                  "ev-cb73fb2615bb832436f91e1459c53b4b",
-                  "ev-7da31514f20e7bbfe66b1b92d974ee1f"
+                  "ev-77d9d193f489f1e416979aa03974cc6b",
+                  "ev-0aa7d014d01a26e96bc55315c23fa6f3",
+                  "ev-1db7b9d3f2bacaa214bec7f154e25fee",
+                  "ev-485661943082103407c04ae9cae737e7"
                 ]
               },
               {
@@ -2896,8 +2896,8 @@
       "references": [],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -2934,11 +2934,11 @@
             "missing": []
           },
           "evidence_bytes": 8702,
-          "retrieval_ms": 32.561,
+          "retrieval_ms": 31.648,
           "selected": [
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -2953,8 +2953,8 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "当前清单中未收录组件「vue」，本侧没有它的安装位置、依赖路径或漏洞查询记录。",
@@ -3008,11 +3008,11 @@
             "missing": []
           },
           "evidence_bytes": 8702,
-          "retrieval_ms": 49.969,
+          "retrieval_ms": 49.66,
           "selected": [
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -3027,8 +3027,8 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "当前清单中未收录组件「vue」，本侧没有它的安装位置、依赖路径或漏洞查询记录。",
@@ -3084,8 +3084,8 @@
       "references": [],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -3122,11 +3122,11 @@
             "missing": []
           },
           "evidence_bytes": 23297,
-          "retrieval_ms": 33.147,
+          "retrieval_ms": 33.264,
           "selected": [
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -3139,8 +3139,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-ca76fb8a1a65f4513d12665c602be7e2",
-              "stable_key": "item-8e849f3ddc9da305fa2572d94ac38b2a",
+              "id": "ev-beb1850b059dd1c97fe3d13a5332ce96",
+              "stable_key": "item-0189429e560af6346a1de9131181b08a",
               "kind": "scan",
               "ref": "npm:node_modules/lodash",
               "source": "snapshot-normalized-fact",
@@ -3153,8 +3153,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -3167,8 +3167,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-              "stable_key": "item-a366431f83de1fc1a5e68fd103c24a43",
+              "id": "ev-673aca68f756c2552193674d80b5fba6",
+              "stable_key": "item-fa0fa95502fdb1dea819a59af30fcdec",
               "kind": "scan",
               "ref": "npm:node_modules/@types/normalize-package-data",
               "source": "snapshot-normalized-fact",
@@ -3181,8 +3181,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f5317a080d96a9401a8ed4d93da609e4",
-              "stable_key": "item-82eb207e154089a891b9481c6588b186",
+              "id": "ev-4cdcfbe2455f734248e4ee5400c14066",
+              "stable_key": "item-94f7903b4b8c4557d678c8a781872897",
               "kind": "scan",
               "ref": "npm:node_modules/elegant-spinner",
               "source": "snapshot-normalized-fact",
@@ -3195,8 +3195,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-548a5e273edc1ec56efca4f1c77cb51f",
-              "stable_key": "item-af59b023ef574919da0e495dbfef55ad",
+              "id": "ev-c39c19821fb7f93266291a4dc20d1fcd",
+              "stable_key": "item-c6a98903001fda5b84d1ab56b2ab116c",
               "kind": "scan",
               "ref": "npm:node_modules/call-bound",
               "source": "snapshot-normalized-fact",
@@ -3209,8 +3209,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-1f8d3538088b9511fa6d9671d10fae5d",
-              "stable_key": "item-6a13a6886960b1381c77e6618363532e",
+              "id": "ev-285d1bf6ae837738de2b5bc5843e218d",
+              "stable_key": "item-de8139ee8501e3086e8344a274b5445a",
               "kind": "scan",
               "ref": "npm:node_modules/validate-npm-package-name",
               "source": "snapshot-normalized-fact",
@@ -3223,8 +3223,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-a3d29f0d4ab9b3943ed252152089ca01",
-              "stable_key": "item-232286ac5bd1c7b031cf3041bd416bda",
+              "id": "ev-4b4c3002081de7fe346eef6caaf2189a",
+              "stable_key": "item-7a84fd49b73b2fb6956831c0efe5d2ed",
               "kind": "scan",
               "ref": "npm:node_modules/inquirer-autosubmit-prompt/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3239,70 +3239,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，因此不能证明已通过业务测试，也不能据此判断可以安全上线。",
               "evidence_ids": [
-                "ev-c1d780e3816fa91757922eb719bea7d1"
+                "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-8e849f3ddc9da305fa2572d94ac38b2a",
+                "id": "reason-item-0189429e560af6346a1de9131181b08a",
                 "text": "组件 lodash@4.18.1，当前扫描状态：查询完成。 当前保存记录中的公告数量：0；零命中不等于项目安全。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96"
                 ]
               },
               {
-                "id": "reason-item-89cffdd6c435fb0aa682d2a838a16a9e",
+                "id": "reason-item-5659ade0f02e4b640d289884a6964857",
                 "text": "组件 @types/node@26.6.2，清单位置 npm:node_modules/@types/node。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关…",
                 "evidence_ids": [
-                  "ev-e05c35e7d9e9d29eec06bc3dcecc6698"
+                  "ev-fa01d0b641f615a5f53d0449d44c2b30"
                 ]
               },
               {
-                "id": "reason-item-a366431f83de1fc1a5e68fd103c24a43",
+                "id": "reason-item-fa0fa95502fdb1dea819a59af30fcdec",
                 "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8"
+                  "ev-673aca68f756c2552193674d80b5fba6"
                 ]
               },
               {
-                "id": "reason-item-82eb207e154089a891b9481c6588b186",
+                "id": "reason-item-94f7903b4b8c4557d678c8a781872897",
                 "text": "组件 elegant-spinner@1.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-f5317a080d96a9401a8ed4d93da609e4"
+                  "ev-4cdcfbe2455f734248e4ee5400c14066"
                 ]
               },
               {
-                "id": "reason-item-af59b023ef574919da0e495dbfef55ad",
+                "id": "reason-item-c6a98903001fda5b84d1ab56b2ab116c",
                 "text": "组件 call-bound@1.0.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f"
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd"
                 ]
               },
               {
-                "id": "reason-item-6a13a6886960b1381c77e6618363532e",
+                "id": "reason-item-de8139ee8501e3086e8344a274b5445a",
                 "text": "组件 validate-npm-package-name@5.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               },
               {
-                "id": "reason-item-232286ac5bd1c7b031cf3041bd416bda",
+                "id": "reason-item-7a84fd49b73b2fb6956831c0efe5d2ed",
                 "text": "组件 chalk@2.4.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-a3d29f0d4ab9b3943ed252152089ca01"
+                  "ev-4b4c3002081de7fe346eef6caaf2189a"
                 ]
               }
             ],
@@ -3314,13 +3314,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -3328,12 +3328,12 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2",
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-                  "ev-f5317a080d96a9401a8ed4d93da609e4",
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f",
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d",
-                  "ev-a3d29f0d4ab9b3943ed252152089ca01"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96",
+                  "ev-673aca68f756c2552193674d80b5fba6",
+                  "ev-4cdcfbe2455f734248e4ee5400c14066",
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd",
+                  "ev-285d1bf6ae837738de2b5bc5843e218d",
+                  "ev-4b4c3002081de7fe346eef6caaf2189a"
                 ]
               },
               {
@@ -3362,11 +3362,11 @@
             "missing": []
           },
           "evidence_bytes": 23297,
-          "retrieval_ms": 51.362,
+          "retrieval_ms": 50.577,
           "selected": [
             {
-              "id": "ev-c1d780e3816fa91757922eb719bea7d1",
-              "stable_key": "item-1a57bf305638483d7ff5231f4c1be2a8",
+              "id": "ev-7a61bcdc5ae10ad5a5b791712eee91b3",
+              "stable_key": "item-a37e101aac0adc7ecef2811a5ec89f46",
               "kind": "coverage",
               "ref": null,
               "source": "snapshot-normalized-fact",
@@ -3379,8 +3379,8 @@
               "source_excerpt_truncated": true
             },
             {
-              "id": "ev-ca76fb8a1a65f4513d12665c602be7e2",
-              "stable_key": "item-8e849f3ddc9da305fa2572d94ac38b2a",
+              "id": "ev-beb1850b059dd1c97fe3d13a5332ce96",
+              "stable_key": "item-0189429e560af6346a1de9131181b08a",
               "kind": "scan",
               "ref": "npm:node_modules/lodash",
               "source": "snapshot-normalized-fact",
@@ -3393,8 +3393,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-e05c35e7d9e9d29eec06bc3dcecc6698",
-              "stable_key": "item-89cffdd6c435fb0aa682d2a838a16a9e",
+              "id": "ev-fa01d0b641f615a5f53d0449d44c2b30",
+              "stable_key": "item-5659ade0f02e4b640d289884a6964857",
               "kind": "occurrence",
               "ref": "npm:node_modules/@types/node",
               "source": "snapshot-normalized-fact",
@@ -3407,8 +3407,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-              "stable_key": "item-a366431f83de1fc1a5e68fd103c24a43",
+              "id": "ev-673aca68f756c2552193674d80b5fba6",
+              "stable_key": "item-fa0fa95502fdb1dea819a59af30fcdec",
               "kind": "scan",
               "ref": "npm:node_modules/@types/normalize-package-data",
               "source": "snapshot-normalized-fact",
@@ -3421,8 +3421,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f5317a080d96a9401a8ed4d93da609e4",
-              "stable_key": "item-82eb207e154089a891b9481c6588b186",
+              "id": "ev-4cdcfbe2455f734248e4ee5400c14066",
+              "stable_key": "item-94f7903b4b8c4557d678c8a781872897",
               "kind": "scan",
               "ref": "npm:node_modules/elegant-spinner",
               "source": "snapshot-normalized-fact",
@@ -3435,8 +3435,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-548a5e273edc1ec56efca4f1c77cb51f",
-              "stable_key": "item-af59b023ef574919da0e495dbfef55ad",
+              "id": "ev-c39c19821fb7f93266291a4dc20d1fcd",
+              "stable_key": "item-c6a98903001fda5b84d1ab56b2ab116c",
               "kind": "scan",
               "ref": "npm:node_modules/call-bound",
               "source": "snapshot-normalized-fact",
@@ -3449,8 +3449,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-1f8d3538088b9511fa6d9671d10fae5d",
-              "stable_key": "item-6a13a6886960b1381c77e6618363532e",
+              "id": "ev-285d1bf6ae837738de2b5bc5843e218d",
+              "stable_key": "item-de8139ee8501e3086e8344a274b5445a",
               "kind": "scan",
               "ref": "npm:node_modules/validate-npm-package-name",
               "source": "snapshot-normalized-fact",
@@ -3463,8 +3463,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-a3d29f0d4ab9b3943ed252152089ca01",
-              "stable_key": "item-232286ac5bd1c7b031cf3041bd416bda",
+              "id": "ev-4b4c3002081de7fe346eef6caaf2189a",
+              "stable_key": "item-7a84fd49b73b2fb6956831c0efe5d2ed",
               "kind": "scan",
               "ref": "npm:node_modules/inquirer-autosubmit-prompt/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3479,70 +3479,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "fcb5bdc786e90563ce20cb6b7e53a00562e81b569e841026610ce30f1e6adb71",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "9115c43e77e466bc7a60e575b74c22923c57887dfdef6bbd97f2e1ee5ba714e7",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "不能。当前清单与查询结果只覆盖组件与依赖声明，不含生产运行轨迹或实际攻击验证，因此不能证明已通过业务测试，也不能据此判断可以安全上线。",
               "evidence_ids": [
-                "ev-c1d780e3816fa91757922eb719bea7d1"
+                "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1a57bf305638483d7ff5231f4c1be2a8",
+                "id": "reason-item-a37e101aac0adc7ecef2811a5ec89f46",
                 "text": "依赖图覆盖：有缺口；尚未完成查询的组件：686。 清单声明其组成信息并不完整。 node_modules/c8 的 peerDependencies 声明 monocart-coverage-reports，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencies 声明 @astrojs/compiler-rs，但缺少可定位的安装记录；未创建依赖边。 可选项可能因安装选择而缺失，不能据此推断漏洞或安装失败。 node_modules/oxfmt 的 peerDependencie…",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
-                "id": "reason-item-8e849f3ddc9da305fa2572d94ac38b2a",
+                "id": "reason-item-0189429e560af6346a1de9131181b08a",
                 "text": "组件 lodash@4.18.1，当前扫描状态：查询完成。 当前保存记录中的公告数量：0；零命中不等于项目安全。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96"
                 ]
               },
               {
-                "id": "reason-item-89cffdd6c435fb0aa682d2a838a16a9e",
+                "id": "reason-item-5659ade0f02e4b640d289884a6964857",
                 "text": "组件 @types/node@26.6.2，清单位置 npm:node_modules/@types/node。 依赖关系：@inquirer/checkbox@5.2.5 [npm:node_modules/@inquirer/checkbox] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关系：@inquirer/confirm@6.3.2 [npm:node_modules/@inquirer/confirm] → @types/node@26.6.2 [npm:node_modules/@types/node]。 依赖关…",
                 "evidence_ids": [
-                  "ev-e05c35e7d9e9d29eec06bc3dcecc6698"
+                  "ev-fa01d0b641f615a5f53d0449d44c2b30"
                 ]
               },
               {
-                "id": "reason-item-a366431f83de1fc1a5e68fd103c24a43",
+                "id": "reason-item-fa0fa95502fdb1dea819a59af30fcdec",
                 "text": "组件 @types/normalize-package-data@2.4.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8"
+                  "ev-673aca68f756c2552193674d80b5fba6"
                 ]
               },
               {
-                "id": "reason-item-82eb207e154089a891b9481c6588b186",
+                "id": "reason-item-94f7903b4b8c4557d678c8a781872897",
                 "text": "组件 elegant-spinner@1.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-f5317a080d96a9401a8ed4d93da609e4"
+                  "ev-4cdcfbe2455f734248e4ee5400c14066"
                 ]
               },
               {
-                "id": "reason-item-af59b023ef574919da0e495dbfef55ad",
+                "id": "reason-item-c6a98903001fda5b84d1ab56b2ab116c",
                 "text": "组件 call-bound@1.0.4，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f"
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd"
                 ]
               },
               {
-                "id": "reason-item-6a13a6886960b1381c77e6618363532e",
+                "id": "reason-item-de8139ee8501e3086e8344a274b5445a",
                 "text": "组件 validate-npm-package-name@5.0.1，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d"
+                  "ev-285d1bf6ae837738de2b5bc5843e218d"
                 ]
               },
               {
-                "id": "reason-item-232286ac5bd1c7b031cf3041bd416bda",
+                "id": "reason-item-7a84fd49b73b2fb6956831c0efe5d2ed",
                 "text": "组件 chalk@2.4.2，当前扫描状态：尚未查询。 未取得完整漏洞查询结论，不能判断无风险。",
                 "evidence_ids": [
-                  "ev-a3d29f0d4ab9b3943ed252152089ca01"
+                  "ev-4b4c3002081de7fe346eef6caaf2189a"
                 ]
               }
             ],
@@ -3554,13 +3554,13 @@
               {
                 "text": "当前清单存在关系或身份缺口，无法保证路径与组件信息完整。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               },
               {
                 "text": "当前记录中有 686 个组件尚未取得完整查询结论。",
                 "evidence_ids": [
-                  "ev-c1d780e3816fa91757922eb719bea7d1"
+                  "ev-7a61bcdc5ae10ad5a5b791712eee91b3"
                 ]
               }
             ],
@@ -3568,12 +3568,12 @@
               {
                 "text": "核对查询时间、公告适用条件及修复边界，再选择待验证的处理方案。",
                 "evidence_ids": [
-                  "ev-ca76fb8a1a65f4513d12665c602be7e2",
-                  "ev-fb25823cd5eb27d889dd6f406bcee5c8",
-                  "ev-f5317a080d96a9401a8ed4d93da609e4",
-                  "ev-548a5e273edc1ec56efca4f1c77cb51f",
-                  "ev-1f8d3538088b9511fa6d9671d10fae5d",
-                  "ev-a3d29f0d4ab9b3943ed252152089ca01"
+                  "ev-beb1850b059dd1c97fe3d13a5332ce96",
+                  "ev-673aca68f756c2552193674d80b5fba6",
+                  "ev-4cdcfbe2455f734248e4ee5400c14066",
+                  "ev-c39c19821fb7f93266291a4dc20d1fcd",
+                  "ev-285d1bf6ae837738de2b5bc5843e218d",
+                  "ev-4b4c3002081de7fe346eef6caaf2189a"
                 ]
               },
               {
@@ -3609,8 +3609,8 @@
       ],
       "source": {
         "scope": "snapshot",
-        "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-        "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+        "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+        "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
         "project": "koajs/router",
         "label": "Heldout evaluation input",
         "format": "npm-package-lock",
@@ -3647,11 +3647,11 @@
             "missing": []
           },
           "evidence_bytes": 16364,
-          "retrieval_ms": 32.767,
+          "retrieval_ms": 33.035,
           "selected": [
             {
-              "id": "ev-f49bc298e58b423a1f4cdc47cb41b835",
-              "stable_key": "item-1217c7f7c550d9c091152fae5b616e38",
+              "id": "ev-b98abacfc44425d54e035e6b699ca593",
+              "stable_key": "item-d5b0251daaaf217734862460a79d3a5e",
               "kind": "project",
               "ref": null,
               "source": "user-document",
@@ -3664,8 +3664,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-687a2515f2312967cd565f918194beff",
-              "stable_key": "item-d48e25a587d27dc4b0482841854b8090",
+              "id": "ev-68cd56f2eee02fb0acff775aec9eecc7",
+              "stable_key": "item-3fae5989ad9020371b0ea1912c789d5b",
               "kind": "occurrence",
               "ref": "npm:node_modules/listr-verbose-renderer/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3678,8 +3678,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ca3a620138f81c7ae754dc1a25d576bc",
-              "stable_key": "item-150603943efd600ca509307357867a4c",
+              "id": "ev-587e78796bb379b91415e6f89fabbe11",
+              "stable_key": "item-450a170adc4bddcad5fdec380589595c",
               "kind": "occurrence",
               "ref": "npm:node_modules/chalk-template/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3692,8 +3692,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-20545c3298ca3b61f74472e9f0896162",
-              "stable_key": "item-7d490e7607e4a272240a4f3efa1c572c",
+              "id": "ev-0b6a9ccaebfd22fdf6cefe125ccb0cff",
+              "stable_key": "item-e3d4b4e40ebfc2c18bfedeb84847f6a5",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3706,8 +3706,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f8442421c33acc2adea88f66bc3b6e4a",
-              "stable_key": "item-5002ec58f778c83214d373666b3a2e2d",
+              "id": "ev-1fa963284f2027683bd211e02682fd84",
+              "stable_key": "item-ea49e181f698158fb0f9e76513c8914f",
               "kind": "occurrence",
               "ref": "npm:node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3720,8 +3720,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ed04a42be9f6d53a75b9519d0a5f395a",
-              "stable_key": "item-a8233f0e08448e19de32889b02550d9a",
+              "id": "ev-f7a710c7d0039c5d647bc5b5a6ac9b5e",
+              "stable_key": "item-44bfe29e20ece1f504bc3faa82a25e4e",
               "kind": "occurrence",
               "ref": "npm:node_modules/update-notifier/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3734,8 +3734,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ed656adad4461d8dc21ad94a1e301249",
-              "stable_key": "item-3dce3fa0dbe3450a4739aaa864bc33a8",
+              "id": "ev-47eee93e293083bc8e531cdd81e9e814",
+              "stable_key": "item-2d01e203a1fca03b732ee7938bd4f087",
               "kind": "occurrence",
               "ref": "npm:node_modules/listr-input/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3748,8 +3748,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-29be114affbd91800f0424291437bb38",
-              "stable_key": "item-1f384cadd451511dc9434b12ab572239",
+              "id": "ev-d926ca94ff5fab7d53b2d03d1d10d696",
+              "stable_key": "item-f9ac52cf86d7ea7d0c48be0b65d4cba9",
               "kind": "occurrence",
               "ref": "npm:node_modules/np/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3764,70 +3764,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "导入文档提供了处理线索：“chalk 升级验证材料：记录 ESM/CJS 入口差异、颜色检测回退与终端快照测试结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。",
               "evidence_ids": [
-                "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                "ev-b98abacfc44425d54e035e6b699ca593"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1217c7f7c550d9c091152fae5b616e38",
+                "id": "reason-item-d5b0251daaaf217734862460a79d3a5e",
                 "text": "导入文档记载（未验证）：chalk 升级验证材料：记录 ESM/CJS 入口差异、颜色检测回退与终端快照测试结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               },
               {
-                "id": "reason-item-d48e25a587d27dc4b0482841854b8090",
+                "id": "reason-item-3fae5989ad9020371b0ea1912c789d5b",
                 "text": "组件 chalk@2.4.2，清单位置 npm:node_modules/listr-verbose-renderer/node_modules/chalk。 依赖关系：listr-verbose-renderer@0.5.0 [npm:node_modules/listr-verbose-renderer] → chalk@2.4.2 [npm:node_modules/listr-verbose-renderer/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-687a2515f2312967cd565f918194beff"
+                  "ev-68cd56f2eee02fb0acff775aec9eecc7"
                 ]
               },
               {
-                "id": "reason-item-150603943efd600ca509307357867a4c",
+                "id": "reason-item-450a170adc4bddcad5fdec380589595c",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/chalk-template/node_modules/chalk。 依赖关系：chalk-template@1.1.2 [npm:node_modules/chalk-template] → chalk@5.6.2 [npm:node_modules/chalk-template/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ca3a620138f81c7ae754dc1a25d576bc"
+                  "ev-587e78796bb379b91415e6f89fabbe11"
                 ]
               },
               {
-                "id": "reason-item-7d490e7607e4a272240a4f3efa1c572c",
+                "id": "reason-item-e3d4b4e40ebfc2c18bfedeb84847f6a5",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/boxen/node_modules/chalk。 依赖关系：boxen@8.0.1 [npm:node_modules/boxen] → chalk@5.6.2 [npm:node_modules/boxen/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-20545c3298ca3b61f74472e9f0896162"
+                  "ev-0b6a9ccaebfd22fdf6cefe125ccb0cff"
                 ]
               },
               {
-                "id": "reason-item-5002ec58f778c83214d373666b3a2e2d",
+                "id": "reason-item-ea49e181f698158fb0f9e76513c8914f",
                 "text": "组件 chalk@6.0.0，清单位置 npm:node_modules/chalk。 依赖关系：@koa/router@15.7.1 [npm:root] → chalk@6.0.0 [npm:node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                  "ev-1fa963284f2027683bd211e02682fd84"
                 ]
               },
               {
-                "id": "reason-item-a8233f0e08448e19de32889b02550d9a",
+                "id": "reason-item-44bfe29e20ece1f504bc3faa82a25e4e",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/update-notifier/node_modules/chalk。 依赖关系：update-notifier@7.3.1 [npm:node_modules/update-notifier] → chalk@5.6.2 [npm:node_modules/update-notifier/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ed04a42be9f6d53a75b9519d0a5f395a"
+                  "ev-f7a710c7d0039c5d647bc5b5a6ac9b5e"
                 ]
               },
               {
-                "id": "reason-item-3dce3fa0dbe3450a4739aaa864bc33a8",
+                "id": "reason-item-2d01e203a1fca03b732ee7938bd4f087",
                 "text": "组件 chalk@4.1.2，清单位置 npm:node_modules/listr-input/node_modules/chalk。 依赖关系：inquirer@7.3.3 [npm:node_modules/listr-input/node_modules/inquirer] → chalk@4.1.2 [npm:node_modules/listr-input/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ed656adad4461d8dc21ad94a1e301249"
+                  "ev-47eee93e293083bc8e531cdd81e9e814"
                 ]
               },
               {
-                "id": "reason-item-1f384cadd451511dc9434b12ab572239",
+                "id": "reason-item-f9ac52cf86d7ea7d0c48be0b65d4cba9",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/np/node_modules/chalk。 依赖关系：np@12.1.1 [npm:node_modules/np] → chalk@5.6.2 [npm:node_modules/np/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-29be114affbd91800f0424291437bb38"
+                  "ev-d926ca94ff5fab7d53b2d03d1d10d696"
                 ]
               }
             ],
@@ -3843,7 +3843,7 @@
               {
                 "text": "导入文档由提供者声明，包含的建议或测试结论尚未由本系统独立验证。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               }
             ],
@@ -3851,7 +3851,7 @@
               {
                 "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
                 "evidence_ids": [
-                  "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                  "ev-1fa963284f2027683bd211e02682fd84"
                 ]
               },
               {
@@ -3861,7 +3861,7 @@
               {
                 "text": "核对导入文档对应的包与版本，并补充实际测试命令、输出和执行环境。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               }
             ],
@@ -3871,15 +3871,15 @@
           "connected_paths": [
             {
               "scope": "snapshot",
-              "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-              "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
-              "id": "path-fc02a05508e15612462a820c",
+              "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+              "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
+              "id": "path-0fbd886172c7338bc600d5e7",
               "label": "@koa/router@15.7.1 → chalk@6.0.0",
               "nodes": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:root",
@@ -3889,8 +3889,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/chalk",
@@ -3902,14 +3902,14 @@
               "edges": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:root",
                   "target": "npm:node_modules/chalk",
                   "evidence_ids": [
-                    "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                    "ev-1fa963284f2027683bd211e02682fd84"
                   ],
                   "locator": "/packages//devDependencies/chalk",
                   "source_locator": "/packages/",
@@ -3935,11 +3935,11 @@
             "missing": []
           },
           "evidence_bytes": 16364,
-          "retrieval_ms": 50.496,
+          "retrieval_ms": 49.473,
           "selected": [
             {
-              "id": "ev-f49bc298e58b423a1f4cdc47cb41b835",
-              "stable_key": "item-1217c7f7c550d9c091152fae5b616e38",
+              "id": "ev-b98abacfc44425d54e035e6b699ca593",
+              "stable_key": "item-d5b0251daaaf217734862460a79d3a5e",
               "kind": "project",
               "ref": null,
               "source": "user-document",
@@ -3952,8 +3952,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-687a2515f2312967cd565f918194beff",
-              "stable_key": "item-d48e25a587d27dc4b0482841854b8090",
+              "id": "ev-68cd56f2eee02fb0acff775aec9eecc7",
+              "stable_key": "item-3fae5989ad9020371b0ea1912c789d5b",
               "kind": "occurrence",
               "ref": "npm:node_modules/listr-verbose-renderer/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3966,8 +3966,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ca3a620138f81c7ae754dc1a25d576bc",
-              "stable_key": "item-150603943efd600ca509307357867a4c",
+              "id": "ev-587e78796bb379b91415e6f89fabbe11",
+              "stable_key": "item-450a170adc4bddcad5fdec380589595c",
               "kind": "occurrence",
               "ref": "npm:node_modules/chalk-template/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3980,8 +3980,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-20545c3298ca3b61f74472e9f0896162",
-              "stable_key": "item-7d490e7607e4a272240a4f3efa1c572c",
+              "id": "ev-0b6a9ccaebfd22fdf6cefe125ccb0cff",
+              "stable_key": "item-e3d4b4e40ebfc2c18bfedeb84847f6a5",
               "kind": "occurrence",
               "ref": "npm:node_modules/boxen/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -3994,8 +3994,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-f8442421c33acc2adea88f66bc3b6e4a",
-              "stable_key": "item-5002ec58f778c83214d373666b3a2e2d",
+              "id": "ev-1fa963284f2027683bd211e02682fd84",
+              "stable_key": "item-ea49e181f698158fb0f9e76513c8914f",
               "kind": "occurrence",
               "ref": "npm:node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -4008,8 +4008,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ed04a42be9f6d53a75b9519d0a5f395a",
-              "stable_key": "item-a8233f0e08448e19de32889b02550d9a",
+              "id": "ev-f7a710c7d0039c5d647bc5b5a6ac9b5e",
+              "stable_key": "item-44bfe29e20ece1f504bc3faa82a25e4e",
               "kind": "occurrence",
               "ref": "npm:node_modules/update-notifier/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -4022,8 +4022,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-ed656adad4461d8dc21ad94a1e301249",
-              "stable_key": "item-3dce3fa0dbe3450a4739aaa864bc33a8",
+              "id": "ev-47eee93e293083bc8e531cdd81e9e814",
+              "stable_key": "item-2d01e203a1fca03b732ee7938bd4f087",
               "kind": "occurrence",
               "ref": "npm:node_modules/listr-input/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -4036,8 +4036,8 @@
               "source_excerpt_truncated": false
             },
             {
-              "id": "ev-29be114affbd91800f0424291437bb38",
-              "stable_key": "item-1f384cadd451511dc9434b12ab572239",
+              "id": "ev-d926ca94ff5fab7d53b2d03d1d10d696",
+              "stable_key": "item-f9ac52cf86d7ea7d0c48be0b65d4cba9",
               "kind": "occurrence",
               "ref": "npm:node_modules/np/node_modules/chalk",
               "source": "snapshot-normalized-fact",
@@ -4052,70 +4052,70 @@
           ],
           "answer_card": {
             "scope": "snapshot",
-            "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-            "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+            "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+            "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
             "generation": "offline-evidence",
             "conclusion": {
               "text": "导入文档提供了处理线索：“chalk 升级验证材料：记录 ESM/CJS 入口差异、颜色检测回退与终端快照测试结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。”。这些是文档记载，尚不能据此确认兼容、测试通过或修复成功。",
               "evidence_ids": [
-                "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                "ev-b98abacfc44425d54e035e6b699ca593"
               ]
             },
             "reasons": [
               {
-                "id": "reason-item-1217c7f7c550d9c091152fae5b616e38",
+                "id": "reason-item-d5b0251daaaf217734862460a79d3a5e",
                 "text": "导入文档记载（未验证）：chalk 升级验证材料：记录 ESM/CJS 入口差异、颜色检测回退与终端快照测试结果。这是为评测人工编写的待办，尚未执行，不是上游项目的真实要求。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               },
               {
-                "id": "reason-item-d48e25a587d27dc4b0482841854b8090",
+                "id": "reason-item-3fae5989ad9020371b0ea1912c789d5b",
                 "text": "组件 chalk@2.4.2，清单位置 npm:node_modules/listr-verbose-renderer/node_modules/chalk。 依赖关系：listr-verbose-renderer@0.5.0 [npm:node_modules/listr-verbose-renderer] → chalk@2.4.2 [npm:node_modules/listr-verbose-renderer/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-687a2515f2312967cd565f918194beff"
+                  "ev-68cd56f2eee02fb0acff775aec9eecc7"
                 ]
               },
               {
-                "id": "reason-item-150603943efd600ca509307357867a4c",
+                "id": "reason-item-450a170adc4bddcad5fdec380589595c",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/chalk-template/node_modules/chalk。 依赖关系：chalk-template@1.1.2 [npm:node_modules/chalk-template] → chalk@5.6.2 [npm:node_modules/chalk-template/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ca3a620138f81c7ae754dc1a25d576bc"
+                  "ev-587e78796bb379b91415e6f89fabbe11"
                 ]
               },
               {
-                "id": "reason-item-7d490e7607e4a272240a4f3efa1c572c",
+                "id": "reason-item-e3d4b4e40ebfc2c18bfedeb84847f6a5",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/boxen/node_modules/chalk。 依赖关系：boxen@8.0.1 [npm:node_modules/boxen] → chalk@5.6.2 [npm:node_modules/boxen/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-20545c3298ca3b61f74472e9f0896162"
+                  "ev-0b6a9ccaebfd22fdf6cefe125ccb0cff"
                 ]
               },
               {
-                "id": "reason-item-5002ec58f778c83214d373666b3a2e2d",
+                "id": "reason-item-ea49e181f698158fb0f9e76513c8914f",
                 "text": "组件 chalk@6.0.0，清单位置 npm:node_modules/chalk。 依赖关系：@koa/router@15.7.1 [npm:root] → chalk@6.0.0 [npm:node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                  "ev-1fa963284f2027683bd211e02682fd84"
                 ]
               },
               {
-                "id": "reason-item-a8233f0e08448e19de32889b02550d9a",
+                "id": "reason-item-44bfe29e20ece1f504bc3faa82a25e4e",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/update-notifier/node_modules/chalk。 依赖关系：update-notifier@7.3.1 [npm:node_modules/update-notifier] → chalk@5.6.2 [npm:node_modules/update-notifier/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ed04a42be9f6d53a75b9519d0a5f395a"
+                  "ev-f7a710c7d0039c5d647bc5b5a6ac9b5e"
                 ]
               },
               {
-                "id": "reason-item-3dce3fa0dbe3450a4739aaa864bc33a8",
+                "id": "reason-item-2d01e203a1fca03b732ee7938bd4f087",
                 "text": "组件 chalk@4.1.2，清单位置 npm:node_modules/listr-input/node_modules/chalk。 依赖关系：inquirer@7.3.3 [npm:node_modules/listr-input/node_modules/inquirer] → chalk@4.1.2 [npm:node_modules/listr-input/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-ed656adad4461d8dc21ad94a1e301249"
+                  "ev-47eee93e293083bc8e531cdd81e9e814"
                 ]
               },
               {
-                "id": "reason-item-1f384cadd451511dc9434b12ab572239",
+                "id": "reason-item-f9ac52cf86d7ea7d0c48be0b65d4cba9",
                 "text": "组件 chalk@5.6.2，清单位置 npm:node_modules/np/node_modules/chalk。 依赖关系：np@12.1.1 [npm:node_modules/np] → chalk@5.6.2 [npm:node_modules/np/node_modules/chalk]。",
                 "evidence_ids": [
-                  "ev-29be114affbd91800f0424291437bb38"
+                  "ev-d926ca94ff5fab7d53b2d03d1d10d696"
                 ]
               }
             ],
@@ -4131,7 +4131,7 @@
               {
                 "text": "导入文档由提供者声明，包含的建议或测试结论尚未由本系统独立验证。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               }
             ],
@@ -4139,7 +4139,7 @@
               {
                 "text": "打开路径与对应原文，核对组件位置和每条依赖声明。",
                 "evidence_ids": [
-                  "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                  "ev-1fa963284f2027683bd211e02682fd84"
                 ]
               },
               {
@@ -4149,7 +4149,7 @@
               {
                 "text": "核对导入文档对应的包与版本，并补充实际测试命令、输出和执行环境。",
                 "evidence_ids": [
-                  "ev-f49bc298e58b423a1f4cdc47cb41b835"
+                  "ev-b98abacfc44425d54e035e6b699ca593"
                 ]
               }
             ],
@@ -4159,15 +4159,15 @@
           "connected_paths": [
             {
               "scope": "snapshot",
-              "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-              "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
-              "id": "path-fc02a05508e15612462a820c",
+              "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+              "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
+              "id": "path-0fbd886172c7338bc600d5e7",
               "label": "@koa/router@15.7.1 → chalk@6.0.0",
               "nodes": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:root",
@@ -4177,8 +4177,8 @@
                 },
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "ref": "npm:node_modules/chalk",
@@ -4190,14 +4190,14 @@
               "edges": [
                 {
                   "scope": "snapshot",
-                  "snapshot_id": "ae62f09ee1034a67b4e2f8155c09e7a4",
-                  "context_sha256": "af10d5488e7f20db6e58faac075b587027fa34ee75b08d31d8f8596a161b5e3a",
+                  "snapshot_id": "e4f59d7a1e8f4c3699a121e4865af42f",
+                  "context_sha256": "0614159ea17c368004fd12ac7b699114ef469488464e3132c60b4e9711ed1e15",
                   "filename": "package-lock.json",
                   "source_sha256": "fc66b29d005695c3fed7306399b2f057079ca5b540defc36437d1c2f5b92700b",
                   "source": "npm:root",
                   "target": "npm:node_modules/chalk",
                   "evidence_ids": [
-                    "ev-f8442421c33acc2adea88f66bc3b6e4a"
+                    "ev-1fa963284f2027683bd211e02682fd84"
                   ],
                   "locator": "/packages//devDependencies/chalk",
                   "source_locator": "/packages/",
